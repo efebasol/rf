@@ -4,6 +4,15 @@
 
 > **Not:** Bu projenin şemaları, PCB tasarımları ve kodu Efe Başol'a aittir. Kararları Efe verir, çizimi ve kodlamayı Efe yapar. Claude (Anthropic) projede mentör olarak kullanılıyor: Efe takıldığı yerde soru sorar, Claude yöntemi ve gerekçesini anlatır. Repo düzeni, dokümantasyon ve issue takibi Claude'un yardımıyla tutuluyor.
 
+## Gereksinimler
+
+| Araç | Sürüm | Not |
+|---|---|---|
+| KiCad | **10.x** | Herkes aynı ana sürümü kullanmalı. Yeni sürümde kaydedilen dosya eski sürümde açılmaz. |
+| Python | 3.10+ | `tools/` scriptleri için. Ek paket gerekmez. |
+| Git LFS | güncel | 3D modeller için. Mac: `brew install git-lfs && git lfs install`. Windows'ta Git ile birlikte gelir. |
+| STM32CubeMX / CubeIDE | güncel | Projeler CMake olarak üretilir. |
+
 ## Proje ne yapacak?
 
 Sistem iki tür karttan oluşur:
@@ -48,7 +57,8 @@ rf/
 │   ├── boards/
 │   └── apps/
 ├── software/
-└── tools/
+├── tools/
+└── .github/
 ```
 
 ### Kök dizin
@@ -59,7 +69,7 @@ rf/
 | `LICENSE.md` | Hangi klasörün hangi lisansla dağıtıldığını anlatır. |
 | `LICENSES/` | Lisansların tam metinleri. |
 | `.gitignore` | Git'e girmemesi gereken dosyalar: KiCad yedekleri ve önbellekleri, derleme çıktıları, `.DS_Store`. |
-| `.gitattributes` | KiCad dosyalarını her işletim sisteminde LF satır sonuyla tutar. Mac ve Windows arasında gereksiz fark çıkmasını önler. |
+| `.gitattributes` | KiCad dosyalarını her işletim sisteminde LF satır sonuyla tutar, Mac ve Windows arasında gereksiz fark çıkmasını önler. 3D modelleri Git LFS'e yönlendirir. |
 
 ### `docs/`: Dokümantasyon
 
@@ -73,9 +83,11 @@ rf/
 
 | Yol | Ne işe yarar |
 |---|---|
-| `hardware/lib/rf.kicad_sym` | Bütün kartların ortak sembol kütüphanesi. |
-| `hardware/lib/rf.pretty/` | Ortak footprint kütüphanesi. |
-| `hardware/lib/3dmodels/` | Footprint'lerin 3D modelleri (STEP). |
+| `hardware/lib/rf_symbols.kicad_sym` | Bütün kartların ortak sembol kütüphanesi. KiCad'deki adı `rf_symbols`. |
+| `hardware/lib/rf_footprints.pretty/` | Ortak footprint kütüphanesi. KiCad'deki adı `rf_footprints`. |
+| `hardware/lib/3dmodels/` | Footprint'lerin 3D modelleri (STEP). Git LFS'te tutulur. |
+| `hardware/lib/sym-lib-table.template` | Yeni kart açarken kart klasörüne `sym-lib-table` adıyla kopyalanır. |
+| `hardware/lib/fp-lib-table.template` | Yeni kart açarken kart klasörüne `fp-lib-table` adıyla kopyalanır. |
 | `hardware/devboard/` | Protokol geliştirme kartının KiCad projesi. |
 | `hardware/devboard/docs/pinmap.md` | Devboard'un pin haritası, güç yapısı ve firmware'e geçerken dikkat edilecekler. Şemada bir pin değişirse önce bu dosya düzeltilir. |
 | `hardware/devboard/production/` | Üretime gönderilen her revizyonun çıktıları (`revA/`, `revB/`…). |
@@ -106,15 +118,37 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 | Yol | Ne işe yarar |
 |---|---|
 | `software/` | PC tarafı: yer istasyonu, Modbus ve MQTT adaptörleri. Sonra başlanacak. |
-| `tools/` | Yardımcı scriptler: BOM çıkarma, firmware yükleme vb. |
+
+### `tools/`: Yardımcı scriptler
+
+| Dosya | Ne işe yarar |
+|---|---|
+| `tools/lib_import.py` | JLCImport ile indirilen parçaları ortak lib'e taşır, footprint ve 3D model yollarını düzeltir. |
+| `tools/kicad_check.py` | Bütün kartlarda ERC, DRC ve mutlak yol kontrolü yapar. GitHub Actions da bunu çalıştırır. |
+| `tools/kicad_diff.py` | İki sürüm arasındaki şema ve PCB farkını tarayıcıda açılan bir sayfa olarak gösterir. |
+| `tools/export_production.py` | Gerber, delik, BOM, pozisyon ve şema PDF'ini `production/revX/` altına üretir. |
+| `tools/kicad_common.py` | Diğer scriptlerin ortak kodu: kicad-cli'yi bulma, kartları listeleme. |
+
+### `.github/`: GitHub ayarları
+
+| Yol | Ne işe yarar |
+|---|---|
+| `.github/workflows/kicad-check.yml` | Her push'ta ERC/DRC kontrolü. |
+| `.github/workflows/kicad-diff.yml` | Donanımı değiştiren her push'ta görsel fark üretir. |
+| `.github/workflows/release.yml` | `<kart>-revX` tag'i gelince üretim çıktılarını GitHub Release'e ekler. |
+| `.github/workflows/labels.yml` | `labels.yml` değişince GitHub'daki etiketleri günceller. |
+| `.github/workflows/issue-labeler.yml` | Issue formunda seçilen kart, revizyon ve önceliğe göre etiket ekler. |
+| `.github/labels.yml` | Bütün etiketlerin listesi. Etiket eklemek ya da değiştirmek için bu dosya düzenlenir. |
+| `.github/issue-labeler.yml` | Formdaki seçimleri etiketlere eşleyen kurallar. |
+| `.github/ISSUE_TEMPLATE/` | Issue formları: donanım hatası, firmware hatası, özellik, görev, tasarım kararı, soru. |
 
 ## Donanım revizyonları
 
 KiCad kaynağı her kart için tek kopyadır. Yeni revizyon için klasör kopyalanmaz.
 
 1. Çizim her zaman `hardware/<kart>/` içinde yapılır.
-2. Kart üretime gönderilirken çıktılar `production/revX/` içine alınır. Bu klasöre sonradan dokunulmaz.
-3. Aynı gün `<kart>-revX` tag'i atılır.
+2. Kart üretime gönderilirken çıktılar üretilir: `python3 tools/export_production.py devboard A`. Çıktılar `production/revA/` içine yazılır, bu klasöre sonradan dokunulmaz.
+3. Aynı gün `<kart>-revX` tag'i atılır ve push edilir. GitHub Actions ERC/DRC'yi tekrar çalıştırır, temizse çıktıları Release olarak yayınlar.
 4. Kart gelince test edilir, bulunan hatalar `production/revX/errata.md` dosyasına yazılır.
 5. Düzeltmeler yine aynı KiCad dosyalarında yapılır. Başlık bloğu ve silkscreen bir sonraki revizyona çekilir.
 6. Errata'daki bütün satırlar kapanmadan sonraki revizyon üretime gitmez.
@@ -145,20 +179,92 @@ git push origin devboard-revA
 
 ## KiCad kütüphanesi
 
-Kartlar ortak kütüphaneyi göreli yolla kullanır. Her kartın `sym-lib-table` ve `fp-lib-table` dosyasında şu yollar bulunur:
+Kartlar ortak kütüphaneyi göreli yolla kullanır. Yeni bir kart açarken `hardware/lib/` içindeki iki şablonu kart klasörüne kopyala:
 
 ```
-${KIPRJMOD}/../lib/rf.kicad_sym
-${KIPRJMOD}/../lib/rf.pretty
+cp hardware/lib/sym-lib-table.template hardware/<kart>/sym-lib-table
+cp hardware/lib/fp-lib-table.template  hardware/<kart>/fp-lib-table
 ```
 
-`/Users/...` ya da `C:\...` gibi mutlak yollar yazılmaz, yazılırsa proje başka bir bilgisayarda açılmaz. Yeni bir parça önce `hardware/lib/` içine eklenir, kartlar onu oradan kullanır.
+Şablonlardaki yollar şunlar:
+
+```
+${KIPRJMOD}/../lib/rf_symbols.kicad_sym
+${KIPRJMOD}/../lib/rf_footprints.pretty
+${KIPRJMOD}/../lib/3dmodels/<model>.step     ← footprint içindeki 3D model yolu
+```
+
+`/Users/...` ya da `C:\...` gibi mutlak yollar yazılmaz, yazılırsa proje başka bir bilgisayarda açılmaz. `kicad_check.py` mutlak yol bulursa hata verir.
+
+### JLCImport'tan parça almak
+
+JLCImport parçaları kendi klasörüne indiriyor. Projede kullanmadan önce ortak lib'e taşı:
+
+```
+python3 tools/lib_import.py --from <JLCImport klasörü> --list    # ne var, bak
+python3 tools/lib_import.py C435835                               # LCSC no ya da sembol adıyla
+python3 tools/lib_import.py --all                                 # hepsini
+```
+
+Script sembolü `rf_symbols`'a, footprint'i `rf_footprints.pretty/`'ye, 3D modeli `3dmodels/`'e kopyalar. Sembolün Footprint alanını ve footprint'in 3D model yolunu göreli hâle getirir. `--from` bir kez verilince hatırlanır. Footprint'i bulunamayan sembol aktarılmaz, çünkü PCB'de kırık footprint olur. Lib'de zaten olan parçaya dokunulmaz, üzerine yazmak için `--force` ver.
 
 ## Firmware kuralları
 
 - `drivers/` ve `protocol/` hiçbir pin bilmez. Pin bilgisi yalnızca `boards/` içinde durur.
 - Yeni bir revizyonda pin değişirse eski kartın klasörü kopyalanır (ör. `devboard_revA` → `devboard_revB`), yalnızca değişen pinler düzeltilir.
 - CubeMX projeleri CMake olarak üretilir. Böylece Mac ve Windows'ta aynı şekilde derlenir.
+
+## Kontrol ve fark araçları
+
+### Yerelde
+
+```
+python3 tools/kicad_check.py                     # bütün kartlarda ERC + DRC + yol kontrolü
+python3 tools/kicad_check.py devboard --warnings # tek kart, uyarılar da hata sayılır
+
+python3 tools/kicad_diff.py --open               # son commit ↔ kaydedilmemiş değişiklikler
+python3 tools/kicad_diff.py devboard-revA main --open
+```
+
+`kicad_diff.py` her şema sayfası ve PCB katmanı için üç görünüm üretir: eski, yeni ve fark. Farkta kırmızı silineni, yeşil ekleneni gösterir. Değişmeyen sayfalar listede gri kalır. Scriptler kicad-cli'yi kendisi bulur (Mac'te `/Applications/KiCad`, Windows'ta `Program Files/KiCad`). Başka bir yerdeyse `KICAD_CLI` ortam değişkeniyle yolu verilir.
+
+### GitHub Actions
+
+| Ne zaman | Ne olur |
+|---|---|
+| `hardware/` değişen her push ve PR | ERC/DRC çalışır. Hata varsa commit'in yanında kırmızı çarpı çıkar, raporlar artifact olarak indirilir. |
+| `hardware/` değişen her push ve PR | Önceki commit ile görsel fark üretilir. Actions → ilgili çalışma → `kicad-fark` artifact'ı → `index.html`. |
+| `<kart>-revX` tag'i | ERC/DRC temizse gerber, BOM, pozisyon ve şema PDF'i Release'e eklenir. |
+| Elle (Actions → KiCad görsel fark → Run workflow) | İstediğin iki sürümü karşılaştırır, ör. `devboard-revA` ↔ `main`. |
+
+Workflow'lar `kicad/kicad:10.0` Docker imajını kullanır. Başka bir sürüm gerekirse Settings → Secrets and variables → Actions → Variables altında `KICAD_IMAGE` değişkeni tanımlanır.
+
+## Issue'lar ve etiketler
+
+Boş issue açılamaz, altı formdan biri seçilir: donanım hatası, firmware hatası, özellik, görev, tasarım kararı, soru. Formda seçilen kart, revizyon, alan ve öncelik otomatik olarak etikete dönüşür.
+
+Etiketler gruplara ayrılır: `tür:`, `alan:`, `kart:`, `rev:`, `öncelik:`, `durum:`. Tam liste `.github/labels.yml` dosyasında. Etiket eklemek ya da değiştirmek için bu dosya düzenlenip push edilir. GitHub'daki etiketler dosyaya göre güncellenir, dosyada olmayan etiketler silinir.
+
+Üretilmiş kartta bulunan hata `tür: errata` etiketini alır. Bir sonraki revizyonda düzeltilecekse `durum: sonraki rev` eklenir. Revizyon çıkmadan önce bu etiketli açık issue kalmamalıdır.
+
+## Git LFS
+
+3D modeller (`.step`, `.stp`, `.wrl`) birkaç MB tutar ve her değişiklikte repoyu büyütür. Bu yüzden Git LFS'te tutulur. Kural `.gitattributes` dosyasında tanımlı. Tek yapılması gereken her bilgisayarda bir kez LFS'i kurmak:
+
+```
+brew install git-lfs     # Mac
+git lfs install          # Mac ve Windows
+```
+
+LFS kurulmadan 3D model commit'lenirse dosya normal git'e girer. Emin olmak için: `git lfs ls-files`. GitHub'ın ücretsiz LFS kotası aylık 1 GB indirme olduğu için workflow'lar LFS dosyalarını indirmez.
+
+## Katkıda bulunanlar
+
+| | Rol |
+|---|---|
+| [Efe Başol](https://github.com/efebasol) | Donanım, firmware, proje sahibi |
+
+<!-- Arkadaşının GitHub kullanıcı adı gelince buraya eklenecek. -->
 
 ## Lisans
 

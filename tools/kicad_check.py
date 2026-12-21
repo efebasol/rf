@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Bütün kartlarda ERC, DRC ve kütüphane yolu kontrolü yapar.
+
+Kullanım:
+    python3 tools/kicad_check.py               # bütün kartlar
+    python3 tools/kicad_check.py devboard      # tek kart
+    python3 tools/kicad_check.py --warnings    # uyarılarda da hata ver
+
+Raporlar build/check/<kart>/ altına yazılır. Hata varsa çıkış kodu 1 olur,
+GitHub Actions bu yüzden kırmızı çarpı gösterir.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kicad_common import (  # noqa: E402
+    HARDWARE_DIR,
+    REPO_ROOT,
+    find_boards,
+    find_kicad_cli,
+)
+
+# Göreli sayılan yol başlangıçları. Bunların dışındaki her yol mutlak kabul edilir.
+ALLOWED_PREFIXES = ("${KIPRJMOD}", "${KICAD")
+
+
+def check_lib_paths(board_dir: Path) -> list[str]:
+    """Lib tablolarında ve footprint'lerde mutlak yol var mı bakar."""
+    problems: list[str] = []
+
+    for table in ("sym-lib-table", "fp-lib-table"):
+        path = board_dir / table
+        if not path.exists():
+            continue
+        for uri in re.findall(r'\(uri\s+"?([^")]+)"?\)', path.read_text(encoding="utf-8")):
+            if not uri.startswith(ALLOWED_PREFIXES):
+                problems.append(f"{path.relative_to(REPO_ROOT)}: mutlak yol → {uri}")
+
+    lib_fp = HARDWARE_DIR / "lib"
+    for mod in lib_fp.glob("*.pretty/*.kicad_mod"):
+        text = mod.read_text(encoding="utf-8", errors="replace")
+        for model in re.findall(r'\(model\s+"?([^"\s)]+)"?', text):
+            if not model.startswith(ALLOWED_PREFIXES):
+                problems.append(f"{mod.relative_to(REPO_ROOT)}: mutlak 3D model yolu → {model}")
+
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="ERC / DRC / lib yolu kontrolü")
+    parser.add_argument("boards", nargs="*", help="Kontrol edilecek kart adları (boşsa hepsi)")
+    parser.add_argument("--warnings", action="store_true", help="Uyarıları da hata say")
+    args = parser.parse_args()
+
+    boards = find_boards()
+    if args.boards:
+        boards = [b for b in boards if b.parent.name in args.boards]
+
+    # Lib yolu kontrolü kart olmasa da çalışır
+    failed = False
+    lib_problems = check_lib_paths(HARDWARE_DIR / "lib")
+    for b in boards:
+        lib_problems += check_lib_paths(b.parent)
+    if lib_problems:
+        failed = True
+        print("✗ Mutlak yol bulundu (Mac ↔ Windows arasında kırılır):")
+        for p in sorted(set(lib_problems)):
+            print("   ", p)
+    else:
+        print("✓ Kütüphane yolları göreli")
+
+    if not boards:
+        print("Henüz KiCad projesi yok, ERC/DRC atlandı.")
+        return 1 if failed else 0
+
+    cli = find_kicad_cli()
+    severity = "--severity-all" if args.warnings else "--severity-error"
+
+    for pro in boards:
+        name = pro.parent.name
+        out = REPO_ROOT / "build" / "check" / name
+        out.mkdir(parents=True, exist_ok=True)
+        sch = pro.with_suffix(".kicad_sch")
+        pcb = pro.with_suffix(".kicad_pcb")
+        print(f"\n== {name} ==")
+
+        if sch.exists():
+            r = subprocess.run([cli, "sch", "erc", severity, "--exit-code-violations",
+                                "-o", str(out / "erc.rpt"), str(sch)])
+            print("✓ ERC temiz" if r.returncode == 0 else f"✗ ERC hatası, rapor: {out / 'erc.rpt'}")
+            failed |= r.returncode != 0
+        else:
+            print("- Şema yok, ERC atlandı")
+
+        if pcb.exists():
+            r = subprocess.run([cli, "pcb", "drc", severity, "--schematic-parity",
+                                "--exit-code-violations", "-o", str(out / "drc.rpt"), str(pcb)])
+            print("✓ DRC temiz" if r.returncode == 0 else f"✗ DRC hatası, rapor: {out / 'drc.rpt'}")
+            failed |= r.returncode != 0
+        else:
+            print("- PCB yok, DRC atlandı")
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

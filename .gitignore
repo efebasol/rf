@@ -24,3 +24,8 @@ cmake-build-*/
 Thumbs.db
 desktop.ini
 .idea/
+
+# --- Araçlar ---
+__pycache__/
+*.pyc
+tools/.lib_import_source
