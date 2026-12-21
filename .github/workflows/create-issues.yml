@@ -1,0 +1,53 @@
+# .github/issues/ altındaki her dosyayı efebasol-ai[bot] adına issue olarak açar ve efebasol'a atar.
+# Aynı başlıkta issue zaten varsa (açık ya da kapalı) tekrar açmaz.
+#
+# Gerekenler (bir kez):
+#   - efebasol-ai GitHub App'i bu repoya kurulu olmalı (Issues: Read and write)
+#   - Settings → Secrets and variables → Actions:
+#       Variables → AI_APP_ID          = App ID
+#       Secrets   → AI_APP_PRIVATE_KEY = App'in .pem dosyasının içeriği
+name: Issue'ları aç
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/issues/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: App ayarları var mı?
+        id: guard
+        env:
+          APP_ID: ${{ vars.AI_APP_ID }}
+          KEY: ${{ secrets.AI_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_ID" ] || [ -z "$KEY" ]; then
+            echo "::warning::AI_APP_ID değişkeni ya da AI_APP_PRIVATE_KEY secret'ı yok, issue açılmadı."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.ok == 'true'
+
+      - uses: actions/create-github-app-token@v1
+        if: steps.guard.outputs.ok == 'true'
+        id: app
+        with:
+          app-id: ${{ vars.AI_APP_ID }}
+          private-key: ${{ secrets.AI_APP_PRIVATE_KEY }}
+
+      - name: Issue'ları aç
+        if: steps.guard.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ASSIGNEE: efebasol
+        run: python3 .github/scripts/create_issues.py

@@ -143,6 +143,8 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 | `.github/workflows/release.yml` | `<kart>-revX` tag'i gelince üretim çıktılarını GitHub Release'e ekler. |
 | `.github/workflows/labels.yml` | `labels.yml` değişince GitHub'daki etiketleri günceller. |
 | `.github/workflows/issue-labeler.yml` | Issue formunda seçilen kart, revizyon ve önceliğe göre etiket ekler. |
+| `.github/workflows/create-issues.yml` | `.github/issues/` altındaki dosyaları efebasol-ai[bot] adına issue olarak açar ve efebasol'a atar. |
+| `.github/issues/` | Açılacak issue'lar, her biri bir markdown dosyası. Aynı başlıkta issue varsa tekrar açılmaz. |
 | `.github/labels.yml` | Bütün etiketlerin listesi. Etiket eklemek ya da değiştirmek için bu dosya düzenlenir. |
 | `.github/issue-labeler.yml` | Formdaki seçimleri etiketlere eşleyen kurallar. |
 | `.github/ISSUE_TEMPLATE/` | Issue formları: donanım hatası, firmware hatası, özellik, görev, tasarım kararı, soru. |
