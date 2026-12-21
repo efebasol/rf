@@ -15,6 +15,7 @@ LIB_DIR = HARDWARE_DIR / "lib"
 
 SYM_LIB_NAME = "rf_symbols"
 FP_LIB_NAME = "rf_footprints"
+JLC_LIB_NAME = "rf_jlc"   # JLCImport bu isimle hardware/lib altına yazar
 SYM_LIB_FILE = LIB_DIR / f"{SYM_LIB_NAME}.kicad_sym"
 FP_LIB_DIR = LIB_DIR / f"{FP_LIB_NAME}.pretty"
 MODELS_DIR = LIB_DIR / "3dmodels"

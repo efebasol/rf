@@ -1,0 +1,40 @@
+#!/bin/sh
+# rf pre-commit hook
+#  1. Mutlak 3D model yollarını göreli yola çevirir (JLCImport mutlak yazıyor).
+#  2. Kart klasöründe kütüphane kalmışsa commit'i durdurur.
+# Etkinleştirmek için repoda bir kez: git config core.hooksPath .githooks
+
+ROOT=$(git rev-parse --show-toplevel)
+PY=$(command -v python3 || command -v python)
+if [ -z "$PY" ]; then
+  echo "pre-commit: Python bulunamadı, kontroller atlandı."
+  exit 0
+fi
+
+# 1. 3D yolları
+STAGED=$(git diff --cached --name-only)
+"$PY" "$ROOT/tools/fix_3d_paths.py" | while IFS= read -r line; do
+  echo "$line"
+  f=${line#3D yolu düzeltildi: }
+  # Sadece zaten commit'e eklenmiş dosyayı tekrar ekle, diğerlerine dokunma
+  if printf '%s\n' "$STAGED" | grep -qxF "$f"; then
+    git add "$ROOT/$f"
+  fi
+done
+
+# 2. Kart içinde kalmış kütüphane
+STRAY=""
+for f in "$ROOT"/hardware/*/*.kicad_sym; do
+  [ -e "$f" ] || continue
+  case "$f" in
+    "$ROOT"/hardware/lib/*) ;;
+    *) STRAY="$STRAY\n  ${f#$ROOT/}" ;;
+  esac
+done
+if [ -n "$STRAY" ]; then
+  printf "Kart klasöründe kütüphane var:%b\n" "$STRAY"
+  echo "JLCImport ayarı 'Global → rf/hardware/lib, isim rf_jlc' olmalı."
+  echo "Zaten indirilmiş parçalar için: python3 tools/lib_import.py"
+  exit 1
+fi
+exit 0

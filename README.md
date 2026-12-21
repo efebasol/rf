@@ -69,6 +69,7 @@ rf/
 | `LICENSE.md` | Hangi klasörün hangi lisansla dağıtıldığını anlatır. |
 | `LICENSES/` | Lisansların tam metinleri. |
 | `.gitignore` | Git'e girmemesi gereken dosyalar: KiCad yedekleri ve önbellekleri, derleme çıktıları, `.DS_Store`. |
+| `.githooks/pre-commit` | Her commit'te 3D yollarını düzeltir, kart klasöründe kütüphane kalmışsa commit'i durdurur. |
 | `.gitattributes` | KiCad dosyalarını her işletim sisteminde LF satır sonuyla tutar, Mac ve Windows arasında gereksiz fark çıkmasını önler. 3D modelleri Git LFS'e yönlendirir. |
 
 ### `docs/`: Dokümantasyon
@@ -83,9 +84,12 @@ rf/
 
 | Yol | Ne işe yarar |
 |---|---|
-| `hardware/lib/rf_symbols.kicad_sym` | Bütün kartların ortak sembol kütüphanesi. KiCad'deki adı `rf_symbols`. |
-| `hardware/lib/rf_footprints.pretty/` | Ortak footprint kütüphanesi. KiCad'deki adı `rf_footprints`. |
-| `hardware/lib/3dmodels/` | Footprint'lerin 3D modelleri (STEP). Git LFS'te tutulur. |
+| `hardware/lib/rf_symbols.kicad_sym` | Elle çizilen semboller. KiCad'deki adı `rf_symbols`. |
+| `hardware/lib/rf_footprints.pretty/` | Elle çizilen footprint'ler. KiCad'deki adı `rf_footprints`. |
+| `hardware/lib/3dmodels/` | Elle eklenen 3D modeller (STEP). Git LFS'te tutulur. |
+| `hardware/lib/rf_jlc.kicad_sym` | JLCImport ile indirilen semboller. KiCad'deki adı `rf_jlc`. |
+| `hardware/lib/rf_jlc.pretty/` | JLCImport ile indirilen footprint'ler. |
+| `hardware/lib/rf_jlc.3dshapes/` | JLCImport ile indirilen 3D modeller (`.wrl` ve `.step`). Git LFS'te tutulur. |
 | `hardware/lib/sym-lib-table.template` | Yeni kart açarken kart klasörüne `sym-lib-table` adıyla kopyalanır. |
 | `hardware/lib/fp-lib-table.template` | Yeni kart açarken kart klasörüne `fp-lib-table` adıyla kopyalanır. |
 | `hardware/devboard/` | Protokol geliştirme kartının KiCad projesi. |
@@ -123,7 +127,8 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `tools/lib_import.py` | JLCImport'un kart klasörüne indirdiği parçaları ortak lib'e taşır, yolları ve şema/PCB referanslarını düzeltir. |
+| `tools/fix_3d_paths.py` | JLCImport'un yazdığı mutlak 3D model yollarını göreli yola çevirir. Commit sırasında kendiliğinden çalışır. |
+| `tools/lib_import.py` | Kart klasörüne yanlışlıkla inen ya da başka bir kütüphanedeki parçaları `rf_jlc`'ye taşır. Normalde gerekmez. |
 | `tools/kicad_check.py` | Bütün kartlarda ERC, DRC ve mutlak yol kontrolü yapar. GitHub Actions da bunu çalıştırır. |
 | `tools/kicad_diff.py` | İki sürüm arasındaki şema ve PCB farkını tarayıcıda açılan bir sayfa olarak gösterir. |
 | `tools/export_production.py` | Gerber, delik, BOM, pozisyon ve şema PDF'ini `production/revX/` altına üretir. |
@@ -191,30 +196,48 @@ cp hardware/lib/fp-lib-table.template  hardware/<kart>/fp-lib-table
 ```
 ${KIPRJMOD}/../lib/rf_symbols.kicad_sym
 ${KIPRJMOD}/../lib/rf_footprints.pretty
-${KIPRJMOD}/../lib/3dmodels/<model>.step     ← footprint içindeki 3D model yolu
+${KIPRJMOD}/../lib/rf_jlc.kicad_sym
+${KIPRJMOD}/../lib/rf_jlc.pretty
+${KIPRJMOD}/../lib/3dmodels/<model>.step          ← elle eklenen footprint'lerde 3D yolu
+${KIPRJMOD}/../lib/rf_jlc.3dshapes/<model>.wrl    ← JLCImport footprint'lerinde 3D yolu
 ```
 
 `/Users/...` ya da `C:\...` gibi mutlak yollar yazılmaz, yazılırsa proje başka bir bilgisayarda açılmaz. `kicad_check.py` mutlak yol bulursa hata verir.
 
-### JLCImport'tan parça almak
+### JLCImport ayarı (her bilgisayarda bir kez)
 
-JLCImport indirdiği parçayı o an açık olan kartın klasörüne kaydeder (`hardware/devboard/JLCImport.kicad_sym`, `JLCImport.pretty/`, `JLCImport.3dshapes/`). Parçayı indirip şemaya yerleştirdikten sonra KiCad'i kapat ve şunu çalıştır:
+JLCImport parçaları doğrudan ortak lib'e, `rf_jlc` adıyla indirecek şekilde ayarlanır:
+
+1. PCB editöründe JLCImport'u aç.
+2. Hedef (destination) olarak **Global**'i seç.
+3. Klasör olarak repodaki `hardware/lib` klasörünü göster (ör. `~/Desktop/rf/hardware/lib`).
+4. Kütüphane adına (Library) **`rf_jlc`** yaz.
+
+Bundan sonra indirilen her parça `rf_jlc.kicad_sym`, `rf_jlc.pretty/` ve `rf_jlc.3dshapes/` içine düşer, ayrıca bir şey yapılmaz.
+
+JLCImport, varsayılan klasör dışına indirdiğinde 3D model yolunu mutlak yazar (`/Users/.../rf_jlc.3dshapes/X.wrl`). Bu yol başka bilgisayarda yoktur. Commit sırasında çalışan hook bu yolları `${KIPRJMOD}/../lib/rf_jlc.3dshapes/X.wrl` hâline getirir. Elle çalıştırmak için: `python3 tools/fix_3d_paths.py`.
+
+### Git hook'u (her bilgisayarda bir kez)
+
+Repoyu klonladıktan sonra:
 
 ```
-python3 tools/lib_import.py           # kartlardaki bütün parçaları ortak lib'e taşı
-python3 tools/lib_import.py --list    # sadece ne olduğunu göster
+git config core.hooksPath .githooks
 ```
 
-Script her parça için:
+Hook her commit'te iki şey yapar: 3D yollarını düzeltir ve kart klasöründe kütüphane kalmışsa commit'i durdurur.
 
-1. Sembolü `rf_symbols`'a, footprint'i `rf_footprints.pretty/`'ye, 3D modeli (`.wrl` ve `.step`) `3dmodels/`'e taşır.
-2. Footprint alanını ve 3D model yolunu göreli hâle getirir.
-3. Şema ve PCB'deki `JLCImport:...` referanslarını `rf_symbols:...` / `rf_footprints:...` yapar.
-4. Kart klasöründeki kopyayı ve lib tablosundaki JLCImport satırını siler.
+### Diğer durumlar
 
-Footprint'i bulunamayan sembol aktarılmaz, çünkü PCB'de kırık footprint olur. Ortak lib'de aynı adla parça varsa üzerine yazılmaz, yazmak için `--force` verilir. Kart klasöründe taşınmamış parça kalırsa `kicad_check.py` hata verir.
+JLCImport yanlışlıkla **Project** modunda kalırsa parçalar kartın klasörüne düşer (`hardware/devboard/JLCImport.*`) ve hook commit'i durdurur. KiCad'i kapatıp şunu çalıştır:
 
-PCM'den kurulan JLCPCB kütüphanesi gibi başka bir kütüphaneden parça kopyalamak için `--from` kullanılır. Bu modda kaynağa dokunulmaz:
+```
+python3 tools/lib_import.py
+```
+
+Parçalar `rf_jlc`'ye taşınır, şema ve PCB'deki referanslar düzeltilir, kart klasörü temizlenir.
+
+PCM'den kurulan JLCPCB kütüphanesi gibi başka bir kütüphaneden parça kopyalamak için:
 
 ```
 python3 tools/lib_import.py --from ~/Documents/KiCad/10.0/3rdparty STM32F103C8T6

@@ -67,13 +67,18 @@ def main() -> int:
     lib_problems = check_lib_paths(HARDWARE_DIR / "lib")
     for b in boards:
         lib_problems += check_lib_paths(b.parent)
+    from fix_3d_paths import fix_text, targets
+    for f in targets():
+        if f.suffix == ".kicad_pcb" and fix_text(f.read_text(encoding="utf-8")) != f.read_text(encoding="utf-8"):
+            lib_problems.append(f"{f.relative_to(REPO_ROOT)}: mutlak 3D model yolu, "
+                                f"'python3 tools/fix_3d_paths.py' ile düzelt")
     for stray in sorted(HARDWARE_DIR.glob("*/*.kicad_sym")):
         if stray.parent.name != "lib":
             lib_problems.append(f"{stray.relative_to(REPO_ROOT)}: kart içinde kütüphane var, "
-                                f"'python3 tools/lib_import.py' ile ortak lib'e taşı")
+                                f"JLCImport ayarını kontrol et, sonra 'python3 tools/lib_import.py'")
     if lib_problems:
         failed = True
-        print("✗ Mutlak yol bulundu (Mac ↔ Windows arasında kırılır):")
+        print("✗ Kütüphane sorunu (Mac ↔ Windows arasında kırılır):")
         for p in sorted(set(lib_problems)):
             print("   ", p)
     else:

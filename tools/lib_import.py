@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
-"""Kart klasörlerine düşen parçaları ortak lib'e taşır.
+"""Başka yerdeki parçaları ortak lib'in rf_jlc kütüphanesine taşır.
 
-JLCImport parçayı açık olan kartın klasörüne kaydeder:
-    hardware/devboard/JLCImport.kicad_sym
-    hardware/devboard/JLCImport.pretty/
-    hardware/devboard/JLCImport.3dshapes/
+Normalde gerekmez: JLCImport "Global → rf/hardware/lib, isim rf_jlc" ayarıyla
+parçaları zaten doğru yere indirir. Bu script iki durum için var:
 
-Bu script onları bulur ve ortak lib'e taşır:
-    sembol     → hardware/lib/rf_symbols.kicad_sym
-    footprint  → hardware/lib/rf_footprints.pretty/
-    3D model   → hardware/lib/3dmodels/
+1. JLCImport yanlışlıkla "Project" modunda kaldıysa parçalar kartın klasörüne
+   düşer (hardware/devboard/JLCImport.*). Script onları bulur, rf_jlc'ye taşır,
+   şema ve PCB'deki referansları düzeltir, kart klasörünü temizler:
+       python3 tools/lib_import.py            # hepsini taşı
+       python3 tools/lib_import.py --list     # sadece göster
 
-Ayrıca şema ve PCB dosyalarındaki "JLCImport:..." referanslarını
-"rf_symbols:..." / "rf_footprints:..." olarak düzeltir.
+2. PCM'den kurulan JLCPCB kütüphanesi gibi başka bir kütüphaneden parça kopyalamak:
+       python3 tools/lib_import.py --from ~/Documents/KiCad/10.0/3rdparty STM32F103C8T6
+   Bu modda kaynağa dokunulmaz.
 
-Kullanım (KiCad kapalıyken çalıştır):
-    python3 tools/lib_import.py                 # kartlardaki bütün parçaları taşı
-    python3 tools/lib_import.py --list          # ne var, sadece göster
-    python3 tools/lib_import.py C435835         # sadece bu parça (LCSC no ya da sembol adı)
-
-Başka bir kütüphaneden (ör. PCM'deki JLCPCB kütüphanesi) kopyalamak için:
-    python3 tools/lib_import.py --from ~/Documents/KiCad/10.0/3rdparty STM32F103C8T6
-Bu modda kaynak silinmez, sadece kopyalanır.
+KiCad kapalıyken çalıştır.
 """
 
 from __future__ import annotations
@@ -34,17 +27,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kicad_common import (  # noqa: E402
-    FP_LIB_DIR,
-    FP_LIB_NAME,
-    HARDWARE_DIR,
-    LIB_DIR,
-    MODEL_PATH_PREFIX,
-    MODELS_DIR,
-    REPO_ROOT,
-    SYM_LIB_FILE,
-    SYM_LIB_NAME,
-)
+from kicad_common import HARDWARE_DIR, JLC_LIB_NAME, LIB_DIR, REPO_ROOT  # noqa: E402
+
+# Parçalar JLCImport'un kendi kütüphanesine (rf_jlc) taşınır
+SYM_LIB_NAME = FP_LIB_NAME = JLC_LIB_NAME
+SYM_LIB_FILE = LIB_DIR / f"{JLC_LIB_NAME}.kicad_sym"
+FP_LIB_DIR = LIB_DIR / f"{JLC_LIB_NAME}.pretty"
+MODELS_DIR = LIB_DIR / f"{JLC_LIB_NAME}.3dshapes"
+MODEL_PATH_PREFIX = f"${{KIPRJMOD}}/../lib/{JLC_LIB_NAME}.3dshapes/"
 
 MODEL_EXTS = {".step", ".stp", ".wrl"}
 
