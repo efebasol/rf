@@ -11,6 +11,7 @@ Dosya biçimi:
     close: completed            # completed | not_planned | (yazma: açık kalır)
     reopen: true                # kapalı issue'yu yeniden açar
     check: all                  # gövdedeki bütün "- [ ]" kutularını işaretler
+    check: 1,2,4                # ya da sadece bu sıradaki kutuları (1'den başlar)
     labels_add: durum: incelenecek, öncelik: yüksek
     labels_remove: durum: engellendi
     ---
@@ -19,6 +20,7 @@ Dosya biçimi:
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -71,8 +73,17 @@ for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
         # Yorum yoksa da tekrar uygulanmasın diye işareti tek başına bırakmak yerine kısa not düş
         api(f"issues/{num}/comments", "POST", {"body": f"Issue güncellendi.\n\n{marker}"})
 
-    if meta.get("check") == "all" and issue.get("body"):
-        api(f"issues/{num}", "PATCH", {"body": issue["body"].replace("- [ ]", "- [x]")})
+    check = meta.get("check", "")
+    if check and issue.get("body"):
+        want = None if check == "all" else {int(x) for x in check.split(",") if x.strip()}
+        out, n = [], 0
+        for line in issue["body"].split("\n"):
+            if re.match(r"\s*- \[[ xX]\]", line):
+                n += 1
+                if want is None or n in want:
+                    line = line.replace("- [ ]", "- [x]", 1)
+            out.append(line)
+        api(f"issues/{num}", "PATCH", {"body": "\n".join(out)})
 
     add = labels(meta.get("labels_add", ""))
     if add:
