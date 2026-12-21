@@ -14,7 +14,7 @@ Böylece RF1'in SPI'ı (38–41) sol üste, RF2'nin SPI'ı (25–28) sağ üste 
 
 Bu kartta pinler iki gruba ayrılır:
 
-- **Sabit:** Donanım gereği belli bir pine bağlı olması gerekenler (SPI, interrupt, kristal, SWD, bootloader UART). Aşağıdaki tablolarda pini yazılı.
+- **Sabit:** Donanım gereği belli bir pine bağlı olması gerekenler (SPI, interrupt, kristal, SWD, bootloader UART, LED). Aşağıdaki tablolarda pini yazılı.
 - **Serbest:** Düz GPIO. Kart dizilirken yol hangi pine en kolay gidiyorsa ona bağlanır, sonra bu dosyaya yazılır. Tablolarda `—` ile gösterilir.
 
 ## RF1 → SPI1 (REMAP)
@@ -51,14 +51,13 @@ Bu kartta pinler iki gruba ayrılır:
 
 **EXTI kontrolü:** Interrupt hatları EXTI1, EXTI7, EXTI9 ve EXTI11. STM32F103'te aynı numaralı pinler (ör. PA7 ve PB7) aynı EXTI hattını paylaşır. İleride DIO2 ya da DIO3 da interrupt olarak kullanılacaksa 1, 7, 9 ve 11 numaralı pinlere bağlanmamalı.
 
-**Serbest pinler (13 sinyal için 18 pin):**
-PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA11, PA12, PA15, PB0, PB6, PB8, PB10, PB12, PC13
+**Serbest pinler (12 sinyal için 17 pin):**
+PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA11, PA12, PA15, PB0, PB6, PB8, PB10, PB12
 
 Bu pinleri seçerken:
 
 - PA15 reset'te JTAG pini (JTDI). JTAG kapatılınca (firmware notu 1) normal GPIO olur.
 - PA11 ve PA12 USB D−/D+ pinleri. Bu kartta USB doğrudan MCU'ya gitmediği için serbest.
-- PC13 en fazla 3 mA çekebilir ve yavaştır. LED için yeterli, başka iş için seçme.
 - PB10 ve PB11, I2C2'nin pinleri. İleride sensör eklenecekse I2C2 gerekebilir (firmware notu 2), PB11 zaten BUSY'de. I2C ihtimali varsa PB10'u boş bırak.
 
 ## Sistem pinleri
@@ -74,7 +73,7 @@ Bu pinleri seçerken:
 | SWCLK           | PA14 | 37 | SWD header J3 pin 2 |
 | USART1_TX       | PA9  | 30 | → CH340N RXD (USB-C üzerinden log) |
 | USART1_RX       | PA10 | 31 | ← CH340N TXD |
-| LED             | —    | —  | Serbest. 5.1k seri direnç |
+| LED             | PC13 | 2  | Aktif LOW (0 = yanar), 5.1k seri |
 
 ## SWD header (J3)
 
@@ -124,7 +123,7 @@ Bu pinleri seçerken:
 2. **I2C1 kullanma (errata).** SPI1 remap + I2C1 çakışıyor. Sensör gerekirse **I2C2 (PB10/PB11)**.
 3. **NSS yazılımla sürülür:** NSS LOW → komut + veri → NSS HIGH.
 4. **Her SPI komutundan önce BUSY'nin LOW olmasını bekle.**
-5. **LED:** pini belli olunca bağlantı yönüne göre (pine anot mu katot mu bağlı) aktif seviyeyi buraya yaz.
+5. **LED ters mantık:** `HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET)` → yanar.
 6. **Saat:** HSE 8 MHz × PLL 9 = 72 MHz. LSE'yi RTC için aç.
 7. **UART bootloader ile kurtarma:** BOOT basılı → RESET bas-bırak → BOOT bırak → STM32CubeProgrammer (UART, USART1).
 8. **ST-Link bağlarken:** USB-C takılıysa 3.3V kablosunu bağlama.
