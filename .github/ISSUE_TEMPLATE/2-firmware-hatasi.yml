@@ -1,0 +1,60 @@
+name: Firmware hatası
+description: STM32 kodunda beklenmeyen davranış
+title: "[firmware] "
+labels: ["tür: hata", "alan: firmware"]
+body:
+  - type: dropdown
+    id: uygulama
+    attributes:
+      label: Uygulama
+      options: [devboard_test, node, gateway, ortak (drivers / protocol)]
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Firmware sürümü
+      description: Açılışta seri porta yazan sürüm ya da commit.
+      placeholder: "fw 0.2.0 / a1b2c3d"
+    validations:
+      required: true
+  - type: dropdown
+    id: kart
+    attributes:
+      label: Kart
+      options: [devboard, node, gateway]
+  - type: input
+    id: rev
+    attributes:
+      label: Revizyon
+      placeholder: A
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen
+    validations:
+      required: true
+  - type: textarea
+    id: olan
+    attributes:
+      label: Olan
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Tekrarlama adımları
+      placeholder: |
+        1. RF1 TX, RF2 RX modunda başlat
+        2. SF9, 125 kHz ile 10 paket gönder
+        3. ...
+  - type: textarea
+    id: log
+    attributes:
+      label: Seri port çıktısı
+      render: text
+  - type: dropdown
+    id: oncelik
+    attributes:
+      label: Öncelik
+      options: [Yüksek, Orta, Düşük]

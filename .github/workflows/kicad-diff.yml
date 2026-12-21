@@ -1,0 +1,72 @@
+# Donanımı değiştiren her push ve PR için görsel fark üretir.
+# Actions sekmesinde ilgili çalışmayı aç → en altta "kicad-fark" artifact'ını indir → index.html'i aç.
+name: KiCad görsel fark
+
+on:
+  push:
+    paths:
+      - "hardware/**"
+  pull_request:
+    paths:
+      - "hardware/**"
+  workflow_dispatch:
+    inputs:
+      ref_a:
+        description: "Eski sürüm (ör. devboard-revA)"
+        required: true
+      ref_b:
+        description: "Yeni sürüm"
+        required: true
+        default: "main"
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.KICAD_IMAGE || 'kicad/kicad:10.0' }}
+      options: --user root
+    steps:
+      - name: git kur
+        run: apt-get update -qq && apt-get install -y -qq git > /dev/null
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Karşılaştırılacak sürümleri seç
+        id: refs
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            A="${{ github.event.pull_request.base.sha }}"; B="${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            A="${{ inputs.ref_a }}"; B="${{ inputs.ref_b }}"
+          else
+            A="${{ github.event.before }}"; B="${{ github.sha }}"
+          fi
+          # Yeni dal ya da ilk push: önceki commit yok
+          if [ -z "$A" ] || [ "$A" = "0000000000000000000000000000000000000000" ]; then
+            A="$(git rev-parse "$B~1" 2>/dev/null || true)"
+          fi
+          echo "a=$A" >> "$GITHUB_OUTPUT"
+          echo "b=$B" >> "$GITHUB_OUTPUT"
+
+      - name: Fark üret
+        if: steps.refs.outputs.a != ''
+        run: python3 tools/kicad_diff.py "${{ steps.refs.outputs.a }}" "${{ steps.refs.outputs.b }}"
+
+      - name: Özeti yaz
+        if: steps.refs.outputs.a != ''
+        run: |
+          echo "### KiCad farkı" >> "$GITHUB_STEP_SUMMARY"
+          grep -o '[0-9]* sayfa/katman değişti' build/diff/index.html >> "$GITHUB_STEP_SUMMARY" || true
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Görmek için aşağıdaki **kicad-fark** artifact'ını indir ve \`index.html\` dosyasını aç." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Farkı yükle
+        if: steps.refs.outputs.a != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-fark
+          path: build/diff/

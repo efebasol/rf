@@ -1,0 +1,54 @@
+name: Donanım hatası
+description: Şemada, PCB'de ya da üretilmiş bir kartta bulunan hata
+title: "[donanım] "
+labels: ["tür: hata", "alan: donanım"]
+body:
+  - type: dropdown
+    id: kart
+    attributes:
+      label: Kart
+      options: [devboard, node, gateway]
+    validations:
+      required: true
+  - type: input
+    id: rev
+    attributes:
+      label: Revizyon
+      description: Hatanın bulunduğu revizyon. Henüz üretilmediyse "çizim" yaz.
+      placeholder: A
+    validations:
+      required: true
+  - type: checkboxes
+    id: errata
+    attributes:
+      label: Üretilmiş kart
+      options:
+        - label: Hata üretilmiş bir kartta bulundu (errata.md'ye girecek)
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Sorun
+      description: Ne yanlış? Parça referansı (U3, R12), net adı ve pin numarası yaz.
+      placeholder: "U2 (LDL1117) çıkışında 3,3 V yerine 2,1 V var."
+    validations:
+      required: true
+  - type: textarea
+    id: nasil
+    attributes:
+      label: Nasıl fark edildi
+      description: Ölçüm, test adımı, ERC/DRC raporu, fotoğraf.
+  - type: textarea
+    id: gecici
+    attributes:
+      label: Geçici çözüm
+      description: Elindeki kartı çalıştırmak için ne yapıldı (kablo, kesilen yol, değiştirilen parça)?
+  - type: textarea
+    id: duzeltme
+    attributes:
+      label: Önerilen düzeltme
+      description: Sonraki revizyonda şemada / PCB'de ne değişmeli?
+  - type: dropdown
+    id: oncelik
+    attributes:
+      label: Öncelik
+      options: [Yüksek, Orta, Düşük]

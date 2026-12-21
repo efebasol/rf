@@ -1,0 +1,38 @@
+# Her push ve PR'da ERC, DRC ve kütüphane yolu kontrolü.
+# Hata varsa commit'in yanında kırmızı çarpı çıkar, raporlar artifact olarak indirilebilir.
+name: KiCad kontrol (ERC/DRC)
+
+on:
+  push:
+    paths:
+      - "hardware/**"
+      - "tools/kicad_check.py"
+      - "tools/kicad_common.py"
+      - ".github/workflows/kicad-check.yml"
+  pull_request:
+    paths:
+      - "hardware/**"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      # KiCad sürümü değişirse: Settings → Secrets and variables → Actions → Variables → KICAD_IMAGE
+      image: ${{ vars.KICAD_IMAGE || 'kicad/kicad:10.0' }}
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false   # 3D modeller kontrol için gerekmiyor, LFS kotası harcanmasın
+
+      - name: ERC / DRC / lib yolu
+        run: python3 tools/kicad_check.py
+
+      - name: Raporları yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erc-drc-raporlari
+          path: build/check/
+          if-no-files-found: ignore

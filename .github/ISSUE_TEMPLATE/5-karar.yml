@@ -1,0 +1,36 @@
+name: Tasarım kararı
+description: Karara bağlanması gereken bir tasarım sorusu (sonucu docs/decisions/ altına yazılır)
+title: "[karar] "
+labels: ["tür: karar"]
+body:
+  - type: dropdown
+    id: alan
+    attributes:
+      label: Alan
+      options: [Donanım, Firmware, Protokol, Yazılım, Araçlar]
+    validations:
+      required: true
+  - type: textarea
+    id: soru
+    attributes:
+      label: Karar verilecek soru
+      placeholder: "Gateway'de SX1262 mi kullanalım, SX1302 mi?"
+    validations:
+      required: true
+  - type: textarea
+    id: secenekler
+    attributes:
+      label: Seçenekler
+      description: Her seçeneğin artısı ve eksisi.
+    validations:
+      required: true
+  - type: textarea
+    id: kisitlar
+    attributes:
+      label: Kısıtlar
+      description: Bütçe, bulunabilirlik, güç, zaman.
+  - type: textarea
+    id: karar
+    attributes:
+      label: Karar
+      description: Karar verilince doldurulur.

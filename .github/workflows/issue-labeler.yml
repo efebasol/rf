@@ -1,0 +1,22 @@
+# Issue formunda seçilen kart / revizyon / alana göre etiketleri otomatik ekler.
+# Eşleştirme kuralları: .github/issue-labeler.yml
+name: Issue etiketle
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: github/issue-labeler@v3.4
+        with:
+          configuration-path: .github/issue-labeler.yml
+          enable-versioned-regex: 0
+          include-title: 0
+          repo-token: ${{ secrets.GITHUB_TOKEN }}

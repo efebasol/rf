@@ -1,0 +1,45 @@
+name: Görev
+description: Yapılacak somut bir iş
+title: "[görev] "
+labels: ["tür: görev"]
+body:
+  - type: dropdown
+    id: alan
+    attributes:
+      label: Alan
+      options: [Donanım, Firmware, Protokol, Yazılım, Araçlar]
+    validations:
+      required: true
+  - type: dropdown
+    id: kart
+    attributes:
+      label: Kart
+      options: [devboard, node, gateway, kart bağımsız]
+  - type: textarea
+    id: tanim
+    attributes:
+      label: Ne yapılacak
+    validations:
+      required: true
+  - type: textarea
+    id: liste
+    attributes:
+      label: Yapılacaklar
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: textarea
+    id: bitti
+    attributes:
+      label: Ne zaman bitmiş sayılır
+      description: Kabul ölçütü. Örn. "iki SX1262 arasında 100 paketin 100'ü ACK'lendi".
+  - type: input
+    id: bagli
+    attributes:
+      label: Bağlı issue'lar
+      placeholder: "#12, #15"
+  - type: dropdown
+    id: oncelik
+    attributes:
+      label: Öncelik
+      options: [Yüksek, Orta, Düşük]

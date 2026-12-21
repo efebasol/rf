@@ -1,0 +1,20 @@
+name: Soru
+description: Öğrenmek ya da anlamak istediğin bir konu
+title: "[soru] "
+labels: ["tür: soru"]
+body:
+  - type: dropdown
+    id: alan
+    attributes:
+      label: Alan
+      options: [Donanım, Firmware, Protokol, Yazılım, Araçlar]
+  - type: textarea
+    id: soru
+    attributes:
+      label: Soru
+    validations:
+      required: true
+  - type: textarea
+    id: denenen
+    attributes:
+      label: Şimdiye kadar ne biliyorum / ne denedim

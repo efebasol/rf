@@ -1,0 +1,33 @@
+name: Özellik / fikir
+description: Yeni bir özellik ya da geliştirme önerisi
+title: "[özellik] "
+labels: ["tür: özellik"]
+body:
+  - type: dropdown
+    id: alan
+    attributes:
+      label: Alan
+      options: [Donanım, Firmware, Protokol, Yazılım, Araçlar]
+    validations:
+      required: true
+  - type: textarea
+    id: ihtiyac
+    attributes:
+      label: İhtiyaç
+      description: Hangi sorunu çözüyor ya da neyi mümkün kılıyor?
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Öneri
+      description: Nasıl yapılabilir?
+  - type: textarea
+    id: alternatif
+    attributes:
+      label: Düşünülen alternatifler
+  - type: dropdown
+    id: oncelik
+    attributes:
+      label: Öncelik
+      options: [Yüksek, Orta, Düşük]

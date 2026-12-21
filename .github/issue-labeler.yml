@@ -1,0 +1,35 @@
+# Issue formlarındaki seçimleri etikete çevirir.
+# Formda "### Kart" başlığının altında seçilen değer aranır.
+
+"kart: devboard":
+  - '### Kart\s+devboard'
+"kart: node":
+  - '### Kart\s+node'
+"kart: gateway":
+  - '### Kart\s+gateway'
+
+"rev: A":
+  - '### Revizyon\s+(rev\s*)?A\b'
+"rev: B":
+  - '### Revizyon\s+(rev\s*)?B\b'
+
+"alan: donanım":
+  - '### Alan\s+Donanım'
+"alan: firmware":
+  - '### Alan\s+Firmware'
+"alan: protokol":
+  - '### Alan\s+Protokol'
+"alan: yazılım":
+  - '### Alan\s+Yazılım'
+"alan: araçlar":
+  - '### Alan\s+Araçlar'
+
+"öncelik: yüksek":
+  - '### Öncelik\s+Yüksek'
+"öncelik: orta":
+  - '### Öncelik\s+Orta'
+"öncelik: düşük":
+  - '### Öncelik\s+Düşük'
+
+"tür: errata":
+  - '- \[[xX]\] Hata üretilmiş bir kartta bulundu'

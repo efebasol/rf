@@ -1,0 +1,57 @@
+# <kart>-rev<X> tag'i push edilince üretim çıktılarını yeniden üretir ve GitHub Release'e ekler.
+# Örnek: git tag -a devboard-revA -m "..." && git push origin devboard-revA
+name: Donanım release
+
+on:
+  push:
+    tags:
+      - "*-rev*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.KICAD_IMAGE || 'kicad/kicad:10.0' }}
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Tag'i çöz
+        id: tag
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          echo "board=${TAG%-rev*}" >> "$GITHUB_OUTPUT"
+          echo "rev=${TAG##*-rev}" >> "$GITHUB_OUTPUT"
+
+      - name: Kontrol (ERC/DRC temiz değilse release çıkmaz)
+        run: python3 tools/kicad_check.py "${{ steps.tag.outputs.board }}"
+
+      - name: Üretim çıktıları
+        run: >
+          python3 tools/export_production.py
+          "${{ steps.tag.outputs.board }}" "${{ steps.tag.outputs.rev }}"
+          --out release --force
+
+      - name: Release oluştur
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.tag.outputs.board }} rev${{ steps.tag.outputs.rev }}
+          body: |
+            **${{ steps.tag.outputs.board }} rev${{ steps.tag.outputs.rev }}** üretim çıktıları.
+
+            - `*-gerber.zip`: üreticiye yüklenecek dosya
+            - `bom.csv`: malzeme listesi
+            - `positions.csv`: dizgi konumları
+            - `schematic.pdf`: şema
+
+            Bilinen hatalar: `hardware/${{ steps.tag.outputs.board }}/production/rev${{ steps.tag.outputs.rev }}/errata.md`
+          files: |
+            release/*.zip
+            release/bom.csv
+            release/positions.csv
+            release/schematic.pdf
