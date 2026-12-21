@@ -1,0 +1,26 @@
+# --- KiCad ---
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+\#auto_saved_files\#
+*.bak
+
+# --- Firmware / derleme ---
+build/
+Debug/
+Release/
+cmake-build-*/
+*.o
+*.d
+*.elf
+*.map
+*.su
+
+# --- İşletim sistemi / editör ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
