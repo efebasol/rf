@@ -123,7 +123,7 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `tools/lib_import.py` | JLCImport ile indirilen parçaları ortak lib'e taşır, footprint ve 3D model yollarını düzeltir. |
+| `tools/lib_import.py` | JLCImport'un kart klasörüne indirdiği parçaları ortak lib'e taşır, yolları ve şema/PCB referanslarını düzeltir. |
 | `tools/kicad_check.py` | Bütün kartlarda ERC, DRC ve mutlak yol kontrolü yapar. GitHub Actions da bunu çalıştırır. |
 | `tools/kicad_diff.py` | İki sürüm arasındaki şema ve PCB farkını tarayıcıda açılan bir sayfa olarak gösterir. |
 | `tools/export_production.py` | Gerber, delik, BOM, pozisyon ve şema PDF'ini `production/revX/` altına üretir. |
@@ -198,15 +198,27 @@ ${KIPRJMOD}/../lib/3dmodels/<model>.step     ← footprint içindeki 3D model yo
 
 ### JLCImport'tan parça almak
 
-JLCImport parçaları kendi klasörüne indiriyor. Projede kullanmadan önce ortak lib'e taşı:
+JLCImport indirdiği parçayı o an açık olan kartın klasörüne kaydeder (`hardware/devboard/JLCImport.kicad_sym`, `JLCImport.pretty/`, `JLCImport.3dshapes/`). Parçayı indirip şemaya yerleştirdikten sonra KiCad'i kapat ve şunu çalıştır:
 
 ```
-python3 tools/lib_import.py --from <JLCImport klasörü> --list    # ne var, bak
-python3 tools/lib_import.py C435835                               # LCSC no ya da sembol adıyla
-python3 tools/lib_import.py --all                                 # hepsini
+python3 tools/lib_import.py           # kartlardaki bütün parçaları ortak lib'e taşı
+python3 tools/lib_import.py --list    # sadece ne olduğunu göster
 ```
 
-Script sembolü `rf_symbols`'a, footprint'i `rf_footprints.pretty/`'ye, 3D modeli `3dmodels/`'e kopyalar. Sembolün Footprint alanını ve footprint'in 3D model yolunu göreli hâle getirir. `--from` bir kez verilince hatırlanır. Footprint'i bulunamayan sembol aktarılmaz, çünkü PCB'de kırık footprint olur. Lib'de zaten olan parçaya dokunulmaz, üzerine yazmak için `--force` ver.
+Script her parça için:
+
+1. Sembolü `rf_symbols`'a, footprint'i `rf_footprints.pretty/`'ye, 3D modeli (`.wrl` ve `.step`) `3dmodels/`'e taşır.
+2. Footprint alanını ve 3D model yolunu göreli hâle getirir.
+3. Şema ve PCB'deki `JLCImport:...` referanslarını `rf_symbols:...` / `rf_footprints:...` yapar.
+4. Kart klasöründeki kopyayı ve lib tablosundaki JLCImport satırını siler.
+
+Footprint'i bulunamayan sembol aktarılmaz, çünkü PCB'de kırık footprint olur. Ortak lib'de aynı adla parça varsa üzerine yazılmaz, yazmak için `--force` verilir. Kart klasöründe taşınmamış parça kalırsa `kicad_check.py` hata verir.
+
+PCM'den kurulan JLCPCB kütüphanesi gibi başka bir kütüphaneden parça kopyalamak için `--from` kullanılır. Bu modda kaynağa dokunulmaz:
+
+```
+python3 tools/lib_import.py --from ~/Documents/KiCad/10.0/3rdparty STM32F103C8T6
+```
 
 ## Firmware kuralları
 

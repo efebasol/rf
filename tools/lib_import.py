@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""JLCImport (ya da başka bir araç) ile indirilen parçaları ortak lib'e taşır.
+"""Kart klasörlerine düşen parçaları ortak lib'e taşır.
 
-Sembolü hardware/lib/rf_symbols.kicad_sym içine, footprint'i rf_footprints.pretty/
-içine, 3D modeli 3dmodels/ içine kopyalar. Bu sırada:
-  - sembolün Footprint alanını "rf_footprints:<ad>" yapar,
-  - footprint'in 3D model yolunu "${KIPRJMOD}/../lib/3dmodels/<dosya>" yapar.
-Böylece parça Mac'te de Windows'ta da açılır.
+JLCImport parçayı açık olan kartın klasörüne kaydeder:
+    hardware/devboard/JLCImport.kicad_sym
+    hardware/devboard/JLCImport.pretty/
+    hardware/devboard/JLCImport.3dshapes/
 
-Kullanım:
-    python3 tools/lib_import.py --from ~/Documents/KiCad/JLCImport --list
-    python3 tools/lib_import.py --from ~/Documents/KiCad/JLCImport C25804 STM32F103C8T6
-    python3 tools/lib_import.py --all
-    python3 tools/lib_import.py --all --move     # kaynaktan sil (sadece footprint/model dosyaları)
+Bu script onları bulur ve ortak lib'e taşır:
+    sembol     → hardware/lib/rf_symbols.kicad_sym
+    footprint  → hardware/lib/rf_footprints.pretty/
+    3D model   → hardware/lib/3dmodels/
 
---from bir kez verilince tools/.lib_import_source dosyasına kaydedilir,
-sonraki seferlerde tekrar yazmaya gerek kalmaz.
-Parça adı, sembol adının içinde geçen herhangi bir parça olabilir (büyük/küçük harf fark etmez).
+Ayrıca şema ve PCB dosyalarındaki "JLCImport:..." referanslarını
+"rf_symbols:..." / "rf_footprints:..." olarak düzeltir.
+
+Kullanım (KiCad kapalıyken çalıştır):
+    python3 tools/lib_import.py                 # kartlardaki bütün parçaları taşı
+    python3 tools/lib_import.py --list          # ne var, sadece göster
+    python3 tools/lib_import.py C435835         # sadece bu parça (LCSC no ya da sembol adı)
+
+Başka bir kütüphaneden (ör. PCM'deki JLCPCB kütüphanesi) kopyalamak için:
+    python3 tools/lib_import.py --from ~/Documents/KiCad/10.0/3rdparty STM32F103C8T6
+Bu modda kaynak silinmez, sadece kopyalanır.
 """
 
 from __future__ import annotations
@@ -31,12 +37,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kicad_common import (  # noqa: E402
     FP_LIB_DIR,
     FP_LIB_NAME,
+    HARDWARE_DIR,
+    LIB_DIR,
     MODEL_PATH_PREFIX,
     MODELS_DIR,
+    REPO_ROOT,
     SYM_LIB_FILE,
+    SYM_LIB_NAME,
 )
 
-SOURCE_FILE = Path(__file__).resolve().parent / ".lib_import_source"
 MODEL_EXTS = {".step", ".stp", ".wrl"}
 
 
@@ -119,170 +128,231 @@ def remove_symbol(lib_file: Path, name: str) -> None:
 # Kaynak taraması
 # ---------------------------------------------------------------------------
 
-def find_footprint(src: Path, name: str) -> Path | None:
-    hits = list(src.rglob(f"{name}.kicad_mod"))
-    return hits[0] if hits else None
+class Source:
+    """Bir .kicad_sym dosyası ve onun footprint / model aradığı kök klasör."""
+
+    def __init__(self, sym_file: Path, search_root: Path):
+        self.sym_file = sym_file
+        self.root = search_root
+        self.nickname = sym_file.stem
+        self.symbols = symbol_blocks(sym_file.read_text(encoding="utf-8"))
+
+    def find_footprint(self, name: str) -> Path | None:
+        hits = list(self.root.rglob(f"{name}.kicad_mod"))
+        return hits[0] if hits else None
+
+    def find_model(self, model_ref: str, fp_file: Path) -> Path | None:
+        """Footprint içindeki model yolunu çözer; bulamazsa dosya adını kaynakta arar."""
+        expanded = model_ref.replace("${KIPRJMOD}", str(fp_file.parent.parent))
+        p = Path(os.path.expandvars(expanded)).expanduser()
+        if not p.is_absolute():
+            p = (fp_file.parent / p).resolve()
+        if p.exists():
+            return p
+        base = Path(model_ref.replace("\\", "/")).name
+        stem = Path(base).stem
+        for f in self.root.rglob("*"):
+            if f.suffix.lower() in MODEL_EXTS and (f.name == base or f.stem == stem):
+                return f
+        return None
 
 
-def find_model(src: Path, model_ref: str, fp_file: Path) -> Path | None:
-    """Footprint içindeki model yolunu çözer; bulamazsa dosya adını kaynakta arar."""
-    expanded = os.path.expandvars(model_ref.replace("${KIPRJMOD}", str(fp_file.parent.parent)))
-    p = Path(expanded).expanduser()
-    if not p.is_absolute():
-        p = (fp_file.parent / p).resolve()
-    if p.exists():
-        return p
-    base = Path(model_ref.replace("\\", "/")).name
-    stem = Path(base).stem
-    for f in src.rglob("*"):
-        if f.suffix.lower() in MODEL_EXTS and (f.name == base or f.stem == stem):
-            return f
-    return None
+def board_sources() -> list[Source]:
+    """Kart klasörlerinde (lib hariç) duran .kicad_sym dosyaları."""
+    out = []
+    for board in sorted(p for p in HARDWARE_DIR.iterdir() if p.is_dir() and p != LIB_DIR):
+        for sym in sorted(board.glob("*.kicad_sym")):
+            out.append(Source(sym, board))
+    return out
 
 
-def load_source_symbols(src: Path) -> dict[str, tuple[str, Path]]:
-    found: dict[str, tuple[str, Path]] = {}
-    files = [src] if src.is_file() else sorted(src.rglob("*.kicad_sym"))
-    for f in files:
-        for name, block in symbol_blocks(f.read_text(encoding="utf-8")).items():
-            found.setdefault(name, (block, f))
-    return found
+def external_sources(path: Path) -> list[Source]:
+    files = [path] if path.is_file() else sorted(path.rglob("*.kicad_sym"))
+    root = path.parent if path.is_file() else path
+    return [Source(f, root) for f in files]
+
+
+def rewrite_references(renames: dict[str, str]) -> list[Path]:
+    """Şema ve PCB dosyalarındaki "eskiLib:Ad" referanslarını yeni lib adına çevirir."""
+    changed = []
+    if not renames:
+        return changed
+    for f in sorted(HARDWARE_DIR.glob("*/*.kicad_sch")) + sorted(HARDWARE_DIR.glob("*/*.kicad_pcb")):
+        text = f.read_text(encoding="utf-8")
+        new = text
+        for old, rep in renames.items():
+            new = new.replace(f'"{old}"', f'"{rep}"')
+        if new != text:
+            f.write_text(new, encoding="utf-8")
+            changed.append(f)
+    return changed
 
 
 # ---------------------------------------------------------------------------
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Parçaları ortak KiCad lib'ine taşır")
-    parser.add_argument("parts", nargs="*", help="Aktarılacak sembol adları ya da LCSC numaraları")
-    parser.add_argument("--from", dest="src", help="JLCImport'un parçaları kaydettiği klasör")
-    parser.add_argument("--all", action="store_true", help="Kaynaktaki bütün sembolleri aktar")
-    parser.add_argument("--list", action="store_true", help="Kaynaktakileri listele, bir şey yapma")
-    parser.add_argument("--force", action="store_true", help="Lib'de aynı adla varsa üzerine yaz")
-    parser.add_argument("--move", action="store_true", help="Aktarılan footprint ve modelleri kaynaktan sil")
+    parser.add_argument("parts", nargs="*", help="Sadece bu parçalar (sembol adı ya da LCSC no)")
+    parser.add_argument("--from", dest="src", help="Kart klasörleri yerine başka bir kütüphaneden kopyala")
+    parser.add_argument("--list", action="store_true", help="Bulunan parçaları göster, bir şey yapma")
+    parser.add_argument("--force", action="store_true", help="Ortak lib'de aynı adla varsa üzerine yaz")
     args = parser.parse_args()
 
-    if args.src:
-        src = Path(args.src).expanduser().resolve()
-        SOURCE_FILE.write_text(str(src), encoding="utf-8")
-    elif SOURCE_FILE.exists():
-        src = Path(SOURCE_FILE.read_text(encoding="utf-8").strip())
+    external = bool(args.src)
+    if external:
+        src_path = Path(args.src).expanduser().resolve()
+        if not src_path.exists():
+            sys.exit(f"Kaynak bulunamadı: {src_path}")
+        sources = external_sources(src_path)
     else:
-        sys.exit("Kaynak klasör yok. İlk seferde --from <JLCImport klasörü> ver.")
-    if not src.exists():
-        sys.exit(f"Kaynak bulunamadı: {src}")
+        sources = board_sources()
 
-    source = load_source_symbols(src)
-    if not source:
-        sys.exit(f"{src} içinde .kicad_sym bulunamadı")
-
-    if args.list:
-        print(f"Kaynak: {src}")
-        for name, (block, f) in sorted(source.items()):
-            print(f"  {name:40s} fp: {symbol_footprint(block) or '-'}")
+    entries = [(s, n) for s in sources for n in s.symbols]
+    if not entries:
+        print("Kart klasörlerinde taşınacak parça yok." if not external else "Kaynakta sembol bulunamadı.")
         return 0
 
-    if args.all:
-        selected = list(source)
-    elif args.parts:
+    if args.list:
+        for s, n in entries:
+            print(f"  {n:40s} fp: {symbol_footprint(s.symbols[n]) or '-':40s} "
+                  f"({s.sym_file.relative_to(REPO_ROOT) if not external else s.sym_file})")
+        return 0
+
+    if args.parts:
         selected = []
         for q in args.parts:
-            matches = [n for n in source if q.lower() in n.lower()]
-            if not matches:
-                # LCSC numarası sembol adında değil, alanlarda olabilir
-                matches = [n for n, (b, _) in source.items() if q.lower() in b.lower()]
-            if not matches:
-                print(f"! '{q}' kaynakta yok, atlandı")
-            selected += [m for m in matches if m not in selected]
+            ql = q.lower()
+            hits = [e for e in entries if ql in e[1].lower()] or \
+                   [e for e in entries if ql in e[0].symbols[e[1]].lower()]
+            if not hits:
+                print(f"! '{q}' bulunamadı, atlandı")
+            selected += [h for h in hits if h not in selected]
+    elif external:
+        sys.exit("--from ile kullanırken parça adı ver (kütüphanenin tamamı kopyalanmaz).")
     else:
-        sys.exit("Parça adı ver, ya da --all / --list kullan.")
+        selected = entries
 
     # extends ile türetilen sembollerin atasını da al
-    for name in list(selected):
-        parent = symbol_parent(source[name][0])
-        if parent and parent in source and parent not in selected:
-            selected.insert(0, parent)
+    for s, n in list(selected):
+        parent = symbol_parent(s.symbols[n])
+        if parent and parent in s.symbols and (s, parent) not in selected:
+            selected.insert(0, (s, parent))
 
     FP_LIB_DIR.mkdir(parents=True, exist_ok=True)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     existing = symbol_blocks(SYM_LIB_FILE.read_text(encoding="utf-8"))
 
     new_blocks: list[str] = []
-    moved: list[Path] = []
+    renames: dict[str, str] = {}
+    to_delete: list[Path] = []
+    done_symbols: list[tuple[Source, str]] = []
     report: list[str] = []
 
-    for name in selected:
-        block, sym_file = source[name]
+    for s, name in selected:
+        block = s.symbols[name]
         line = f"{name}:"
 
         if name in existing and not args.force:
-            report.append(f"{line} lib'de zaten var, atlandı (--force ile üzerine yaz)")
+            # Zaten ortak lib'de: referansları yine de düzelt, kart kopyasını temizle
+            renames[f"{s.nickname}:{name}"] = f"{SYM_LIB_NAME}:{name}"
+            fp_ref = symbol_footprint(block)
+            if fp_ref and (FP_LIB_DIR / f"{fp_ref.split(':', 1)[-1]}.kicad_mod").exists():
+                renames[fp_ref] = f"{FP_LIB_NAME}:{fp_ref.split(':', 1)[-1]}"
+            done_symbols.append((s, name))
+            report.append(f"{line} ortak lib'de zaten var, referanslar ona bağlandı")
             continue
 
         fp_ref = symbol_footprint(block)
-        if fp_ref:
-            fp_name = fp_ref.split(":", 1)[-1]
-            fp_src = find_footprint(src, fp_name)
-            fp_dst = FP_LIB_DIR / f"{fp_name}.kicad_mod"
-            if fp_src:
-                fp_text = fp_src.read_text(encoding="utf-8")
-                model_msgs = []
+        if not fp_ref:
+            report.append(f"{line} footprint alanı boş, aktarılmadı")
+            continue
 
-                def fix_model(m: re.Match) -> str:
-                    ref = m.group(2) if m.group(2) is not None else m.group(3)
-                    model = find_model(src, ref, fp_src)
-                    if not model:
-                        model_msgs.append(f"3D model bulunamadı ({Path(ref).name})")
-                        return m.group(0)
-                    dst = MODELS_DIR / model.name
-                    if not dst.exists() or args.force:
-                        shutil.copy2(model, dst)
-                        moved.append(model)
-                    model_msgs.append(f"3D: {model.name}")
-                    return f'{m.group(1)}"{MODEL_PATH_PREFIX}{model.name}"'
+        fp_name = fp_ref.split(":", 1)[-1]
+        fp_dst = FP_LIB_DIR / f"{fp_name}.kicad_mod"
+        fp_src = s.find_footprint(fp_name)
 
-                fp_text = re.sub(r'(\(model\s+)(?:"((?:[^"\\]|\\.)*)"|([^\s)"]+))', fix_model, fp_text)
+        if fp_src:
+            fp_text = fp_src.read_text(encoding="utf-8")
+            notes = []
 
-                if fp_dst.exists() and not args.force:
-                    line += f" footprint {fp_name} zaten var, korundu"
-                else:
-                    fp_dst.write_text(fp_text, encoding="utf-8")
-                    moved.append(fp_src)
-                    line += f" footprint {fp_name}"
-                if model_msgs:
-                    line += " · " + ", ".join(model_msgs)
-                block = set_symbol_footprint(block, fp_name)
-            elif (FP_LIB_DIR / f"{fp_name}.kicad_mod").exists():
-                block = set_symbol_footprint(block, fp_name)
-                line += f" footprint {fp_name} lib'de zaten vardı"
+            def fix_model(m: re.Match) -> str:
+                ref = m.group(2) if m.group(2) is not None else m.group(3)
+                model = s.find_model(ref, fp_src)
+                if not model:
+                    notes.append(f"3D model bulunamadı ({Path(ref).name})")
+                    return m.group(0)
+                # Aynı adlı .step / .wrl kardeşlerini de taşı
+                for sib in model.parent.glob(model.stem + ".*"):
+                    if sib.suffix.lower() in MODEL_EXTS:
+                        dst = MODELS_DIR / sib.name
+                        if not dst.exists() or args.force:
+                            shutil.copy2(sib, dst)
+                        to_delete.append(sib)
+                notes.append(f"3D: {model.stem}")
+                return f'{m.group(1)}"{MODEL_PATH_PREFIX}{model.name}"'
+
+            fp_text = re.sub(r'(\(model\s+)(?:"((?:[^"\\]|\\.)*)"|([^\s)"]+))', fix_model, fp_text)
+
+            if fp_dst.exists() and not args.force:
+                line += f" footprint {fp_name} ortak lib'de zaten var, korundu"
             else:
-                report.append(f"{line} ! footprint {fp_name} kaynakta bulunamadı, sembol aktarılmadı "
-                              f"(PCB'de kırık footprint olurdu)")
-                continue
+                fp_dst.write_text(fp_text, encoding="utf-8")
+                line += f" footprint {fp_name}"
+            to_delete.append(fp_src)
+            if notes:
+                line += " · " + ", ".join(notes)
+        elif fp_dst.exists():
+            line += f" footprint {fp_name} ortak lib'de zaten vardı"
         else:
-            line += " (footprint alanı boş)"
+            report.append(f"{line} ! footprint {fp_name} bulunamadı, aktarılmadı (PCB'de kırık footprint olurdu)")
+            continue
 
+        block = set_symbol_footprint(block, fp_name)
         if name in existing:
             remove_symbol(SYM_LIB_FILE, name)
         new_blocks.append(block)
+        renames[f"{s.nickname}:{name}"] = f"{SYM_LIB_NAME}:{name}"
+        renames[fp_ref] = f"{FP_LIB_NAME}:{fp_name}"
+        done_symbols.append((s, name))
         report.append(line)
 
     if new_blocks:
         append_symbols(SYM_LIB_FILE, new_blocks)
 
-    print("\n".join(report) or "Aktarılacak bir şey yok.")
+    changed = rewrite_references(renames)
 
-    if args.move:
-        for f in moved:
-            try:
-                f.unlink()
-            except OSError as e:
-                print(f"! {f} silinemedi: {e}")
-        print("Not: semboller kaynak .kicad_sym dosyasından silinmedi, onu JLCImport yönetiyor.")
+    # Kart klasöründen taşındıysa oradaki kopyaları sil
+    if not external:
+        for s, name in done_symbols:
+            remove_symbol(s.sym_file, name)
+        for f in to_delete:
+            f.unlink(missing_ok=True)
+        for s in sources:
+            if not symbol_blocks(s.sym_file.read_text(encoding="utf-8")):
+                s.sym_file.unlink()
+                for d in (s.root / f"{s.nickname}.pretty", s.root / f"{s.nickname}.3dshapes"):
+                    if d.is_dir() and not any(d.iterdir()):
+                        d.rmdir()
+                # Kartın lib tablosundan da çıkar; yoksa KiCad "kütüphane bulunamadı" der.
+                # JLCImport bir sonraki indirmede kendisi geri ekler.
+                for table in ("sym-lib-table", "fp-lib-table"):
+                    t = s.root / table
+                    if t.exists():
+                        lines = t.read_text(encoding="utf-8").splitlines(keepends=True)
+                        kept = [ln for ln in lines if f'(name "{s.nickname}")' not in ln]
+                        if kept != lines:
+                            t.write_text("".join(kept), encoding="utf-8")
 
-    if any(p.suffix.lower() in MODEL_EXTS for p in moved) and not shutil.which("git-lfs"):
+    print("\n".join(report))
+    print(f"\n{len(new_blocks)} parça ortak lib'e eklendi.")
+    if changed:
+        print("Referansları düzeltilen dosyalar:")
+        for f in changed:
+            print("   ", f.relative_to(REPO_ROOT))
+        print("KiCad açıksa bu dosyaları kapatıp yeniden aç.")
+
+    if any(p.suffix.lower() in MODEL_EXTS for p in MODELS_DIR.iterdir()) and not shutil.which("git-lfs"):
         print("\n! git-lfs kurulu değil. 3D modeller LFS'e girmeli: brew install git-lfs && git lfs install")
-
-    print(f"\n{len(new_blocks)} sembol aktarıldı → {SYM_LIB_FILE.relative_to(SYM_LIB_FILE.parents[2])}")
     return 0
 
 

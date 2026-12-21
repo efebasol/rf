@@ -67,6 +67,10 @@ def main() -> int:
     lib_problems = check_lib_paths(HARDWARE_DIR / "lib")
     for b in boards:
         lib_problems += check_lib_paths(b.parent)
+    for stray in sorted(HARDWARE_DIR.glob("*/*.kicad_sym")):
+        if stray.parent.name != "lib":
+            lib_problems.append(f"{stray.relative_to(REPO_ROOT)}: kart içinde kütüphane var, "
+                                f"'python3 tools/lib_import.py' ile ortak lib'e taşı")
     if lib_problems:
         failed = True
         print("✗ Mutlak yol bulundu (Mac ↔ Windows arasında kırılır):")

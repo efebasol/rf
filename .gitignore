@@ -28,4 +28,3 @@ desktop.ini
 # --- Araçlar ---
 __pycache__/
 *.pyc
-tools/.lib_import_source
