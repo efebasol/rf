@@ -1,18 +1,21 @@
-# .github/issues/ altındaki her dosyayı efebasol-ai[bot] adına issue olarak açar ve efebasol'a atar.
-# Aynı başlıkta issue zaten varsa (açık ya da kapalı) tekrar açmaz.
+# efebasol-ai[bot] adına issue yönetimi:
+#   .github/issues/*.md         → yeni issue açar, efebasol'a atar (aynı başlık varsa açmaz)
+#   .github/issue-updates/*.md  → mevcut issue'ya yorum yazar, kutuları işaretler, etiket
+#                                 değiştirir, kapatır (her dosya bir kez uygulanır)
 #
 # Gerekenler (bir kez):
 #   - efebasol-ai GitHub App'i bu repoya kurulu olmalı (Issues: Read and write)
 #   - Settings → Secrets and variables → Actions:
 #       Variables → AI_APP_ID          = App ID
 #       Secrets   → AI_APP_PRIVATE_KEY = App'in .pem dosyasının içeriği
-name: Issue'ları aç
+name: Issue'ları yönet
 
 on:
   push:
     branches: [main]
     paths:
       - ".github/issues/**"
+      - ".github/issue-updates/**"
   workflow_dispatch:
 
 permissions:
@@ -51,3 +54,9 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           ASSIGNEE: efebasol
         run: python3 .github/scripts/create_issues.py
+
+      - name: Issue'ları güncelle
+        if: steps.guard.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 .github/scripts/update_issues.py
