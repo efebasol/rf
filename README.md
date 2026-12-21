@@ -35,7 +35,7 @@ Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattı üzerinden yapılı
 
 | Parça | Durum |
 |---|---|
-| devboard | Şema çiziliyor (revA) |
+| devboard | Şema tamamlandı, layout'a geçiliyor (revA) |
 | node | Başlanmadı |
 | gateway | Başlanmadı |
 | firmware | Başlanmadı |

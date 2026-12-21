@@ -1,0 +1,166 @@
+(footprint "LDL1117S33R"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "-40℃~+125℃@(Tj) 1 1.2A 18V 3.3V 500uA 600mV@(1.2A) 60uVrms 87dB@(120Hz) Fixed Over Current Protection、Thermal Shutdown Positive SOT-223-4 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+	(tags "C435835 LDL1117S33R SOT-223-4_L6.5-W3.5-P2.30-LS7.0-BR STMicroelectronics")
+	(property "Reference" "REF**"
+		(at 0 -4.326206 0)
+		(layer "F.SilkS")
+		(uuid "edc8ada7-da3b-46de-abfa-e8e6eb29756a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "~"
+		(at 0 4.326206 0)
+		(layer "F.Fab")
+		(uuid "f2eec86b-1572-44be-8494-c040df559ec2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_STMicroelectronics-LDL1117S33R_C435835.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c5d565bd-8386-4e2d-bc53-21ae8874c3dd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "-40℃~+125℃@(Tj) 1 1.2A 18V 3.3V 500uA 600mV@(1.2A) 60uVrms 87dB@(120Hz) Fixed Over Current Protection、Thermal Shutdown Positive SOT-223-4 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "89924637-0112-4177-b6a1-0e852a947f76")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C435835"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "01a734dd-6d56-468f-accd-7b5792d7ab09")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.371397 -3.326206)
+		(end 1.371397 -3.326206)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6bc8082f-863e-46ac-9443-b29fe7ee5541")
+	)
+	(fp_line
+		(start -1.371397 3.326206)
+		(end -1.371397 -3.326206)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9556ff78-5254-4252-a015-db3fc6fdf3f9")
+	)
+	(fp_line
+		(start 1.371397 -3.326206)
+		(end 1.371397 3.326206)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9bfe0a5f-1288-4f47-a43b-4c3514e396f0")
+	)
+	(fp_line
+		(start 1.371397 3.326206)
+		(end -1.371397 3.326206)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1efeee12-800b-4047-8810-ad251e2f3f20")
+	)
+	(fp_rect
+		(start -4.2 -3.6)
+		(end 4.2 3.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9b95f3cb-9753-4da2-8506-f01120656e2a")
+	)
+	(fp_circle
+		(center 3.556 2.413)
+		(end 3.806 2.413)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1e5ed500-2156-4a8f-b5f6-6f2d7ebb48d1")
+	)
+	(pad "1" smd rect
+		(at 2.835 2.3)
+		(size 2.47 0.98)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f9c2ec6b-f5d4-4f9a-b22c-5388fbc6d160")
+	)
+	(pad "2" smd rect
+		(at 2.835 0)
+		(size 2.47 0.98)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3589ee45-2f6d-40e4-ba10-be0cb8b281c4")
+	)
+	(pad "3" smd rect
+		(at 2.835 -2.3)
+		(size 2.47 0.98)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8c8431fa-3316-49fc-8601-f428766a5bf5")
+	)
+	(pad "4" smd rect
+		(at -2.835 0)
+		(size 2.47 3.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e6d4b060-7b7e-4662-b925-bdc00ca51223")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/rf_jlc.3dshapes/LDL1117S33R.wrl"
+		(offset
+			(xyz 0 0 0.049394)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

@@ -1,7 +1,7 @@
 # devboard — Pin Haritası
 
 MCU: STM32F103C8T6 (LQFP48)
-Radyolar: 2 × Ai-Thinker Ra-01SH (SX1262, 868 MHz)
+Radyolar: 2 × Ai-Thinker Ra-01SH (SX1262, 868 MHz). RF1 = U4, RF2 = U5 (lora_modules.kicad_sch)
 
 > Bu dosya şemayla birlikte güncellenecek. Şemada bir pin değişirse önce burayı düzelt.
 
@@ -17,7 +17,7 @@ Bu kartta pinler iki gruba ayrılır:
 - **Sabit:** Donanım gereği belli bir pine bağlı olması gerekenler (SPI, interrupt, kristal, SWD, bootloader UART, LED). Aşağıdaki tablolarda pini yazılı.
 - **Serbest:** Düz GPIO. Kart dizilirken yol hangi pine en kolay gidiyorsa ona bağlanır, sonra bu dosyaya yazılır. Tablolarda `—` ile gösterilir.
 
-## RF1 → SPI1 (REMAP)
+## RF1 (U4) → SPI1 (REMAP)
 
 | Sinyal | MCU pini | LQFP48 pin | Not |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Bu kartta pinler iki gruba ayrılır:
 | RF1_DIO2 | —    | —  | Serbest. Giriş |
 | RF1_DIO3 | —    | —  | Serbest. Giriş |
 
-## RF2 → SPI2
+## RF2 (U5) → SPI2
 
 | Sinyal | MCU pini | LQFP48 pin | Not |
 |---|---|---|---|
@@ -64,8 +64,8 @@ Bu pinleri seçerken:
 
 | İşlev | MCU pini | LQFP48 pin | Not |
 |---|---|---|---|
-| HSE 8 MHz       | OSC_IN / OSC_OUT (PD0/PD1) | 5 / 6 | YXC 8 MHz, CL 20 pF, load C = 30 pF |
-| LSE 32.768 kHz  | PC14 / PC15 | 3 / 4 | Raltron R38, CL 6 pF, load C = 4.7 pF |
+| HSE 8 MHz       | OSC_IN / OSC_OUT (PD0/PD1) | 5 / 6 | X1, YXC X50328MSB2GI (LCSC C115962), CL 20 pF, load C = 30 pF (C16, C17) |
+| LSE 32.768 kHz  | PC14 / PC15 | 3 / 4 | X2, alınacak parça Raltron R38-32.768-6-EXT-5PPM (Özdisan 402688). Sembol/footprint LCSC muadili TROQ RNB32768118 (C19173168). CL 6 pF, load C = 4.7 pF (C18, C19) |
 | NRST            | NRST | 7  | 10k pull-up + 100 nF + RESET butonu |
 | BOOT0           | BOOT0 | 44 | 10k pull-down + BOOT butonu (3V3'e) |
 | BOOT1           | PB2  | 20 | 10k pull-down |
@@ -73,11 +73,13 @@ Bu pinleri seçerken:
 | SWCLK           | PA14 | 37 | SWD header J3 pin 2 |
 | USART1_TX       | PA9  | 30 | → CH340N RXD (USB-C üzerinden log) |
 | USART1_RX       | PA10 | 31 | ← CH340N TXD |
-| LED             | PC13 | 2  | Aktif LOW (0 = yanar), 5.1k seri |
+| LED             | PC13 | 2  | Aktif LOW (0 = yanar), 1k seri (R12) |
+
+X2'nin LCSC alanında muadilin kodu, "Özdisan" alanında alınacak parçanın kodu var. Siparişte Özdisan alanına bak.
 
 ## SWD header (J3)
 
-2×3, 2.54 mm pin header — sembol `Conn_02x03_Counter_Clockwise`, footprint `rf_footprints:PinHeader_2x03_P2.54mm_Vertical_CCW` (pad numaraları sembolle aynı: 1-2-3 sol sütun yukarıdan aşağı, 4-5-6 sağ sütun aşağıdan yukarı).
+2×3, 2.54 mm pin header. Sembol `Conn_02x03_Counter_Clockwise`, footprint `Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical`. Aşağıdaki diyagram şemadaki sembolü gösterir. Kartta pad'ler 1-2 / 3-4 / 5-6 diye sıralı, kabloyu pin numarasına göre tak.
 
 | Pin | Sinyal |
 |---|---|
@@ -113,7 +115,7 @@ Bu pinleri seçerken:
 
 ## Firmware notları
 
-1. **JTAG'ı kapat, SWD'yi açık bırak.** RF1 SPI'ı PB3/PB4/PA15 kullanıyor, bunlar reset'te JTAG pinleri.
+1. **JTAG'ı kapat, SWD'yi açık bırak.** RF1 SPI'ı PB3/PB4'ü kullanıyor, bu pinler reset'te JTAG pini (JTDO, NJTRST). PA15 (JTDI) serbest pin olarak seçilirse o da ancak bu ayardan sonra GPIO olur.
    ```c
    __HAL_RCC_AFIO_CLK_ENABLE();
    __HAL_AFIO_REMAP_SWJ_NOJTAG();     // JTAG kapalı, SWD açık
