@@ -3186,6 +3186,16 @@
 		)
 		(uuid "feeac44a-d1f2-4cb6-8443-ea52e608fc43")
 	)
+	(label "RF2_3V3"
+		(at 85.09 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06276fa6-108d-4920-bf48-b118da572026")
+	)
 	(label "RF2_ANT"
 		(at 55.88 100.33 0)
 		(effects
@@ -3195,6 +3205,16 @@
 			(justify left bottom)
 		)
 		(uuid "35f3a611-1d16-4a9e-8bcb-3ac5ac19c808")
+	)
+	(label "RF1_3V3"
+		(at 85.09 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b12ac74-8e13-4b36-91d1-91ffc515a736")
 	)
 	(label "RF1_ANT"
 		(at 55.88 50.8 0)
