@@ -1,6 +1,7 @@
 ---
-title: "revB şema: MCU çekirdeği, SWD ve ST-Link yuvası"
+title: "revB şema: MCU çekirdeği, SWD ve ST-Link modülü"
 labels: tür: görev, alan: donanım, kart: devboard, rev: B
+number: 14
 ---
 - [ ] Her VDD'ye 100 nF, toplamda bir 10 µF. VDDA'ya ferrit, 100 nF ve 1 µF.
 - [ ] 8 MHz kristal (X1, 2 × 30 pF) ve 32,768 kHz kristal (X2, 2 × 4,7 pF)

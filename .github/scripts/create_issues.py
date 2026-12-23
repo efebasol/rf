@@ -4,6 +4,7 @@ Dosya biçimi:
     ---
     title: Başlık
     labels: tür: görev, alan: donanım
+    number: 14        # (isteğe bağlı) issue açıldıktan sonra başlığı değişirse eklenir, tekrar açılmaz
     ---
     Gövde (markdown)
 """
@@ -33,15 +34,16 @@ def parse(path: Path) -> tuple[str, list[str], str]:
         meta[key.strip()] = value.strip().strip("\"")
     labels = [l.strip() for l in meta.get("labels", "").split(",") if l.strip()]
     # "tür: görev" gibi etiketlerde iki nokta var; virgülle ayrıldıkları için sorun yok
-    return meta["title"], labels, body.strip() + "\n"
+    return meta["title"], labels, body.strip() + "\n", meta.get("number", "")
 
 
-existing = {i["title"] for i in json.loads(
-    gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "500", "--json", "title"))}
+_all = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "500", "--json", "title,number"))
+existing = {i["title"] for i in _all}
+existing_numbers = {str(i["number"]) for i in _all}
 
 for path in sorted(Path(".github/issues").glob("*.md")):
-    title, labels, body = parse(path)
-    if title in existing:
+    title, labels, body, number = parse(path)
+    if title in existing or (number and number in existing_numbers):
         print(f"= zaten var: {title}")
         continue
     args = ["issue", "create", "-R", REPO, "--title", title, "--body", body]

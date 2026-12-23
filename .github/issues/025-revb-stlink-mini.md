@@ -1,6 +1,7 @@
 ---
-title: "STLINK_V2_Mini: ana karta lehimlemeden önce başka bir ST-Link ile test et"
+title: "STLINK_V2_Mini: lehimlemeden önce test et ve pinleri ölç"
 labels: tür: görev, alan: donanım, kart: devboard, rev: B
+number: 25
 ---
 ### Alan
 

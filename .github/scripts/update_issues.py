@@ -16,6 +16,8 @@ Dosya biçimi:
     labels_remove: durum: engellendi
     replace_body: true          # dosyanın metni issue gövdesinin yerine geçer (yorum yazılmaz)
     title: Yeni başlık          # başlığı değiştirir
+    milestone: M1 revB şema     # issue'yu bu milestone'a koyar, yoksa oluşturur
+    milestone_desc: Açıklama    # milestone yeni oluşturulursa açıklaması
     ---
     Yorum olarak yazılacak metin (markdown). Boşsa yorum yazılmaz.
 """
@@ -47,7 +49,7 @@ def parse(path: Path) -> tuple[dict, str]:
     _, head, body = text.split("---", 2)
     meta = {}
     for line in head.strip().splitlines():
-        line = line.split("#", 1)[0] if " #" in line else line
+        line = re.split(r"\s+#\s", line, 1)[0]  # sadece " # açıklama" biçimindeki yorumu sil, "#25" kalır
         key, _, value = line.partition(":")
         meta[key.strip()] = value.strip().strip("\"")
     return meta, body.strip()
@@ -55,6 +57,21 @@ def parse(path: Path) -> tuple[dict, str]:
 
 def labels(value: str) -> list[str]:
     return [l.strip() for l in value.split(",") if l.strip()]
+
+
+_milestones = None
+
+
+def milestone_number(title: str, desc: str) -> int:
+    global _milestones
+    if _milestones is None:
+        _milestones = {m["title"]: m["number"] for m in api("milestones?state=all&per_page=100")}
+    if title not in _milestones:
+        data = {"title": title}
+        if desc:
+            data["description"] = desc
+        _milestones[title] = api("milestones", "POST", data)["number"]
+    return _milestones[title]
 
 
 for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
@@ -69,13 +86,20 @@ for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
         continue
 
     if meta.get("replace_body") == "true":
-        patch = {"body": f"{comment}\n\n{marker}\n"}
+        # Önceki güncellemelerin işaretlerini koru, yoksa onlar her çalışmada yeniden uygulanır
+        old_markers = re.findall(r"<!-- rf-update: [^>]+ -->", issue.get("body") or "")
+        keep = "\n".join(m for m in old_markers if m != marker)
+        patch = {"body": f"{comment}\n\n{keep}\n{marker}\n".replace("\n\n\n", "\n\n")}
         if meta.get("title"):
             patch["title"] = meta["title"]
         api(f"issues/{num}", "PATCH", patch)
         issue["body"] = patch["body"]
     elif meta.get("title"):
         api(f"issues/{num}", "PATCH", {"title": meta["title"]})
+
+    if meta.get("milestone"):
+        num_m = milestone_number(meta["milestone"], meta.get("milestone_desc", ""))
+        api(f"issues/{num}", "PATCH", {"milestone": num_m})
 
     if meta.get("replace_body") == "true":
         pass
