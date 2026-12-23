@@ -1,8 +1,8 @@
 # LoRa devboard revB
 
 Kart: 2 × Ra-01SH, STM32F103C8T6, tek USB-C kablo, 2 katman, en fazla 100 × 100 mm  
-Tarih: 23 Aralık 2026  
-Durum: kararlar tamam, çizim başlamadı  
+Tarih: 24 Aralık 2026  
+Durum: kararlar tamam, USB köşesi yerleştiriliyor  
 Çizimler: `revb-devboard-semalar.pdf`
 
 Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, kolay debug, radyo hatlarını ölçebilmek, düşük fiyat. Pil, kutu ve saha koşulları node ile gateway kartlarının işi (9. ve 10. bölüm).
@@ -12,9 +12,9 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 1. revA iptal, revB sıfırdan çiziliyor. En fazla 100 × 100 mm, 2 katman, JLCPCB standartları.
 2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. Menzil testi için aynı karttan bir tane daha dizilir.
 3. Alt yüze parça konabilir. Modüller, MCU ve konnektörler üstte kalır.
-4. Klon [ST-Link V2](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) karttaki USB-A yuvasına takılır. SWDIO, SWCLK ve GND ile yükleme ve debug yapar.
+4. Klon [ST-Link V2](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) kasasından ve USB fişinden sökülür, kartı A1 modülü olarak devboard'a lehimlenir. SWDIO ve SWCLK iki jumper üzerinden MCU'ya gider.
 5. Bilgisayara yalnızca USB-C gider. Güç, kod, debug ve log bu kablodan geçer.
-6. USB-C karttaki hub'a (FE1.1S) girer. Hub'ın bir çıkışı CH340G'ye, bir çıkışı USB-A yuvasına gider.
+6. USB-C karttaki hub'a (FE1.1S) girer. Hub'ın bir çıkışı CH340G'ye, bir çıkışı A1'e gider.
 7. Log USART1'den CH340G'ye gider, CubeIDE'nin konsolunda görünür. RTT ve F103'ün kendi USB'si kullanılmaz.
 8. Eski listede node ve gateway'e bırakılan maddelerden devboard'da yapılabilenler bu karta alındı.
 
@@ -22,9 +22,10 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 
 | Risk | Önlem |
 |---|---|
-| Hub çalışmaz | 0 Ω köprülerle atlanır. USB-C doğrudan CH340G'ye bağlanır, ST-Link bilgisayara takılır. İki kabloya düşersin ama kart çalışır. |
+| Hub çalışmaz | 0 Ω köprülerle atlanır, log ve kod yükleme CH340G'den devam eder. A1'in USB fişi söküldüğü için bilgisayara takılamaz, debug için SWD header'ına harici ST-Link bağlarsın. |
+| A1'in USB pad sırası footprint'ten farklı çıkar | Kart sipariş edilmeden multimetreyle ölçülür. Ters VBUS modülü yakar. |
 | CubeIDE klon ST-Link'i kabul etmez | Debug ayarında "ST-LINK (OpenOCD)" seçilir. Klonun firmware'i hiç güncellenmez. |
-| ST-Link bozulur | Kod CH340G üzerinden de yüklenir: BOOT basılıyken RESET'e bas, STM32CubeProgrammer'da UART'ı seç. Yalnızca debug yapamazsın. |
+| A1 bozulur ya da CLK teli kopar | Jumper'ları çıkar, MCU tarafına harici ST-Link tak. Kod CH340G üzerinden de yüklenir: BOOT basılıyken RESET'e bas, STM32CubeProgrammer'da UART'ı seç. |
 | STM32F103 sahte çıkar | Almadan önce satıcıya orijinal mi diye sorulur. CubeIDE sahte çipte "Could not verify ST device" hatası verir. |
 | İki anten birbirini bastırır | SMA'lar kartın iki ucunda durur, masada güç -9 dBm'de kalır. |
 | Gümrük masrafı beklenenden yüksek çıkar | Sipariş vermeden önce sorulur (7. bölüm). |
@@ -36,8 +37,8 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 | USB girişi | USB-C 16 pin, [USBLC6-2SC6](https://www.lcsc.com/product-detail/C7519.html), F1 | CC1 ve CC2'ye ayrı ayrı 5,1 kΩ. ESD konnektörün dibinde. F1, 0,75 A tutma akımlı resetlenebilir sigorta. |
 | Hub | [FE1.1S](https://www.komponentci.net/fe11s-usb-20-yuksek-hizli-4-portlu-hub-denetleyici-ic-pmu7092), Y1 12 MHz | Bütün pinleri 4. bölümde. |
 | Log | [CH340G](https://www.motorobit.com/ch340g-sop-16-usb-to-serial-converter-ic), Y2 12 MHz, 2 × 22 pF | +3V3'ten beslenir. |
-| ST-Link yuvası | USB-A dişi, 90° | Kart kenarında dışa bakar. Dongle kalın, kartın üstüne sığmaz. |
-| SWD | 1×4 pin header | GND, SWCLK, SWDIO, NRST. Klon ST-Link'te NRST boş kalır. |
+| ST-Link | A1, `rf_footprints:STLINK_V2_Mini` | Sökülmüş klon kartı. Kristalli yüz alta gelir, altında pencere var. Pinleri 4. bölümde. |
+| SWD | 2×3 header, 2 jumper | Satırlar CLK, DIO, GND. Bir sütun A1, öbür sütun MCU. Jumper'lar takılıyken A1 bu kartı programlar. Çıkarınca A1 ile ikinci kartı programlarsın ya da MCU'ya harici ST-Link bağlarsın. |
 | MCU | [STM32F103C8T6](https://www.entegredunyasi.com.tr/urun/stm32f103c8t6), 8 MHz ve 32,768 kHz kristal | Her VDD'ye 100 nF, toplamda bir 10 µF. VDDA'ya ferrit, 100 nF ve 1 µF. |
 | Besleme | [LDL1117S33R](https://www.st.com/en/power-management/ldl1117.html) | Girişe ve çıkışa 10 µF. |
 | Radyolar | 2 × [Ra-01SH](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7169/RA-01SH.pdf) | Her birine 10 µF ve 100 nF, yanına 47 µF için boş yer. Besleme hattına akım ölçmek için jumper. NSS'e 10 kΩ pull-up. SCK, MOSI ve MISO'ya 33 Ω seri direnç. |
@@ -116,8 +117,8 @@ KiCad sembolü `Interface_USB:FE1.1s`, footprint `SSOP-28_3.9x9.9mm_P0.635mm`.
 | 2 | XOUT | Y1 |
 | 3 | XIN | Y1 |
 | 4, 5, 6, 7 | DM4, DP4, DM3, DP3 | Boş |
-| 8 | DM2 | USB-A 2 (D−) |
-| 9 | DP2 | USB-A 3 (D+) |
+| 8 | DM2 | A1 2 (D−) |
+| 9 | DP2 | A1 3 (D+) |
 | 10 | DM1 | 0 Ω ile CH340G 6 (UD−) |
 | 11 | DP1 | 0 Ω ile CH340G 5 (UD+) |
 | 12 | VD18_O | 28. pin, 10 µF + 100 nF |
@@ -152,6 +153,22 @@ KiCad sembolü `Interface_USB:CH340G`, footprint `SOIC-16_3.9x9.9mm_P1.27mm`.
 | 9-15 | CTS#, DSR#, RI#, DCD#, DTR#, RTS#, R232 | Boş |
 | 16 | VCC | +3V3, 100 nF |
 
+### A1, ST-Link modülü
+
+| Pin | Ad | Nereye |
+|---|---|---|
+| 1 | VBUS | +5V |
+| 2 | D− | Hub 8 (DM2) |
+| 3 | D+ | Hub 9 (DP2) |
+| 4, 7, 12, MP | GND | GND |
+| 5, 6 | RST, SWIM | Boş |
+| 8, 13 | 3.3V | Boş. Modülün kendi regülatör çıkışı, **kartın +3V3 hattına bağlanmaz** |
+| 9, 14 | 5.0V | Boş |
+| 10 | CLK | SWD header, A1 tarafı |
+| 11 | DIO | SWD header, A1 tarafı |
+
+Pin numaraları `STLINK_V2_Mini` sembolünden. USB sırası (1-4) fotoğraftan çıkarıldı, henüz ölçülmedi.
+
 ### Hub atlama
 
 Altı tane 0 Ω yeri var. Normalde ilk dördü takılı, son ikisi boş:
@@ -165,8 +182,7 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 ### Diğer uçlar
 
 - **USB-C:** VBUS (A4, A9, B4, B9) F1 üzerinden +5V'a. GND (A1, A12, B1, B12) ve gövde GND'ye. SBU pinleri boş.
-- **USBLC6-2SC6:** D+ 1 ve 6 numaralı, D− 3 ve 4 numaralı pinlerden geçer. 2 GND, 5 VBUS.
-- **USB-A:** 1 +5V, 2 D−, 3 D+, 4 GND.
+- **USBLC6-2SC6:** D− 1 ve 6 numaralı, D+ 3 ve 4 numaralı pinlerden geçer. İki kanal aynı, yol kolaylaşıyorsa yer değiştirebilirler. 2 GND, 5 VBUS.
 - **LDL1117S33R:** 1 GND, 2 çıkış (+3V3), 3 giriş (+5V). Sırtındaki pad de çıkış.
 
 ## 5. Çizerken
@@ -176,8 +192,11 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 - [ ] SMA'ları üst kenarın iki ucuna koy, aralarında en az 70 mm olsun. Modüller hemen altlarında dursun.
 - [ ] RF1'i sağa, RF2'yi sola koy. İkisinin footprint'i ilk hâlinde 1 numara sol üstte duruyor. RF1 modülünü saat yönünde 90° çevir, RF2'yi çevirme, MCU'yu 180° çevir. Böylece iki modülün anten pini SMA'ya, SPI kenarı MCU'ya bakar.
 - [ ] SCK ile MOSI'nin sırası MCU'da ve modülde ters, bir yerde çaprazlanacaklar. Geçişi MCU ile modülün arasında, alt katmanda kısa tut.
-- [ ] USB-C, hub, CH340G ve USB-A'yı kartın alt yarısında topla. Hub, USB-C'nin hemen arkasında olsun. SWD header'ı USB-A'nın yanına koy.
-- [ ] ST-Link kartın dışına sarkmasın istersen kart kenarına dongle ölçüsünde bir girinti aç, USB-A yuvasını girintinin dibine koy. Ölçüyü elindeki dongle'dan al.
+- [ ] USB-C, hub, CH340G ve A1'i alt kenarda topla (PDF'in 1. sayfası).
+- [ ] Hub USB-C'nin hemen arkasında, saat yönünde 90° dönük olsun. 15 ve 16 numaralı pinler USB-C'ye, 8-11 öbür tarafa bakar.
+- [ ] CH340G hub'ın solunda, 180° dönük olsun. UD+ ve UD− hub'a bakar.
+- [ ] A1 hub'ın sağında, USB ucu hub'a baksın. Sağ alt köşedeki M3 deliğinin vida başı CLK padine değmesin.
+- [ ] A1'in penceresinden hat geçmez, yolları çevresinden dolaştır.
 - [ ] Alt yüze yalnızca küçük direnç ve kondansatör koy. RF hattının, modüllerin ve kristallerin altı boş kalsın.
 
 ### Hatlar
@@ -197,8 +216,9 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 - [ ] ERC ve DRC istisnasız temiz.
 - [ ] Serigrafide kart adı, revizyon, tarih, RF1/RF2, her header'ın pin adları ve "Antensiz gönderme yapma" yazısı var.
 - [ ] Şemada başlık bloğu ve revizyon dolu.
-- [ ] USB-C ve USB-A footprint'i, satın alacağın parçanın çizimiyle aynı.
-- [ ] 1:1 kâğıt çıktı alınmış, parçalar üstünde denenmiş.
+- [ ] USB-C footprint'i, satın alacağın parçanın çizimiyle aynı.
+- [ ] 1:1 kâğıt çıktı alınmış, parçalar ve sökülmüş ST-Link kartı üstünde denenmiş.
+- [ ] A1'in USB padleri multimetreyle ölçülmüş: 1 VBUS, 4 GND. Sıra tutmuyorsa footprint sipariş vermeden düzeltilir.
 - [ ] Yeni `pinmap.md` 3. bölümle aynı.
 - [ ] Gerber en son alınmış ve görüntüleyicide kontrol edilmiş.
 
@@ -234,7 +254,7 @@ if (!jumper(JP1)) {
 
 - [ ] **Gümrük masrafını sor.** Şubat 2026'dan beri yurt dışı sitelerden verilen siparişler, tutarı ne olursa olsun normal ithalat işlemine giriyor. JLCPCB'ye ve kargo firmasına toplam masrafı sor, Türkiye'deki bir PCB üreticisinden de fiyat al.
 - [ ] **Kart:** 2 katman, FR-4, 1,6 mm, 1 oz bakır. RF hattı bu kalınlığa göre hesaplı.
-- [ ] **Parçaları iki kart için al:** 4 modül, 4 SMA, 4 tane 868 MHz anten.
+- [ ] **Parçaları iki kart için al:** 4 modül, 4 SMA, 4 tane 868 MHz anten. İkinci kartta A1 boş kalabilir, onu ilk kartın ST-Link'i programlar.
 - [ ] **BOM'u tamamla.** Her satırda parça numarası ve satıcı olsun. revA'da olan direnç ve kondansatörlerin LCSC kodları geçerli. 33 Ω, 2,7 kΩ %1, 4,7 kΩ, 100 kΩ ve 22 pF yeni.
 - [ ] **Dizdireceksen** konum dosyası (CPL) ve fiducial ekle.
 
@@ -246,7 +266,7 @@ if (!jumper(JP1)) {
 | CH340G | 40,95 TL | [motorobit.com](https://www.motorobit.com/ch340g-sop-16-usb-to-serial-converter-ic) |
 | STM32F103C8T6 | 136,08 TL | [entegredunyasi.com.tr](https://www.entegredunyasi.com.tr/urun/stm32f103c8t6), en az 500 TL sipariş |
 | USB-C 16 pin (IC-266B-4) | 13,38 TL | [komponentci.net](https://www.komponentci.net/ic-266b-4-disi-type-c-soket-usb-c-konnektor-sase-16-pin-pmu7205) |
-| Klon ST-Link V2, elinde yoksa | 233,10 TL | [motorobit.com](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) |
+| Klon ST-Link V2, yedek istersen | 233,10 TL | [motorobit.com](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) |
 
 ## 8. Kart gelince
 
@@ -255,8 +275,8 @@ Hepsini birden dizme. Sırayla git, her adımı görmeden sonrakine geçme.
 1. Boş kartta 5V-GND ve 3V3-GND arasında kısa devre olmadığını ölç.
 2. USB-C, F1, LDO, hub ve CH340G kısmını diz. Kabloyu tak, 5V'u, 3V3'ü ve hub'ın 3,3 V'unu ölç. Bilgisayarda hub (1A40:0101) ve CH340 (1A86:7523) görünmeli. Windows'ta Aygıt Yöneticisi'nde cihazın Donanım Kimlikleri'ne bak.
 3. CH340G'nin TXD ve RXD pinlerini birbirine köprüle. Terminalde yazdığın geri gelmeli. Sonra köprüyü sök.
-4. MCU'yu diz, ST-Link'i USB-A'ya tak. Üçüncü cihaz (0483:3748) görünmeli, çip kimliği 0x410 okunmalı.
-5. LED yakıp log yazan ilk programı yükle.
+4. MCU'yu diz. BOOT basılıyken RESET'e bas, LED yakıp log yazan ilk programı CH340G üzerinden yükle.
+5. A1'i başka bir ST-Link ile dene, çalışıyorsa lehimle ve jumper'ları tak. Üçüncü cihaz (0483:3748) görünmeli, CubeIDE'den debug açılmalı, çip kimliği 0x410 okunmalı.
 6. RF1 modülünü diz. SX1262'nin 0x0740 ve 0x0741 register'larını oku, resetten sonra 0x14 ve 0x24 gelmeli. Aynısını RF2'de yap.
 7. Antenleri tak. -9 dBm'de iki radyo arasında paket gönder.
 8. İkinci kartı diz, menzil testine geç.
@@ -266,7 +286,7 @@ Kurallar:
 - Anten takmadan gönderme yapma. Modülün IPEX'i SMA ile aynı hatta, oraya ikinci anten takma.
 - İki anten aynı karttayken gücü -9 dBm'de tut. SX1262'nin girişi için önerilen üst sınır 0 dBm, mutlak sınır +10 dBm.
 - 22 dBm'i yalnızca iki kart birbirinden uzaktayken kullan. Gönderen kartta RF2'nin antenini söküp yerine 50 Ω sonlandırıcı tak.
-- ST-Link kablolarını dongle'ın üstündeki yazıya göre tak, klonlarda pin sırası değişiyor. 3,3 V ve 5 V pinleri boş kalır.
+- Harici ST-Link'i jumper'lar takılıyken bağlama, iki ST-Link aynı hattı sürer. Klonlarda pin sırası değişiyor, kabloları üstündeki yazıya göre tak.
 
 ### Node ve gateway'e geçmeden önce
 
@@ -307,7 +327,7 @@ Panoda duran, sürekli beslenen kart.
 - STM32WL ya da L4'e geçme. MCU'yu, radyoyu ve protokolü aynı anda değiştirirsen hatanın nereden geldiğini bulamazsın.
 - RS485, pil ve şarj devresi koyma. RS485'i hazır modülle dene.
 - Harici PA ekleme. Önce 22 dBm ile gerçek menzili ölç.
-- Klon ST-Link'in devresini karta çizme. Devresi kolay ama onu ST-Link yapan şey içindeki yazılım. O yazılım ST'nin, ST de başka kartlarda kullanılmasına izin vermiyor. Boş bir STM32F103 dizersen ST-Link olmaz. USB-A yuvasındaki dongle aynı işi görür, bozulursa değiştirirsin.
+- Klon ST-Link'in devresini sıfırdan çizme. Onu ST-Link yapan şey içindeki yazılım, boş bir STM32F103 dizersen ST-Link olmaz. Hazır kartı A1 olarak lehimliyoruz, yazılımı içinde geliyor.
 
 ## 12. Eski listeden ne nereye gitti
 
@@ -329,4 +349,4 @@ Numaralar `devboard-kontrol-listesi.md` dosyasının 2. bölümünden.
 - [ST'nin ST-Link yazılımı hakkındaki cevabı](https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/how-to-get-the-official-firmware-of-the-debugger-stlink-v2-1-21045): kendi kartında kullanmak için verilmiyor
 - [Gümrük düzenlemesi haberi, TRT Avaz](https://www.trtavaz.com.tr/haber/tur/turkistandan/turkiye-yurt-disi-alisverisinde-yeni-donem-basladi/695e574fc348a493cd91ceb9)
 
-RF ve USB hat genişlikleri kendi hesabım (1,51 mm FR-4, εr 4,5, 35 µm bakır, lak dâhil). FE1.1S ve CH340G pinlerini veri sayfaları ve KiCad sembolleriyle, STM32 bacak numaralarını revA'nın KiCad dosyasıyla karşılaştırdım. Kart henüz çizilmedi ve denenmedi.
+RF ve USB hat genişlikleri kendi hesabım (1,51 mm FR-4, εr 4,5, 35 µm bakır, lak dâhil). FE1.1S ve CH340G pinlerini veri sayfaları ve KiCad sembolleriyle, STM32 bacak numaralarını revA'nın KiCad dosyasıyla karşılaştırdım. A1'in pinleri `STLINK_V2_Mini` sembolünden geldi. Kart henüz üretilmedi ve denenmedi.

@@ -14,6 +14,8 @@ Dosya biçimi:
     check: 1,2,4                # ya da sadece bu sıradaki kutuları (1'den başlar)
     labels_add: durum: incelenecek, öncelik: yüksek
     labels_remove: durum: engellendi
+    replace_body: true          # dosyanın metni issue gövdesinin yerine geçer (yorum yazılmaz)
+    title: Yeni başlık          # başlığı değiştirir
     ---
     Yorum olarak yazılacak metin (markdown). Boşsa yorum yazılmaz.
 """
@@ -61,13 +63,23 @@ for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
     marker = f"<!-- rf-update: {path.name} -->"
 
     comments = api(f"issues/{num}/comments?per_page=100")
-    if any(marker in c["body"] for c in comments):
+    issue = api(f"issues/{num}")
+    if any(marker in c["body"] for c in comments) or marker in (issue.get("body") or ""):
         print(f"= #{num} zaten uygulandı: {path.name}")
         continue
 
-    issue = api(f"issues/{num}")
+    if meta.get("replace_body") == "true":
+        patch = {"body": f"{comment}\n\n{marker}\n"}
+        if meta.get("title"):
+            patch["title"] = meta["title"]
+        api(f"issues/{num}", "PATCH", patch)
+        issue["body"] = patch["body"]
+    elif meta.get("title"):
+        api(f"issues/{num}", "PATCH", {"title": meta["title"]})
 
-    if comment:
+    if meta.get("replace_body") == "true":
+        pass
+    elif comment:
         api(f"issues/{num}/comments", "POST", {"body": f"{comment}\n\n{marker}"})
     else:
         # Yorum yoksa da tekrar uygulanmasın diye işareti tek başına bırakmak yerine kısa not düş
