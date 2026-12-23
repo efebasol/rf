@@ -20,6 +20,16 @@ Dosya biçimi:
     milestone_desc: Açıklama    # milestone yeni oluşturulursa açıklaması
     ---
     Yorum olarak yazılacak metin (markdown). Boşsa yorum yazılmaz.
+
+    ### Ölçüm sonuçları
+    (isteğe bağlı) Bu başlığın altındaki metin yoruma değil issue gövdesindeki
+    "Ölçüm sonuçları" bölümüne yazılır.
+
+    ### Test çıktıları
+    (isteğe bağlı) Aynı şekilde gövdedeki "Test çıktıları" bölümüne yazılır.
+
+`close: completed` ile kapatılırken gövdedeki "İlgili commit'ler" bölümü, mesajında
+`#<issue no>` geçen commit'lerle otomatik doldurulur.
 """
 
 import json
@@ -61,6 +71,40 @@ def labels(value: str) -> list[str]:
 
 _milestones = None
 
+RESULT_HEADINGS = ("Ölçüm sonuçları", "Test çıktıları")
+COMMITS_HEADING = "İlgili commit'ler"
+SECTION_END = r"(?=\n### |\n<!-- rf-update|\Z)"
+
+
+def split_results(text: str) -> tuple[str, dict]:
+    """Yorumdan '### Ölçüm sonuçları' ve '### Test çıktıları' bölümlerini ayırır."""
+    found = {}
+    for h in RESULT_HEADINGS:
+        m = re.search(rf"^### {re.escape(h)}\n(.*?){SECTION_END}", text, re.S | re.M)
+        if m:
+            found[h] = m.group(1).strip()
+            text = text.replace(m.group(0), "")
+    return text.strip(), found
+
+
+def set_section(body: str, heading: str, content: str) -> str:
+    """Gövdedeki bölümün içeriğini değiştirir, bölüm yoksa ekler."""
+    pat = rf"(^### {re.escape(heading)}\n\n)(.*?){SECTION_END}"
+    if re.search(pat, body, re.S | re.M):
+        return re.sub(pat, lambda m: m.group(1) + content.strip() + "\n", body, count=1, flags=re.S | re.M)
+    block = f"### {heading}\n\n{content}\n\n"
+    for anchor in ("### Bağlı issue'lar", "<!-- rf-update"):
+        i = body.find(anchor)
+        if i != -1:
+            return body[:i] + block + body[i:]
+    return body.rstrip() + "\n\n" + block
+
+
+def related_commits(num: int) -> str:
+    r = subprocess.run(["git", "log", "--format=- %h %s", "-E", f"--grep=#{num}([^0-9]|$)"],
+                       capture_output=True, text=True)
+    return r.stdout.strip()
+
 
 def milestone_number(title: str, desc: str) -> int:
     global _milestones
@@ -101,6 +145,12 @@ for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
         num_m = milestone_number(meta["milestone"], meta.get("milestone_desc", ""))
         api(f"issues/{num}", "PATCH", {"milestone": num_m})
 
+    results = {}
+    if meta.get("replace_body") != "true":
+        comment, results = split_results(comment)
+        if not comment and meta.get("close"):
+            comment = "Issue kapatıldı. Sonuçlar ve ilgili commit'ler issue gövdesinde."
+
     if meta.get("replace_body") == "true":
         pass
     elif comment:
@@ -129,6 +179,16 @@ for path in sorted(Path(".github/issue-updates").glob("[0-9]*.md")):
             api(f"issues/{num}/labels/{quote(label, safe='')}", "DELETE")
         except subprocess.CalledProcessError:
             print(f"  ! #{num} üzerinde '{label}' etiketi yoktu")
+
+    if results or meta.get("close") == "completed":
+        body = api(f"issues/{num}")["body"] or ""
+        for h, text in results.items():
+            body = set_section(body, h, text)
+        if meta.get("close") == "completed":
+            commits = related_commits(num)
+            if commits:
+                body = set_section(body, COMMITS_HEADING, commits)
+        api(f"issues/{num}", "PATCH", {"body": body})
 
     if meta.get("close"):
         api(f"issues/{num}", "PATCH", {"state": "closed", "state_reason": meta["close"]})

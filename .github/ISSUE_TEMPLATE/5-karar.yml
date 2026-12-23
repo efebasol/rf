@@ -34,3 +34,8 @@ body:
     attributes:
       label: Karar
       description: Karar verilince doldurulur.
+  - type: textarea
+    id: commitler
+    attributes:
+      label: İlgili commit'ler
+      description: Kapatırken bot doldurur (mesajında bu issue'nun numarası geçen commit'ler). Elle de eklenebilir.

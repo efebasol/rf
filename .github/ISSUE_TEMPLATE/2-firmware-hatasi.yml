@@ -53,6 +53,16 @@ body:
     attributes:
       label: Seri port çıktısı
       render: text
+  - type: textarea
+    id: dogrulama
+    attributes:
+      label: Doğrulama
+      description: Kapatırken doldur. Düzeltmeden sonra hangi çıktı alındı, aynı adımlar tekrarlanınca ne oldu?
+  - type: textarea
+    id: commitler
+    attributes:
+      label: İlgili commit'ler
+      description: Kapatırken bot doldurur (mesajında bu issue'nun numarası geçen commit'ler). Elle de eklenebilir.
   - type: dropdown
     id: oncelik
     attributes:

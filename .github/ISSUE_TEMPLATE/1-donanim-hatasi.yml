@@ -47,6 +47,16 @@ body:
     attributes:
       label: Önerilen düzeltme
       description: Sonraki revizyonda şemada / PCB'de ne değişmeli?
+  - type: textarea
+    id: dogrulama
+    attributes:
+      label: Doğrulama
+      description: Kapatırken doldur. Düzeltmeden sonra ne ölçüldü ya da hangi çıktı alındı?
+  - type: textarea
+    id: commitler
+    attributes:
+      label: İlgili commit'ler
+      description: Kapatırken bot doldurur (mesajında bu issue'nun numarası geçen commit'ler). Elle de eklenebilir.
   - type: dropdown
     id: oncelik
     attributes:

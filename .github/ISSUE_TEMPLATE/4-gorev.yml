@@ -33,6 +33,22 @@ body:
     attributes:
       label: Ne zaman bitmiş sayılır
       description: Kabul ölçütü. Örn. "iki SX1262 arasında 100 paketin 100'ü ACK'lendi".
+  - type: textarea
+    id: olcum
+    attributes:
+      label: Ölçüm sonuçları
+      description: Kapatırken doldur. Ölçülen değerler, multimetre ya da osiloskop sonucu, fotoğraf. Ölçülecek bir şey yoksa kısa gerekçe yaz.
+  - type: textarea
+    id: test
+    attributes:
+      label: Test çıktıları
+      description: Kapatırken doldur. Seri port logu, ERC/DRC raporu, test programının çıktısı.
+      render: text
+  - type: textarea
+    id: commitler
+    attributes:
+      label: İlgili commit'ler
+      description: Kapatırken bot doldurur (mesajında bu issue'nun numarası geçen commit'ler). Elle de eklenebilir.
   - type: input
     id: bagli
     attributes:
