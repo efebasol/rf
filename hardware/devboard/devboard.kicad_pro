@@ -155,7 +155,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.15,
+        "min_clearance": 0.2,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -170,7 +170,7 @@
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
-        "min_via_diameter": 0.5,
+        "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -569,43 +569,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "PWR_MAIN",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "PWR_MCU",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.3,
         "diff_pair_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
@@ -625,7 +589,7 @@
         "bus_width": 12,
         "clearance": 0.2,
         "diff_pair_gap": 0.2,
-        "diff_pair_width": 0.2,
+        "diff_pair_width": 0.4,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -633,7 +597,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.4,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -645,60 +609,7 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": [
-      {
-        "netclass": "RF",
-        "pattern": "Net-(J1-In)"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "Net-(J2-In)"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "/Lora Modules Sheet/RF1_ANT"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "/Lora Modules Sheet/RF2_ANT"
-      },
-      {
-        "netclass": "PWR",
-        "pattern": "+5V"
-      },
-      {
-        "netclass": "PWR_MAIN",
-        "pattern": "+3V3"
-      },
-      {
-        "netclass": "PWR_MCU",
-        "pattern": "+3V3D"
-      },
-      {
-        "netclass": "PWR",
-        "pattern": "/Lora Modules Sheet/RF1_3V3"
-      },
-      {
-        "netclass": "PWR",
-        "pattern": "/Lora Modules Sheet/RF2_3V3"
-      },
-      {
-        "netclass": "PWR_MCU",
-        "pattern": "/VDDA"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/UD+"
-      },
-      {
-        "netclass": "USB",
-        "pattern": "/UD-"
-      },
-      {
-        "netclass": "PWR",
-        "pattern": "GND"
-      }
-    ]
+    "netclass_patterns": []
   },
   "pcbnew": {
     "last_paths": {
@@ -848,10 +759,6 @@
     [
       "9c6e5642-0bd0-4462-adf0-5c67bbb9ea92",
       "devboard"
-    ],
-    [
-      "98755be1-f7ea-45ad-a3f4-a6f7bfb0a282",
-      "Lora Modules Sheet"
     ]
   ],
   "text_variables": {},
