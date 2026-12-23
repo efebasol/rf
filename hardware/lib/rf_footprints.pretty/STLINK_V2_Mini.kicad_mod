@@ -464,7 +464,7 @@
 			)
 		)
 	)
-	(fp_text user "VBUS"
+	(fp_text user "GND"
 		(at -11.85 -3.5 0)
 		(layer "F.SilkS")
 		(uuid "c44a9318-8439-4e28-9900-e3e07db742fb")
@@ -476,7 +476,7 @@
 			(justify right)
 		)
 	)
-	(fp_text user "D-"
+	(fp_text user "D+"
 		(at -11.85 -1 0)
 		(layer "F.SilkS")
 		(uuid "66b4e8bc-223d-4d70-bfa3-769667d13d8a")
@@ -488,7 +488,7 @@
 			(justify right)
 		)
 	)
-	(fp_text user "D+"
+	(fp_text user "D-"
 		(at -11.85 1 0)
 		(layer "F.SilkS")
 		(uuid "233a3352-df42-4a14-a0c8-1723dcee2bd1")
@@ -500,7 +500,7 @@
 			(justify right)
 		)
 	)
-	(fp_text user "GND"
+	(fp_text user "VBUS"
 		(at -11.85 3.5 0)
 		(layer "F.SilkS")
 		(uuid "0e410fb1-5481-4423-a87c-7314de5061dd")
@@ -794,14 +794,14 @@
 		(roundrect_rratio 0.1667)
 		(uuid "363e003e-c8da-4e86-8634-243674df5286")
 	)
-	(pad "MP" smd roundrect
+	(pad "" smd roundrect
 		(at -12.7 -6)
 		(size 3.7 1.8)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.1389)
 		(uuid "6836bca8-b3f5-4ef1-888c-a8a210d53abc")
 	)
-	(pad "MP" smd roundrect
+	(pad "" smd roundrect
 		(at -12.7 6)
 		(size 3.7 1.8)
 		(layers "F.Cu" "F.Mask")
