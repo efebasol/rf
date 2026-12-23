@@ -157,17 +157,18 @@ KiCad sembolü `Interface_USB:CH340G`, footprint `SOIC-16_3.9x9.9mm_P1.27mm`.
 
 | Pin | Ad | Nereye |
 |---|---|---|
-| 1 | VBUS | +5V |
-| 2 | D− | Hub 8 (DM2) |
-| 3 | D+ | Hub 9 (DP2) |
-| 4, 7, 12, MP | GND | GND |
+| 1, 7, 12 | GND | GND |
+| 2 | D+ | Hub 9 (DP2) |
+| 3 | D− | Hub 8 (DM2) |
+| 4 | VBUS | +5V |
+| MP | | Bağlanmaz, sadece mekanik |
 | 5, 6 | RST, SWIM | Boş |
 | 8, 13 | 3.3V | Boş. Modülün kendi regülatör çıkışı, **kartın +3V3 hattına bağlanmaz** |
 | 9, 14 | 5.0V | Boş |
 | 10 | CLK | SWD header, A1 tarafı |
 | 11 | DIO | SWD header, A1 tarafı |
 
-Pin numaraları `STLINK_V2_Mini` sembolünden. USB sırası (1-4) fotoğraftan çıkarıldı, henüz ölçülmedi.
+Pin numaraları `STLINK_V2_Mini` sembolünden. USB sırası 24 Aralık 2026'da multimetreyle ölçüldü: 2 numara PA12'ye (D+), 3 numara PA11'e (D−) gidiyor. 8-13 ve 9-14 modülün içinde bağlı.
 
 ### Hub atlama
 
