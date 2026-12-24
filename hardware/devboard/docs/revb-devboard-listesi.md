@@ -10,7 +10,7 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 ## 1. Kararlar
 
 1. revA iptal, revB sıfırdan çiziliyor. En fazla 100 × 100 mm, 2 katman, JLCPCB standartları.
-2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. Menzil testi için aynı karttan bir tane daha dizilir.
+2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. Menzil testi için aynı karttan bir tane, Faz 2'nin beş radyolu testi için bir tane daha dizilir.
 3. Alt yüze parça konabilir. Modüller, MCU ve konnektörler üstte kalır.
 4. Klon [ST-Link V2](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) kasasından ve USB fişinden sökülür, kartı A1 modülü olarak devboard'a lehimlenir. SWDIO ve SWCLK iki jumper üzerinden MCU'ya gider.
 5. Bilgisayara yalnızca USB-C gider. Güç, kod, debug ve log bu kablodan geçer.
@@ -23,7 +23,7 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 | Risk | Önlem |
 |---|---|
 | Hub çalışmaz | 0 Ω köprülerle atlanır, log ve kod yükleme CH340G'den devam eder. A1'in USB fişi söküldüğü için bilgisayara takılamaz, debug için SWD header'ına harici ST-Link bağlarsın. |
-| A1'in USB pad sırası footprint'ten farklı çıkar | Kart sipariş edilmeden multimetreyle ölçülür. Ters VBUS modülü yakar. |
+| A1'in USB pad sırası footprint'ten farklı çıkar | 24 Aralık'ta ölçüldü, footprint aynı. Başka bir klon kullanılırsa yeniden ölçülür, ters VBUS modülü yakar. |
 | CubeIDE klon ST-Link'i kabul etmez | Debug ayarında "ST-LINK (OpenOCD)" seçilir. Klonun firmware'i hiç güncellenmez. |
 | A1 bozulur ya da CLK teli kopar | Jumper'ları çıkar, MCU tarafına harici ST-Link tak. Kod CH340G üzerinden de yüklenir: BOOT basılıyken RESET'e bas, STM32CubeProgrammer'da UART'ı seç. |
 | STM32F103 sahte çıkar | Almadan önce satıcıya orijinal mi diye sorulur. CubeIDE sahte çipte "Could not verify ST device" hatası verir. |
@@ -117,8 +117,8 @@ KiCad sembolü `Interface_USB:FE1.1s`, footprint `SSOP-28_3.9x9.9mm_P0.635mm`.
 | 2 | XOUT | Y1 |
 | 3 | XIN | Y1 |
 | 4, 5, 6, 7 | DM4, DP4, DM3, DP3 | Boş |
-| 8 | DM2 | A1 2 (D−) |
-| 9 | DP2 | A1 3 (D+) |
+| 8 | DM2 | A1 3 (D−) |
+| 9 | DP2 | A1 2 (D+) |
 | 10 | DM1 | 0 Ω ile CH340G 6 (UD−) |
 | 11 | DP1 | 0 Ω ile CH340G 5 (UD+) |
 | 12 | VD18_O | 28. pin, 10 µF + 100 nF |
@@ -219,7 +219,7 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 - [ ] Şemada başlık bloğu ve revizyon dolu.
 - [ ] USB-C footprint'i, satın alacağın parçanın çizimiyle aynı.
 - [ ] 1:1 kâğıt çıktı alınmış, parçalar ve sökülmüş ST-Link kartı üstünde denenmiş.
-- [ ] A1'in USB padleri multimetreyle ölçülmüş: 1 VBUS, 4 GND. Sıra tutmuyorsa footprint sipariş vermeden düzeltilir.
+- [x] A1'in USB padleri multimetreyle ölçüldü (24 Aralık 2026): 1 GND, 2 D+, 3 D−, 4 VBUS. Sembol ve footprint buna göre.
 - [ ] Yeni `pinmap.md` 3. bölümle aynı.
 - [ ] Gerber en son alınmış ve görüntüleyicide kontrol edilmiş.
 
@@ -255,7 +255,7 @@ if (!jumper(JP1)) {
 
 - [ ] **Gümrük masrafını sor.** Şubat 2026'dan beri yurt dışı sitelerden verilen siparişler, tutarı ne olursa olsun normal ithalat işlemine giriyor. JLCPCB'ye ve kargo firmasına toplam masrafı sor, Türkiye'deki bir PCB üreticisinden de fiyat al.
 - [ ] **Kart:** 2 katman, FR-4, 1,6 mm, 1 oz bakır. RF hattı bu kalınlığa göre hesaplı.
-- [ ] **Parçaları iki kart için al:** 4 modül, 4 SMA, 4 tane 868 MHz anten. İkinci kartta A1 boş kalabilir, onu ilk kartın ST-Link'i programlar.
+- [ ] **Parçaları üç kart için al:** 6 modül, 6 SMA, 6 tane 868 MHz anten. Faz 2 testinde beş radyo gerekiyor. İkinci ve üçüncü kartta A1 boş kalabilir, onları ilk kartın ST-Link'i programlar.
 - [ ] **BOM'u tamamla.** Her satırda parça numarası ve satıcı olsun. revA'da olan direnç ve kondansatörlerin LCSC kodları geçerli. 33 Ω, 2,7 kΩ %1, 4,7 kΩ, 100 kΩ ve 22 pF yeni.
 - [ ] **Dizdireceksen** konum dosyası (CPL) ve fiducial ekle.
 
@@ -332,7 +332,7 @@ Panoda duran, sürekli beslenen kart.
 
 ## 12. Eski listeden ne nereye gitti
 
-Numaralar `devboard-kontrol-listesi.md` dosyasının 2. bölümünden.
+Numaralar revA'dan kalan eski kontrol listesinin 2. bölümünden (repoda yok).
 
 - **Devboard'a taşınanlar:** 5 (TXEN, RXEN, DIO2, DIO3 bağlanmaz), 6 (SPI dirençleri), 7 (NRST kondansatörü, via'lar), 8'in USB kısmı, 9 (radyo kondansatörleri, akım ölçümü), 10'un M3 delikleri, 11'in test noktaları, 12'nin başlık bloğu ve BOM kısmı.
 - **Değişenler:** 1 (devboard'da iki radyo var), 2 ve 3 (2 katman, RF hattı 1,2 mm genişlik ve 0,3 mm boşlukla), 4 (alt yüz serbest), 13 (L431 yerine STM32WL adayı).
