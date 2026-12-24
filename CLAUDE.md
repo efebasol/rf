@@ -5,7 +5,8 @@ LoRa telemetri ve telekomut sistemi: KiCad 10 donanımı, STM32 yazılımı ve b
 ## Önce bunları oku
 
 1. `docs/decisions/README.md`: verilmiş kararlar ve açık kararlar. Verilmiş kararı kendiliğinden yeniden tartışma. Yeni bir bilgi onu bozuyorsa söyle ve karar iste.
-2. Açık milestone'un issue'ları: `gh issue list --milestone "M1 revB şema"`.
+2. Açık issue'lar, milestone'larıyla. `gh issue list` bulutta çalışmıyor (GraphQL kapalı), bunu kullan:
+   `gh api "repos/efebasol/rf/issues?state=open&per_page=100" --jq '.[]|select(.pull_request==null)|"#\(.number) \(.milestone.title) | \(.title)"'`
 3. `docs/architecture/README.md`: sistem şeması ve hangi bilginin asıl yerinin neresi olduğu.
 
 Bunlarda cevabı olan şeyi Efe'ye sorma.
