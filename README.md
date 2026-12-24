@@ -48,6 +48,7 @@ Firmware dizini ilk gerçek kodla birlikte açılacak.
 | KiCad | **10.x** | Yeni sürümde kaydedilen dosya eski sürümde açılmaz. |
 | Python | 3.10+ | `tools/` scriptleri için. Ek paket gerekmez. |
 | Git LFS | güncel | 3D modeller için |
+| STM32CubeMX, CubeIDE | güncel | Firmware aşamasında. Projeler CMake olarak üretilir. |
 
 ## Hızlı kurulum
 
