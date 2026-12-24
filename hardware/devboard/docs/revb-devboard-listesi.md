@@ -1,22 +1,19 @@
 # LoRa devboard revB
 
-Kart: 2 × Ra-01SH, STM32F103C8T6, tek USB-C kablo, 2 katman, en fazla 100 × 100 mm  
-Tarih: 24 Aralık 2026  
-Durum: kararlar tamam, USB köşesi yerleştiriliyor  
-Çizimler: `revb-devboard-semalar.pdf`
+Tek kartta iki Ra-01SH arasında P2P protokolünü geliştirip doğruluyoruz.
 
-Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, kolay debug, radyo hatlarını ölçebilmek, düşük fiyat. Pil, kutu ve saha koşulları node ile gateway kartlarının işi (9. ve 10. bölüm).
+[Şemalar](revb-devboard-semalar.pdf) · [Mimari](../../../docs/architecture.excalidraw) · [Sıradaki iş](https://github.com/efebasol/rf/issues?q=is%3Aissue+is%3Aopen+label%3Anext)
 
 ## 1. Kararlar
 
-1. revA iptal, revB sıfırdan çiziliyor. En fazla 100 × 100 mm, 2 katman, JLCPCB standartları.
-2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. İlk etapta tek kart monte edilir. İkinci kart ihtiyaca ve bütçeye bağlı, menzil testi ona kaldı.
-3. Alt yüze parça konabilir. Modüller, MCU ve konnektörler üstte kalır.
-4. Klon ST-Link V2 kasasından ve USB fişinden sökülür, kartı A1 modülü olarak devboard'a lehimlenir. SWDIO ve SWCLK iki jumper üzerinden MCU'ya gider.
-5. Bilgisayara yalnızca USB-C gider. Güç, kod, debug ve log bu kablodan geçer.
-6. USB-C karttaki hub'a (FE1.1S) girer. Hub'ın bir çıkışı CH340G'ye, bir çıkışı A1'e gider.
-7. Log USART1'den CH340G'ye gider, CubeIDE'nin konsolunda görünür. RTT ve F103'ün kendi USB'si kullanılmaz.
-8. Eski listede node ve gateway'e bırakılan maddelerden devboard'da yapılabilenler bu karta alındı.
+| Blok | Karar |
+|---|---|
+| PCB | JLCPCB standartları, 2 katman, en fazla 100 × 100 mm. MCU, modüller ve konnektörler üstte. |
+| Kontrol | Tek STM32F103C8T6 iki radyoyu yönetir. |
+| USB | Tek USB-C üzerinden güç, log ve debug. FE1.1S hub, CH340G ve A1'e bağlanır. |
+| Log | USART1 → CH340G → bilgisayar. RTT ve MCU USB kullanılmaz. |
+| Debug | A1 hazır klon ST-Link V2 modülüdür. Kasası ve USB fişi çıkarılarak karta lehimlenir. SWDIO ve SWCLK jumper ile ayrılır. |
+| Montaj | 5 boş PCB, ilk etapta 1 kart dizilir. İkinci kart ihtiyaç ve bütçeye bağlıdır. |
 
 ### Riskler ve B planı
 
@@ -26,11 +23,11 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 | A1'in USB pad sırası footprint'ten farklı çıkar | 24 Aralık'ta ölçüldü, footprint aynı. Başka bir klon kullanılırsa yeniden ölçülür, ters VBUS modülü yakar. |
 | CubeIDE klon ST-Link'i kabul etmez | Debug ayarında "ST-LINK (OpenOCD)" seçilir. Klonun firmware'i hiç güncellenmez. |
 | A1 bozulur ya da CLK teli kopar | Jumper'ları çıkar, MCU tarafına harici ST-Link tak. Kod CH340G üzerinden de yüklenir: BOOT basılıyken RESET'e bas, STM32CubeProgrammer'da UART'ı seç. |
-| STM32F103 sahte çıkar | Almadan önce satıcıya orijinal mi diye sorulur. CubeIDE sahte çipte "Could not verify ST device" hatası verir. |
+| MCU kimliği okunamaz | Beslemeyi ve SWD bağlantısını kontrol et. Tek başına bağlantı hatası çipin sahte olduğunu göstermez. |
 | İki anten birbirini bastırır | SMA'lar kartın iki ucunda durur, masada güç -9 dBm'de kalır. |
 | Gümrük masrafı beklenenden yüksek çıkar | Sipariş vermeden önce sorulur (7. bölüm). |
 
-## 2. Kartta olacaklar
+## 2. Donanım blokları
 
 | Blok | Parça | Nasıl olacak |
 |---|---|---|
@@ -42,7 +39,7 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 | MCU | STM32F103C8T6, 8 MHz ve 32,768 kHz kristal | Her VDD'ye 100 nF, toplamda bir 10 µF. VDDA'ya ferrit, 100 nF ve 1 µF. |
 | Besleme | [LDL1117S33R](https://www.st.com/en/power-management/ldl1117.html) | Girişe ve çıkışa 10 µF. |
 | Radyolar | 2 × [Ra-01SH](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7169/RA-01SH.pdf) | Her birine 10 µF ve 100 nF, yanına 47 µF için boş yer. Besleme hattına akım ölçmek için jumper. NSS'e 10 kΩ pull-up. SCK, MOSI ve MISO'ya 33 Ω seri direnç. |
-| RF çıkışı | 2 × SMA | Pi ağı yeri revA'daki gibi: seri 0 Ω takılı, paraleller boş. Antene 0,5 pF altı ESD diyodu için boş yer. |
+| RF çıkışı | 2 × SMA | Pi ağı: seri 0 Ω takılı, paraleller boş. Antene 0,5 pF altı ESD diyodu için boş yer. |
 | Radyo ölçüm header'ı | 2 × 1×8 header | SCK, MISO, MOSI, NSS, BUSY, DIO1, RST, GND. Mantık analizörü doğrudan takılır. |
 | Debug pinleri | 1×4 header | PA15, PB3, PB4, GND. Gönderme ve alma anlarını osiloskopta bu pinlerden görürsün. |
 | Düzen seçimi | 2 jumper | PB8 ve PB9. Kartın hangi rolde çalışacağını kodu değiştirmeden seçer (6. bölüm). |
@@ -100,8 +97,8 @@ Modülün 5 (TXEN), 7 (DIO2), 8 (DIO3) ve 11 (RXEN) numaralı pinleri **hiçbir 
 | BOOT1 | PB2 | 20 | 10 kΩ ile GND |
 | BOOT0 | BOOT0 | 44 | 10 kΩ ile GND, BOOT butonu 3V3'e |
 | NRST | NRST | 7 | 10 kΩ pull-up, 100 nF, RESET butonu |
-| 8 MHz kristal | PD0, PD1 | 5, 6 | revA'daki X1 ve 2 × 30 pF |
-| 32,768 kHz kristal | PC14, PC15 | 3, 4 | revA'daki X2 ve 2 × 4,7 pF |
+| 8 MHz kristal | PD0, PD1 | 5, 6 | X1 ve 2 × 30 pF |
+| 32,768 kHz kristal | PC14, PC15 | 3, 4 | X2 ve 2 × 4,7 pF |
 
 Besleme bacakları: VBAT 1, VDD 24, 36 ve 48, VDDA 9, VSS 23, 35 ve 47, VSSA 8. Boşta GPIO kalmadı.
 
@@ -186,7 +183,7 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 - **USBLC6-2SC6:** D− 1 ve 6 numaralı, D+ 3 ve 4 numaralı pinlerden geçer. İki kanal aynı, yol kolaylaşıyorsa yer değiştirebilirler. 2 GND, 5 VBUS.
 - **LDL1117S33R:** 1 GND, 2 çıkış (+3V3), 3 giriş (+5V). Sırtındaki pad de çıkış.
 
-## 5. Çizerken
+## 5. PCB kontrol listesi
 
 ### Yerleşim
 
@@ -202,14 +199,14 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 
 ### Hatlar
 
-- [ ] **RF hattı:** 1,2 mm genişlik, yanlardaki GND'ye 0,3 mm boşluk. 1,6 mm kalınlıkta 2 katmanda yaklaşık 50 Ω verir. revA'daki 0,2 mm boşluk 45 Ω'a düşüyordu. Düz, via'sız ve 20 mm'den kısa olsun. İki yanına 3-4 mm arayla GND via'sı diz.
+- [ ] **RF hattı:** 1,2 mm genişlik, yanlardaki GND'ye 0,3 mm boşluk. Ön hesap hedefi 50 Ω. #19'da üretici stackup verisiyle doğrula. Düz, via'sız ve 20 mm'den kısa olsun. İki yanına 3-4 mm arayla GND via'sı diz.
 - [ ] **USB-C ile hub arası:** D+ ve D− yan yana, 25 mm'den kısa. 0,4 mm hat, aralarında 0,2 mm, yanlardaki GND'ye 0,2 mm yaklaşık 90 Ω verir.
 - [ ] **Hub atlama dirençleri:** Boş ikisini ana hattın dibine koy. Uzun boş hat USB sinyalini bozar.
-- [ ] **GND:** Alt katman mümkün olduğunca bölünmesin. 3V3 hattı SPI hatlarının altındaki GND'yi kesmesin, revA'da kesiyordu.
+- [ ] **GND:** Alt katman mümkün olduğunca bölünmesin. 3V3 hattı SPI hatlarının altındaki GND'yi kesmesin.
 - [ ] **SPI:** 33 Ω'ları süren tarafa koy. SCK ve MOSI'de MCU'nun, MISO'da modülün dibine. Modülün altından hat geçirme.
 - [ ] **Ölçüm header'ları:** Hat header'ın pad'inden geçip devam etsin, yan dal bırakma.
-- [ ] **NRST kondansatörü:** 7 numaralı bacağın dibine. revA'da 25 mm uzaktaydı.
-- [ ] **Via'lar:** Pad'in içine koyma. revA'da beş pad'de vardı.
+- [ ] **NRST kondansatörü:** 7 numaralı bacağın dibine.
+- [ ] **Via'lar:** Pad'in içine koyma.
 - [ ] **Kurallar:** Hat ve boşluk en az 0,2 mm, via 0,6 / 0,3 mm.
 
 ### Bitirmeden
@@ -223,9 +220,9 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 - [ ] Yeni `pinmap.md` 3. bölümle aynı.
 - [ ] Gerber en son alınmış ve görüntüleyicide kontrol edilmiş.
 
-## 6. Yazılım
+## 6. Firmware
 
-- **Mod seçimi, tek program.** Kod değişmez, jumper değişir. 0 jumper yok, 1 jumper takılı demektir. Bunlar mantıksal değerlerdir: jumper pini GND'ye çektiği için takılıyken GPIO düşük okunur.
+JP1 ve JP2 için 0 açık, 1 takılı anlamına gelir. Takılı jumper GPIO'yu GND'ye çeker. İlk sürüm yalnızca 00 modunu destekler.
 
 | JP1 (PB8) | JP2 (PB9) | Mod | RF1 | RF2 | Takvim |
 |---|---|---|---|---|---|
@@ -234,99 +231,49 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 | 1 | 0 | Single Node | Node | Sleep | Ertelendi |
 | 1 | 1 | Dual Radio Gateway | Kanal U | Kanal D | Ertelendi |
 
-Şimdilik yalnız 00 modu çalışır:
+| Arayüz | Kısıt |
+|---|---|
+| P2P | İki rol yalnız radyo üzerinden veri paylaşır. Tek kartla menzil ve bağımsız saatler doğrulanamaz. |
+| Log | USART1, 921600 baud, TX DMA. HardFault sırasında DMA kullanma. |
+| SPI | USART1 TX ve SPI2 RX aynı DMA1 kanalını (4) kullanır. İki SPI da DMA’sız. 72 MHz sistemde PCLK2 = 72 ve PCLK1 = 36 MHz ise SPI1 /8, SPI2 /4 ile 9 MHz. |
+| SX1262 | Komuttan önce BUSY = 0 bekle. DIO1 IRQ, `SetDIO2AsRfSwitchCtrl(1)`. TCXO ve DIO3 ayarını modül sürümüne göre doğrula. |
+| Debug | CubeMX → SYS → Serial Wire. PA15, PB3, PB4 serbest. CubeIDE → ST-LINK (OpenOCD) → Software system reset. |
 
-```c
-if (!jumper(JP1) && !jumper(JP2)) {
-    link_init(&a, &radio1, ROLE_GATEWAY);
-    link_init(&b, &radio2, ROLE_NODE);
-}
-```
+## 7. Sipariş öncesi
 
-- **İki rol birbirinin değişkenine bakmaz.** Yalnızca radyodan konuşur. Bağımsız saat, menzil ve iki gateway radyosunun eşzamanlı çalışması tek karttaki testle doğrulanmış sayılmaz.
-- **Log:** USART1, 921600 baud (CubeIDE konsolunun listesinde var), gönderim DMA ile. HardFault'ta DMA'sız yaz ki son satır kaybolmasın.
-- **DMA çakışması:** USART1 gönderimi ile SPI2 alımı aynı kanalda (DMA1 kanal 4). Radyoların SPI'ını DMA'sız sür. 255 bayt 9 MHz'te 1 ms'den kısa sürer, DMA'ya gerek yok.
-- **SPI saati 9 MHz:** 72 MHz sistem saatinde SPI1'i 8'e, SPI2'yi 4'e böl. Modülün sınırı 10 MHz.
-- **SX1262:** `SetDIO2AsRfSwitchCtrl` komutunu 1 ile gönder. Modülde TCXO yok, DIO3 ayarı yapma. Kesme için DIO1 yeter. Her komuttan önce BUSY'nin 0 olmasını bekle.
-- **SWD ayarı:** CubeMX'te SYS > Debug > Serial Wire seç. JTAG kapanır, PA15, PB3 ve PB4 boşa çıkar, SWD açık kalır. Seçmezsen ilk yüklemeden sonra ST-Link karta bağlanamaz. Öyle kalırsan BOOT basılıyken RESET'e bas ve yeniden yükle.
-- **CubeIDE:** Debug aracı "ST-LINK (OpenOCD)", reset modu "Software system reset".
+- [ ] FR-4, 1,6 mm, 1 oz ve 2 katman. Üreticinin stackup bilgisi RF ve USB hesabıyla uyumlu.
+- [ ] Engineering BOM'da her satırın MPN ve kart başına adedi kontrol edildi.
+- [ ] Toplam maliyet, kargo ve gümrük özel satın alma kaydında karşılaştırıldı.
+- [ ] Harici dizgi varsa CPL ve fiducial hazır.
 
-## 7. Sipariş vermeden önce
+## 8. Bring-up
 
-- [ ] **Gümrük masrafını sor.** Şubat 2026'dan beri yurt dışı sitelerden verilen siparişler, tutarı ne olursa olsun normal ithalat işlemine giriyor. JLCPCB'ye ve kargo firmasına toplam masrafı sor, Türkiye'deki bir PCB üreticisinden de fiyat al.
-- [ ] **Kart:** 2 katman, FR-4, 1,6 mm, 1 oz bakır. RF hattı bu kalınlığa göre hesaplı.
-- [ ] **Adet:** Beş boş PCB, bir kartlık komponent. Kalan kartlar yedek.
-- [ ] **BOM'u tamamla.** Her satırda MPN olsun. Satıcı, fiyat ve stok özel satın alma listesinde kalır. revA'da olan direnç ve kondansatörlerin LCSC kodları geçerli. 33 Ω, 2,7 kΩ %1, 4,7 kΩ, 100 kΩ ve 22 pF yeni.
-- [ ] **Dizdireceksen** konum dosyası (CPL) ve fiducial ekle.
-
-## 8. Kart gelince
-
-Hepsini birden dizme. Sırayla git, her adımı görmeden sonrakine geçme.
-
-1. Boş kartta 5V-GND ve 3V3-GND arasında kısa devre olmadığını ölç.
-2. USB-C, F1, LDO, hub ve CH340G kısmını diz. Kabloyu tak, 5V'u, 3V3'ü ve hub'ın 3,3 V'unu ölç. Bilgisayarda hub (1A40:0101) ve CH340 (1A86:7523) görünmeli. Windows'ta Aygıt Yöneticisi'nde cihazın Donanım Kimlikleri'ne bak.
-3. CH340G'nin TXD ve RXD pinlerini birbirine köprüle. Terminalde yazdığın geri gelmeli. Sonra köprüyü sök.
-4. MCU'yu diz. BOOT basılıyken RESET'e bas, LED yakıp log yazan ilk programı CH340G üzerinden yükle.
-5. A1'i başka bir ST-Link ile dene, çalışıyorsa lehimle ve jumper'ları tak. Üçüncü cihaz (0483:3748) görünmeli, CubeIDE'den debug açılmalı, çip kimliği 0x410 okunmalı.
-6. RF1 modülünü diz. SX1262'nin 0x0740 ve 0x0741 register'larını oku, resetten sonra 0x14 ve 0x24 gelmeli. Aynısını RF2'de yap.
-7. Antenleri tak. -9 dBm'de iki radyo arasında paket gönder.
-
-Kurallar:
+| Sıra | Kontrol |
+|---|---|
+| 1 · Boş PCB | Enerji vermeden 5V–GND ve 3V3–GND kısa devre kontrolü. |
+| 2 · Besleme ve USB | USB-C, F1, LDO, hub ve CH340G. 5 V, 3V3 ve hub 3,3 V ölçümü. USB ID’leri 1A40:0101 ve 1A86:7523. |
+| 3 · Log | CH340G TXD–RXD loopback. Testten sonra köprüyü sök. |
+| 4 · MCU | BOOT basılıyken RESET. CH340G üzerinden LED ve log testi yükle. |
+| 5 · Debug | A1’i lehimlemeden önce ayrı dene. Montaj sonrası USB 0483:3748, debug ve MCU ID 0x410 kontrolü. |
+| 6 · Radyolar | RF1 ve RF2 için ayrı ayrı reset sonrası 0x0740 ve 0x0741 kontrolü. Beklenen değerler 0x14 ve 0x24. |
+| 7 · P2P | Antenleri bağla, −9 dBm ile başla. Sonuçları ilgili issue’ya kaydet. |
 
 - Anten takmadan gönderme yapma. Modülün IPEX'i SMA ile aynı hatta, oraya ikinci anten takma.
-- İki anten aynı karttayken gücü -9 dBm'de tut. SX1262'nin girişi için önerilen üst sınır 0 dBm, mutlak sınır +10 dBm.
+- İki anten aynı karttayken −9 dBm ile başla. Alıcı giriş seviyesini doğrulamadan gücü artırma. SX1262'nin girişi için önerilen üst sınır 0 dBm, mutlak sınır +10 dBm.
 - 22 dBm'i yalnızca iki kart birbirinden uzaktayken kullan. Gönderen kartta RF2'nin antenini söküp yerine 50 Ω sonlandırıcı tak.
 - Harici ST-Link'i jumper'lar takılıyken bağlama, iki ST-Link aynı hattı sürer. Klonlarda pin sırası değişiyor, kabloları üstündeki yazıya göre tak.
 
-### Node ve gateway'e geçmeden önce
+## 9. Node
 
-- [ ] Paket yapısı, ACK ve tekrar gönderme iki ayrı kart arasında çalışıyor.
-- [ ] Kart resetlenince ya da paket kaybolunca sistem kendi toparlanıyor.
-- [ ] Farklı mesafeler için paket kaybı, RSSI ve SNR kaydı var.
-- [ ] Flash, RAM, pin ihtiyacı ve uyku süresi ölçülmüş.
+Pil, MCU adayları ve saha bağlantıları [mimari çiziminin E bölümünde](../../../docs/architecture.excalidraw).
 
-## 9. Node'a özel
+## 10. Gateway
 
-Pille çalışan, sahada duran kart. Bunların hiçbirini devboard'a koyma.
+Besleme, RS485 ve iki radyo [mimari çiziminin F bölümünde](../../../docs/architecture.excalidraw). Saha testleri ve ikinci kart M3 kapanış koşulu değildir.
 
-1. **Tek radyo.** Bir node hem gönderip hem kendini dinlemez.
-2. **MCU'yu protokol bitince seç.** İlk aday STM32WL ailesi, örneğin STM32WLE5CCU6. Radyosu SX126x komutlarıyla çalışıyor, devboard'daki sürücünün büyük kısmı taşınır. F103 node'a uygun değil, Stop modunda yaklaşık 14 µA çekiyor. [STM32L431CBT6](https://www.st.com/en/microcontrollers-microprocessors/stm32l431cb.html)'yı pahalı olduğu için eledim.
-3. **LDO'yu değiştir.** LDL1117 boşta 250 µA çekiyor, 2.400 mAh pili tek başına yaklaşık 13 ayda bitirir. Boşta 5 µA'dan az çeken, en az 300 mA verebilen bir LDO seç.
-4. **USB, hub ve CH340G koyma.** Log için 3 pinli UART header yeter.
-5. **Güç LED'i koyma** ya da lehim köprüsüyle ayır.
-6. **Pil girişi:** ters bağlantı koruması ve gerilim ölçümü. Ölçüm bölücüsü kapatılabilsin, yoksa sürekli akım çeker.
-7. **Önce kutuyu seç,** kartı ona göre çiz. Dört M3 delik, konnektörler kenarda.
-8. **SWD için küçük konnektör,** 1,27 mm 10 pin.
-9. **Antene ESD diyodu,** 0,5 pF altı. Devboard'da boş bıraktığın yer burada dolar.
-10. **SMD'ler tek yüzde,** fiducial ve konum dosyası hazır. Dizgi ucuzlar.
-11. **4 katmana geçersen RF hattını yeniden hesapla.** Üst katmanla GND arası yaklaşık 0,21 mm'ye iner, 50 Ω için hat yaklaşık 0,35 mm olur. Devboard'daki 1,2 mm orada 23 Ω verir.
+## 11. Kapsam dışı
 
-## 10. Gateway'e özel
-
-Panoda duran, sürekli beslenen kart.
-
-1. **9-36 V giriş.** Sıra: sigorta, ters bağlantı koruması, TVS, DC-DC, radyo için ayrı LDO. Radyonun beslemesinde dalgalanma 30 mV'u geçmesin.
-2. **İzole RS485.** Pinler devboard'daki Modbus header'ı ile aynı: PA2, PA3 ve DE için PA1. 120 Ω sonlandırma jumper ile seçilsin, çıkış vidalı klemens olsun.
-3. **İki radyo.** Radyo-U Kanal U'yu dinler, Radyo-D Kanal D'den gönderir. Antenlerin ne kadar uzakta duracağı devboard'daki ölçümden sonra belli olur.
-4. **Servis portu:** USB-C ve CH340G yeter, hub gerekmez.
-5. **Kutu, M3 delikler, anten ESD'si, tek yüzde SMD ve 4 katman notu** node ile aynı.
-
-## 11. Bu kartta yapma
-
-- 4 katmana geçme. Fiyatı artırır, bu kartın işi için gerekmez.
-- STM32WL ya da L4'e geçme. MCU'yu, radyoyu ve protokolü aynı anda değiştirirsen hatanın nereden geldiğini bulamazsın.
-- RS485, pil ve şarj devresi koyma. RS485'i hazır modülle dene.
-- Harici PA ekleme. Önce 22 dBm ile gerçek menzili ölç.
-- Klon ST-Link'in devresini sıfırdan çizme. Onu ST-Link yapan şey içindeki yazılım, boş bir STM32F103 dizersen ST-Link olmaz. Hazır kartı A1 olarak lehimliyoruz, yazılımı içinde geliyor.
-
-## 12. Eski listeden ne nereye gitti
-
-Numaralar revA'dan kalan eski kontrol listesinin 2. bölümünden (repoda yok).
-
-- **Devboard'a taşınanlar:** 5 (TXEN, RXEN, DIO2, DIO3 bağlanmaz), 6 (SPI dirençleri), 7 (NRST kondansatörü, via'lar), 8'in USB kısmı, 9 (radyo kondansatörleri, akım ölçümü), 10'un M3 delikleri, 11'in test noktaları, 12'nin başlık bloğu ve BOM kısmı.
-- **Değişenler:** 1 (devboard'da iki radyo var), 2 ve 3 (2 katman, RF hattı 1,2 mm genişlik ve 0,3 mm boşlukla), 4 (alt yüz serbest), 13 (L431 yerine STM32WL adayı).
-- **Node'da kalanlar:** 14, 15, 16.
-- **Gateway'de kalanlar:** 17, 18.
+revB'de dört katman, MCU değişimi, entegre RS485, pil, şarj devresi ve harici PA yok. RS485 için hazır modül, debug için hazır A1 kullanılır.
 
 ## Kaynaklar
 
@@ -336,7 +283,5 @@ Numaralar revA'dan kalan eski kontrol listesinin 2. bölümünden (repoda yok).
 - [Waveshare USB HUB HAT (B) şeması](https://files.waveshare.com/upload/5/5c/USB_HUB_HAT_%28B%29_SchDoc.pdf): FE1.1S'in çevresindeki parçalar bu karttan alındı
 - [CH340 veri sayfası](https://mikrocontroller.net/attachment/528524/CH340DS1.PDF): V3 ve kristal bağlantısı
 - [STM32F103C8](https://www.st.com/en/product/stm32f103c8.html): Stop modu akımı
-- [ST'nin ST-Link yazılımı hakkındaki cevabı](https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/how-to-get-the-official-firmware-of-the-debugger-stlink-v2-1-21045): kendi kartında kullanmak için verilmiyor
-- [Gümrük düzenlemesi haberi, TRT Avaz](https://www.trtavaz.com.tr/haber/tur/turkistandan/turkiye-yurt-disi-alisverisinde-yeni-donem-basladi/695e574fc348a493cd91ceb9)
 
-RF ve USB hat genişlikleri kendi hesabım (1,51 mm FR-4, εr 4,5, 35 µm bakır, lak dâhil). FE1.1S ve CH340G pinlerini veri sayfaları ve KiCad sembolleriyle, STM32 bacak numaralarını revA'nın KiCad dosyasıyla karşılaştırdım. A1'in pinleri `STLINK_V2_Mini` sembolünden geldi. Kart henüz üretilmedi ve denenmedi.
+RF ve USB ön hesabı 1,51 mm FR-4, εr 4,5, 35 µm bakır ve lehim maskesi varsayar. Üretimden önce gerçek stackup ile doğrula.

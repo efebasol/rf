@@ -2,8 +2,7 @@
 
 ## Dal, commit ve PR
 
-- Belge ve issue dosyaları doğrudan `main`'e gider.
-- KiCad, firmware ve workflow değişiklikleri kısa bir dalda yapılır ve PR ile girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz. Birleştirmeyi Efe yapar.
+- Belge, issue dosyası, KiCad, firmware ve workflow değişiklikleri kısa bir dalda yapılır ve PR ile girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz. PR'ı Efe veya açıkça yetkilendirdiği kişi ya da araç birleştirir.
 - Commit mesajı Türkçe yazılır, ilgili issue numarası sonda durur: `CH340G bloğu eklendi (#13)`. Bot bir issue'yu kapatırken bu numaraya bakıp ilgili commit'leri gövdeye ekler.
 - Çizimi ya da kodu, onu yapandan başkası da kontrol eder.
 - Repoyu klonladıktan sonra hook'lar bir kez açılır: `git config core.hooksPath .githooks`. Commit'ten önce 3D model yolları düzeltilir, kart klasöründe kütüphane kalmışsa commit durur.
@@ -16,7 +15,8 @@ Güncel görev kaydı GitHub Issues'tur. Boş issue açılamaz, altı formdan bi
 - Görev altı bölümden oluşur: Amaç, Yapılacaklar, Kritik noktalar, Referanslar, Kabul kriterleri, Sonuçlar. Sonuçlar bölümünde yalnızca o işin gerektirdiği ölçüm ya da çıktı istenir.
 - Her bilginin bir asıl yeri var. Issue teknik tabloyu kopyalamaz, bağlantı verir.
 - Pano sırası Blocked → Ready → In Progress → Review → Done. Aynı anda en çok bir iş In Progress olur, sıradaki tek iş `next` etiketini alır.
-- Repo herkese açık. Satıcı, fiyat, stok ve adet bilgisi issue'ya, PR'a ya da BOM'a yazılmaz.
+- Gerçek ön koşulları GitHub **Blocked by** ile bağla. İlgili issue bağlantısı tek başına engel oluşturmaz. `next` açık ön koşulu olmayan tek işe verilir. Öncelik etkiyi, `next` çalışma sırasını gösterir.
+- Engineering BOM kart başına adet içerir. PCB sayısı ve montaj planı issue'da yer alabilir. Satın alınacak komponent adedi, satıcı, fiyat ve stok özel Purchasing BOM'da kalır.
 
 ### Etiketler
 
@@ -26,7 +26,7 @@ Gruplar: `tür:`, `alan:`, `kart:`, `rev:`, `öncelik:`, `durum:`. Tam liste [.g
 |---|---|
 | kritik | İlerlemeyi engelliyor |
 | yüksek | Aşamanın temel işi |
-| orta | Bekleyebilir |
+| orta | Normal öncelikli iş |
 | düşük | İsteğe bağlı iyileştirme |
 
 Formda seçilen kart, revizyon, alan ve öncelik kendiliğinden etikete dönüşür. Üretilmiş kartta bulunan hata `tür: errata` alır. Sonraki revizyonda düzeltilecekse `durum: sonraki rev` eklenir, revizyon çıkmadan bu etiketli açık issue kalmamalıdır.
