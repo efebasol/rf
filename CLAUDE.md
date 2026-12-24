@@ -23,6 +23,7 @@ Bunlarda cevabı olan şeyi Efe'ye sorma.
 ## Ana sohbet ve alt ajanlar
 
 - Kararlar ana sohbette verilir. Verilen karar aynı gün `docs/decisions/` altına yazılır.
+- Plandan bir şey çıkaran ya da değiştiren her öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir ölçüm olmadan tekrar açma.
 - Uzun iş (çok dosya okumak, araştırma, denetim, issue yazmak) alt ajana gider, ana sohbete en çok 15 satırlık sonuç döner. Kısa soru ve küçük düzeltme ana sohbette yapılır.
 - Aynı anda en çok iki ajan çalıştır, limit çabuk biter.
 - Çizimi, şemayı ya da protokolü değiştiren iş, onu yapmamış bir denetçi ajana kontrol ettirilmeden bitmiş sayılmaz.

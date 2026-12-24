@@ -27,9 +27,10 @@ Bunlardan önce protokolü geliştirmek için bir **devboard** tasarlanıyor: bi
 | Faz | İş | Ne zaman bitmiş sayılır |
 |---|---|---|
 | 0 | Protokol bilgisayarda, sahte radyoyla (milestone M0) | %20 kayıpta 1000 komutun hiçbiri iki kez uygulanmıyor, 10 node ile 1 saatlik simülasyonda sıfır çakışma |
-| 1 | İki devboard arasında temel protokol | Zayıf sinyalde 1000 paketin %99'u ACK alıyor |
-| 2 | Telemetri/telekomut sistemi: beacon, slotlar, alarm, yedek kanal | Beş radyo, bilgisayardaki Modbus master'dan okunuyor ve komut alıyor |
-| 3 | Kimlik doğrulama, sonra şifreleme | Sahte ve tekrar yollanan komutlar reddediliyor. Gerçek vana bundan önce bağlanmaz. |
+| 1 | Temel noktadan noktaya (P2P) protokol, devboard'da RF1 ile RF2 arasında | 1000 paketin %99'u ACK ile ulaşıyor, süreler ölçülmüş |
+| 2 | Telemetri/telekomut sistemi: beacon, TDMA slotları, Kanal U / Kanal D, CAD ile dinleyip gönderme, ACK | S1–S4 dört slave, bilgisayardaki Modbus master'dan okunuyor ve komut alıyor |
+| 3 | Şifreleme, önce kimlik doğrulama | Sahte ve tekrar yollanan komutlar reddediliyor, ek süre ölçülmüş. Gerçek vana bundan önce bağlanmaz. |
+| 4 | Karıştırmaya karşı frekans atlama (FHSS) | Bir kanal bozulunca sistem kesintisiz devam ediyor |
 
 Donanım aynı anda M1–M5 milestone'larıyla yürüyor. İkisi de [sistem şemasında](docs/architecture/README.md), kararların nedeni [karar defterinde](docs/decisions/README.md).
 

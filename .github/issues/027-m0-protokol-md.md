@@ -21,10 +21,11 @@ Dosyayı okuyan biri sana hiçbir şey sormadan bir paketi elle açabilmeli. Bu 
 ### Yapılacaklar
 
 - [ ] Başlığın 7 baytı, bit bit: tip, bayraklar, ağ, hedef, kaynak, sıra numarası, sürüm, uzunluk
-- [ ] Sekiz paket tipi: alanlar, toplam boy, kim yollar, turun neresinde gider
+- [ ] Sekiz paket tipi: alanlar, toplam boy, kim yollar, hangi kanaldan ve turun neresinde gider
 - [ ] Kayıt, olay, komut ve sonuç kodları
 - [ ] Geçersiz pakette ne yapılır: kısa paket, bilinmeyen tip, yanlış uzunluk, başka ağ, bilinmeyen sürüm
 - [ ] Süreler tek tabloda: tur, komut penceresi, slot, ACK bekleme, deneme sayısı
+- [ ] Çizimin açık bıraktığı üç nokta: S1'in düzenli verisine ACK gidiyor mu ve ayar değişikliği S1'e hangi paketle ulaşıyor, Radyo-D komut cevabı beklerken gelen alarma ACK ne zaman yollanıyor, 50 ms'lik cevap penceresi paketin başlamasına mı bitmesine mi bakıyor
 - [ ] Çizimdeki üç örnek paket hex olarak
 
 ### Ne zaman bitmiş sayılır

@@ -10,7 +10,7 @@ Bu kartın işi protokolü hızlı yazmak. Öncelik sırası: kesilmeyen log, ko
 ## 1. Kararlar
 
 1. revA iptal, revB sıfırdan çiziliyor. En fazla 100 × 100 mm, 2 katman, JLCPCB standartları.
-2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. Menzil testi için aynı karttan bir tane, Faz 2'nin beş radyolu testi için bir tane daha dizilir.
+2. Kartta tek STM32F103C8T6 ve iki Ra-01SH var. Node ve gateway rolleri aynı programda çalışır. Menzil testi için aynı karttan bir tane daha dizilir.
 3. Alt yüze parça konabilir. Modüller, MCU ve konnektörler üstte kalır.
 4. Klon [ST-Link V2](https://www.motorobit.com/st-link-v2-mini-programmer-metal-case) kasasından ve USB fişinden sökülür, kartı A1 modülü olarak devboard'a lehimlenir. SWDIO ve SWCLK iki jumper üzerinden MCU'ya gider.
 5. Bilgisayara yalnızca USB-C gider. Güç, kod, debug ve log bu kablodan geçer.
@@ -255,7 +255,7 @@ if (!jumper(JP1)) {
 
 - [ ] **Gümrük masrafını sor.** Şubat 2026'dan beri yurt dışı sitelerden verilen siparişler, tutarı ne olursa olsun normal ithalat işlemine giriyor. JLCPCB'ye ve kargo firmasına toplam masrafı sor, Türkiye'deki bir PCB üreticisinden de fiyat al.
 - [ ] **Kart:** 2 katman, FR-4, 1,6 mm, 1 oz bakır. RF hattı bu kalınlığa göre hesaplı.
-- [ ] **Parçaları üç kart için al:** 6 modül, 6 SMA, 6 tane 868 MHz anten. Faz 2 testinde beş radyo gerekiyor. İkinci ve üçüncü kartta A1 boş kalabilir, onları ilk kartın ST-Link'i programlar.
+- [ ] **Parçaları iki kart için al:** 4 modül, 4 SMA, 4 tane 868 MHz anten. İkinci kartta A1 boş kalabilir, onu ilk kartın ST-Link'i programlar.
 - [ ] **BOM'u tamamla.** Her satırda parça numarası ve satıcı olsun. revA'da olan direnç ve kondansatörlerin LCSC kodları geçerli. 33 Ω, 2,7 kΩ %1, 4,7 kΩ, 100 kΩ ve 22 pF yeni.
 - [ ] **Dizdireceksen** konum dosyası (CPL) ve fiducial ekle.
 
@@ -318,7 +318,7 @@ Panoda duran, sürekli beslenen kart.
 
 1. **9-36 V giriş.** Sıra: sigorta, ters bağlantı koruması, TVS, DC-DC, radyo için ayrı LDO. Radyonun beslemesinde dalgalanma 30 mV'u geçmesin.
 2. **İzole RS485.** Pinler devboard'daki Modbus header'ı ile aynı: PA2, PA3 ve DE için PA1. 120 Ω sonlandırma jumper ile seçilsin, çıkış vidalı klemens olsun.
-3. **Tek radyo.**
+3. **İki radyo.** Radyo-U Kanal U'yu dinler, Radyo-D Kanal D'den gönderir ([karar 0004](../../../docs/decisions/0004-gateway-iki-radyo-iki-kanal.md)). Antenlerin ne kadar uzakta duracağı devboard'daki ölçümden sonra belli olur.
 4. **Servis portu:** USB-C ve CH340G yeter, hub gerekmez.
 5. **Kutu, M3 delikler, anten ESD'si, tek yüzde SMD ve 4 katman notu** node ile aynı.
 

@@ -25,7 +25,7 @@ Konnektörlerde aynı isimle satılan parçaların bacakları farklı olabiliyor
 - [ ] USB-C, SMA, butonlar ve header'larda footprint, satın alınacak parçanın çizimiyle aynı
 - [ ] FE1.1S'in hangi sürümü geliyor? Rev. B ise 12 ve 28 numaralı pinlerdeki kondansatörler takılmaz.
 - [ ] STM32'nin orijinal olduğu satıcıya soruldu
-- [ ] Adetler üç karta göre: 6 modül, 6 SMA, 6 anten. Faz 2 testinde beş radyo gerekiyor.
+- [ ] Adetler iki karta göre: 4 modül, 4 SMA, 4 anten. Üçüncü kart kararlaştırılırsa adetler artar.
 - [ ] revA'da olmayan değerler listede: 33 Ω, 2,7 kΩ %1, 4,7 kΩ, 100 kΩ, 22 pF
 
 ### Ne zaman bitmiş sayılır
