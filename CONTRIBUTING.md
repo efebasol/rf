@@ -7,7 +7,7 @@
 | Issue'lar | Güncel görev kaydı GitHub Issues'tur. Boş issue açılamaz, altı formdan biri seçilir: donanım hatası, firmware hatası, özellik, görev, tasarım kararı, soru. |
 | Issue'lar | Görev başlığı aşama koduyla başlar: `[M1-04] USB-C ve besleme`. Kod önerilen sırayı gösterir. Teknik engeli olmayan iş öne alınabilir. |
 | Issue'lar | Görev altı bölümden oluşur: Amaç, Yapılacaklar, Kritik noktalar, Referanslar, Kabul kriterleri, Sonuçlar. Sonuçlar bölümünde yalnızca o işin gerektirdiği ölçüm ya da çıktı istenir. |
-| Issue'lar | Markdown yalnızca tablo içerir. Görsel anlatım Excalidraw’da, takip GitHub Issues’ta kalır. Issue teknik tabloya bağlantı verir. |
+| Issue'lar | Kök `README.md` proje tanıtımını, mimari diyagramları ve kurulum adımlarını içerir. Diğer Markdown belgeleri tablo biçimindedir. Görsel anlatım Excalidraw’da, takip GitHub Issues’ta kalır. Issue teknik tabloya bağlantı verir. |
 | Issue'lar | Pano sırası Blocked → Ready → In Progress → Review → Done. Aynı anda en çok bir iş In Progress olur, sıradaki tek iş `next` etiketini alır. |
 | Issue'lar | Gerçek ön koşulları GitHub **Blocked by** ile bağla. İlgili issue bağlantısı tek başına engel oluşturmaz. `next` açık ön koşulu olmayan tek işe verilir. Öncelik etkiyi, `next` çalışma sırasını gösterir. |
 | Issue'lar | Engineering BOM kart başına adet içerir. PCB sayısı ve montaj planı issue'da yer alabilir. Satın alınacak komponent adedi, satıcı, fiyat ve stok özel Purchasing BOM'da kalır. |

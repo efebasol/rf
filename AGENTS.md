@@ -8,7 +8,7 @@
 | Çalışma sınırları | Güncel durumu GitHub'da tut. Bir işi yalnızca kabul kriterleri karşılandığında kapat. Yapılmamış testi başarılı gösterme. |
 | Çalışma sınırları | Türkçe yaz, teknik terimleri İngilizce bırak. Önce tablo veya çizim kullan. Gerekçeyi kararın anlaşılması için gerektiği kadar anlat. |
 | Çalışma sınırları | Özel pano bağlantılarını, sohbetleri ve satın alma kayıtlarını public repoya taşıma. |
-| Çalışma sınırları | Markdown yalnızca tablo içerir. Anlatımlar Excalidraw’da, görevler Issues’ta kalır. B4/B5 güncellendiğinde `python3 tools/pinmap.py` çalıştır. |
+| Çalışma sınırları | Kök `README.md` proje tanıtımını, mimari diyagramları ve kurulum adımlarını içerir. Diğer Markdown belgeleri tablo biçimindedir. Anlatımlar Excalidraw’da, görevler Issues’ta kalır. B4/B5 güncellendiğinde `python3 tools/pinmap.py` çalıştır. |
 | Teknik kontrol | Komponent seçimi, KiCad çizimi, firmware geliştirme, fiziksel ölçüm ve satın alma Efe'ye aittir. Açık bir görev verilmedikçe bunları üstlenme. KiCad açıkken dosyaları değiştirme. |
 | Teknik kontrol | revA tarihsel referanstır. Tasarımı Excalidraw, uygulamayı KiCad ve datasheet ile doğrula. Hesap, varsayım ve ölçümü ayır. |
 | Teknik kontrol | Kısa bir branch kullan. PR kontrollerini incele. Tag ve merge işlemlerini yalnızca yetki kapsamında yap. Botun uyguladığı issue dosyalarını geri yükleme. |
