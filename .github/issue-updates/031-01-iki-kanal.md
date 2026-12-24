@@ -16,7 +16,7 @@ kart bağımsız
 
 Gerçek kristaller kayar. Her sahte cihaza farklı bir saat hatası ver, yoksa simülasyon her zaman tutar ama kart tutmaz.
 
-İki soruya burada karar verip `protokol.md`'ye yaz. S1 yalnızca kendi slotunda uyanıyor, beacon'ı dinlemiyor. Hesaba göre yaklaşık 5 dakikada slotundan kayar, saatini neyle düzeltecek? Beacon'ı kaçıran node o turda susacak mı, eski saatiyle mi yollayacak?
+İki soruya burada karar verip `protokol.md`'ye yaz. S1 yalnızca kendi slotunda uyanıyor, beacon'ı dinlemiyor. Hesaba göre yaklaşık 5 dakikada slotundan kayar, saatini neyle düzeltecek? N 20'yi geçerse S3'te de aynısı olur. Beacon'ı kaçıran node o turda susacak mı, eski saatiyle mi yollayacak?
 
 ### Yapılacaklar
 

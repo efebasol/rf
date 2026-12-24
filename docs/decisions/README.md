@@ -26,7 +26,7 @@ Projede verilen bütün tasarım ve çalışma kararları burada. Bir şeyin ned
 | Soru | Ne zaman kararlaştırılır | Neye bakılacak |
 |---|---|---|
 | Protokol kodu bu repoda mı duracak, ayrı bir repoda mı? | `firmware/` boşken, yani M0 başlamadan | Bu repo herkese açık ve `firmware/` MIT lisanslı |
-| S1 saatini neyle düzeltecek? | M0, #31 | S1 beacon'ı dinlemiyor. 20 ppm'lik iki kristal birbirinden uzaklaşırsa yaklaşık 5 dakikada slotundan kayar. |
+| S1 saatini neyle düzeltecek? | M0, #31 | S1 beacon'ı dinlemiyor. 20 ppm'lik iki kristal birbirinden uzaklaşırsa yaklaşık 5 dakikada slotundan kayar. N 20'yi geçerse S3 de kayar. |
 | Kaç devboard dizilecek, iki mi üç mü? | M3 | Faz 2'de gateway iki, dört slave dört radyo ister. İki kartta dört radyo var, üç kartta altı. |
 | FHSS gelene kadar yedek bir kanal olsun mu? | Faz 1 | 868 bandındaki gürültü ölçümü |
 | Faz 3'te paket sayacı kaç bit olacak? | Faz 3'ten önce | Sıra numarası 2 bayt, 10 saniyede bir paketle 7,6 günde başa döner. Kaydedilmiş eski paket o zaman yeniden geçerli olmamalı. |
