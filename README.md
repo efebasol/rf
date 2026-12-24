@@ -1,41 +1,24 @@
-# RF · LoRa Telemetri ve Telekomut Sistemi
+# rf: LoRa Telemetri ve Telekomut Sistemi
 
-RF, sahadaki sensörlerden veri toplamak ve cihazlara komut göndermek için geliştirilen bir **868 MHz LoRa haberleşme protokolü ve donanım projesidir**. İlk hedef, tek bir geliştirme kartında iki radyo arasında paket gönderimini, alındı onayını (ACK) ve bağlantı koptuğunda yeniden denemeyi doğrulamak.
+868 MHz LoRa üzerinde çalışan, farklı saha uygulamalarına uyarlanabilen özgün bir haberleşme protokolü ve onun donanımı. İlk uygulama endüstriyel telemetri ve telekomut: sahadaki kartlardan veri toplamak ve onlara komut göndermek.
 
-[Devboard çizimi](hardware/devboard/docs/devboard.excalidraw) · [Pin tablosu](hardware/devboard/docs/pinmap.md) · [Sistem mimarisi](docs/architecture.excalidraw) · [Yol haritası](https://github.com/efebasol/rf/milestones)
-
-## İlk prototip · Devboard revB
-
-Kart tasarım aşamasında. Tek bir **STM32F103C8T6**, ayrı SPI hatlarına bağlı iki **Ra-01SH (SX1262)** modülünü yönetiyor. RF1 merkez (gateway), RF2 saha cihazı (node) rolünü üstleniyor. İki rol arasındaki paketler radyo üzerinden iletiliyor.
-
-```mermaid
-flowchart TB
-    PC["Bilgisayar"] -->|USB-C| HUB["FE1.1S"]
-    HUB --> LOG["CH340G"]
-    HUB --> DBG["ST-Link V2"]
-    LOG <-->|USART1| MCU["STM32F103C8T6"]
-    DBG -->|SWD| MCU
-    MCU <-->|SPI1| R1["RF1 · Gateway"]
-    MCU <-->|SPI2| R2["RF2 · Node"]
-    R1 <-->|LoRa 868 MHz| R2
-```
-
-Bu düzenekle paket kaybı, cevap süresi ve yeniden deneme davranışı masada ölçülebilir. Menzil ve bağımsız saatlerle çalışma testleri için ikinci bir kart gerekir.
-
-## Hedef sistem
-
-Bir saha cihazı örneğin depodaki su seviyesini ölçüp gateway’e iletir. Gateway bu veriyi bir PLC’ye veya bilgisayara aktarır. Komutlar aynı yolu ters yönde izler.
+## Mimari
 
 ```mermaid
 flowchart LR
-    S["Sensör veya aktüatör"] <--> N["Node"]
-    N <-->|LoRa| G["Gateway"]
-    G <-->|Modbus veya MQTT| P["PLC veya bilgisayar"]
+    N["Node<br/>sensör, vana, motor"] <-->|"LoRa 868 MHz"| G["Gateway<br/>iki radyo"]
+    G <-->|"Modbus, MQTT"| P["PC / PLC"]
 ```
 
-Saha kartları, Modbus ve MQTT sonraki aşamalar için planlanıyor. Acil durdurma kablolu güvenlik hattında kalır. Kimlik doğrulama tamamlanmadan gerçek vana bağlanmaz.
+- **Node:** Sahaya konan kart. Sıcaklık ya da su seviyesi gibi verileri iletir veya komut alır.
+- **Gateway:** Node'larla LoRa üzerinden konuşan merkez. Veriyi PC'ye ve PLC'ye aktarır.
+- **Devboard:** Protokolü masada geliştirmek için kullanılan kart. Üstünde bir STM32F103 ve iki Ai-Thinker Ra-01SH (SX1262) var, iki radyo birbiriyle konuşur.
 
-## Geliştirme planı
+Node, gateway, Modbus ve MQTT uzun vadeli hedeflerdir. Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattında kalır. Kimlik doğrulama tamamlanmadan gerçek vana bağlanmaz.
+
+Bütün sistemin çizimi: [docs/architecture.excalidraw](docs/architecture.excalidraw). Dosyayı indirip [excalidraw.com](https://excalidraw.com) sayfasına sürükleyerek açabilirsin. Çizim mimariyi anlatır, güncel iş sırası GitHub'dadır.
+
+## Durum
 
 Aktif kapsam devboard revB ve iki radyo arasındaki temel P2P haberleşme. İlk etapta tek kart monte edilecek.
 
@@ -49,9 +32,7 @@ Aktif kapsam devboard revB ve iki radyo arasındaki temel P2P haberleşme. İlk 
 
 revA üretime girmeden iptal edildi. Eski dosyalar `devboard-revA` tag’inde.
 
-## Proje dosyaları
-
-Çizimleri görüntülemek için ilgili `.excalidraw` dosyasını indirip [Excalidraw](https://excalidraw.com/) editörüne sürükle.
+## Klasörler
 
 | Yol | İçerik |
 |---|---|
@@ -80,7 +61,7 @@ cd rf
 git config core.hooksPath .githooks
 ```
 
-Mac'te Git LFS önce `brew install git-lfs` ile kurulur, Windows'ta Git ile birlikte gelir. Sonra `hardware/devboard/devboard.kicad_pro` dosyasını KiCad'de aç. Parça indireceksen önce [JLCImport ayarını](hardware/README.md) yap.
+Mac'te Git LFS önce `brew install git-lfs` ile kurulur, Windows'ta Git ile birlikte gelir. Sonra `hardware/devboard/devboard.kicad_pro` dosyasını KiCad'de aç. Parça indireceksen önce [JLCImport ayarını](hardware/README.md#jlcimport-ayarı-her-bilgisayarda-bir-kez) yap.
 
 Çalışma kuralları [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
 
