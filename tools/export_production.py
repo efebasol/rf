@@ -79,7 +79,7 @@ def main() -> int:
 
     errata = out / "errata.md"
     if not errata.exists():
-        template = (HARDWARE_DIR.parent / "docs" / "templates" / "errata.md").read_text(encoding="utf-8")
+        template = (HARDWARE_DIR.parent / "tools" / "templates" / "errata.md").read_text(encoding="utf-8")
         errata.write_text(template.replace("<kart>", args.board).replace("rev<X>", f"rev{rev}"),
                           encoding="utf-8")
 
