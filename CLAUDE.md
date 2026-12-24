@@ -13,10 +13,10 @@ Efe'nin kuralları. Herhangi bir model, sohbet, thread ve alt ajan için geçerl
 
 ## Önce bunları oku
 
-1. `docs/decisions/README.md`: verilmiş kararlar ve açık kararlar. Verilmiş kararı kendiliğinden yeniden tartışma. Yeni bir bilgi onu bozuyorsa söyle ve karar iste.
+1. Karar defteri: verilmiş kararlar ve açık kararlar. Repoda değil, proje dosyalarında durur. Ulaşamıyorsan Efe'ye sor. Verilmiş kararı kendiliğinden yeniden tartışma. Yeni bir bilgi onu bozuyorsa söyle ve karar iste.
 2. Açık issue'lar, milestone'larıyla. `gh issue list` bulutta çalışmıyor (GraphQL kapalı), bunu kullan:
    `gh api "repos/efebasol/rf/issues?state=open&per_page=100" --jq '.[]|select(.pull_request==null)|"#\(.number) \(.milestone.title) | \(.title)"'`
-3. `docs/architecture/README.md`: sistem şeması ve hangi bilginin asıl yerinin neresi olduğu.
+3. Sistem şeması: repoda değil, proje dosyalarında durur.
 
 Bunlarda cevabı açıkça yazan şeyi Efe'ye sorma. Anlamadığını ya da gördüğün çelişkiyi sor.
 
@@ -31,7 +31,7 @@ Bunlarda cevabı açıkça yazan şeyi Efe'ye sorma. Anlamadığını ya da gör
 
 ## Ana sohbet ve alt ajanlar
 
-- Kararlar ana sohbette verilir. Verilen karar aynı gün `docs/decisions/` altına yazılır.
+- Kararlar ana sohbette verilir. Verilen karar aynı gün karar defterine yazılır, repoya konmaz.
 - Projeye bir şey ekleyen, çıkaran ya da değiştiren her öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir ölçüm olmadan tekrar açma.
 - Uzun iş (çok dosya okumak, araştırma, denetim, issue yazmak) alt ajana gider, ana sohbete en çok 15 satırlık sonuç döner. Kısa soru ve küçük düzeltme ana sohbette yapılır.
 - Alt ajan onaysız hiçbir yere bir şey göndermez. Anlamadığını ya da arada kaldığını onu çalıştıran sohbete yazar, o sohbet de kendi cevaplamadan Efe'ye sorar.
