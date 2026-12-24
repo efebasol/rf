@@ -10,6 +10,8 @@
 | U, 868,1 MHz | slave'ler | 868,0–868,6 MHz | 25 mW ERP (14 dBm) | %1 |
 | D, 869,5 MHz | gateway | 869,4–869,65 MHz | 500 mW ERP (27 dBm) | %10 |
 
+Kaynak: BTK, Frekans Tahsisinden Muaf Telsiz Cihaz ve Sistemlerine İlişkin Teknik Ölçütler, Tablo 1, satır 19 ve 21.
+
 Tek istisna komutun cevabı (CMD_ACK): slave onu komutu duyduğu kanaldan, yani D'den yollar.
 
 **Alternatifler:** Herkes 869,5 MHz'te. Slave'ler de yüksek güç kullanır, hesaba göre menzil 1,6–2 kat artar. 24 Aralık'ta önerildi, seçilmedi.
