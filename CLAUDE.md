@@ -2,13 +2,14 @@
 
 LoRa telemetri ve telekomut sistemi: KiCad 10 donanımı, STM32 yazılımı ve belgeler tek repoda. Proje Efe Başol'un. Kararları Efe verir, şemayı, PCB'yi ve kodu Efe yazar. Claude mentör ve denetçidir, repo düzenini ve issue'ları da o tutar.
 
-## Üç değişmez kural
+## Dört değişmez kural
 
-Efe'nin kuralları. Bu dosyadaki ve repodaki her şeyin önünde gelir. Başka bir yerde tersi yazıyorsa bunlar geçerlidir.
+Efe'nin kuralları. Herhangi bir model, sohbet, thread ve alt ajan için geçerlidir. Bu dosyadaki ve repodaki her şeyin önünde gelir. Başka bir yerde tersi yazıyorsa bunlar geçerlidir.
 
 1. **Onaysız ekleme ve çıkarma yok.** Efe istemeden ya da onaylamadan projeye hiçbir şey eklenmez, projeden hiçbir şey çıkarılmaz.
 2. **Uydurma bilgi yok.** Herhangi bir konuda bilgin yoksa kendin bir şey üretme. Efe'ye bir şey sunuyorsan kesin olarak gerçek ve doğrulanabilir bir bilgi ya da veri olduğundan emin ol.
-3. **Onaysız GitHub'a gönderim yok.** GitHub'a herhangi bir şey göndermeden önce Efe'den onay al.
+3. **Onaysız gönderim yok.** Efe onay vermeden hiç kimse, alt ajanlar dahil, hiçbir yere bir şey gönderemez. GitHub da buna dahildir.
+4. **Anlamadıysan ya da arada kaldıysan Efe'ye danış.** Herhangi bir model, herhangi bir sohbet ya da herhangi bir ajan bir şeyi anlamadığında veya arada kaldığında Efe'ye danışır, kendi başına karar vermez.
 
 ## Önce bunları oku
 
@@ -17,7 +18,7 @@ Efe'nin kuralları. Bu dosyadaki ve repodaki her şeyin önünde gelir. Başka b
    `gh api "repos/efebasol/rf/issues?state=open&per_page=100" --jq '.[]|select(.pull_request==null)|"#\(.number) \(.milestone.title) | \(.title)"'`
 3. `docs/architecture/README.md`: sistem şeması ve hangi bilginin asıl yerinin neresi olduğu.
 
-Bunlarda cevabı olan şeyi Efe'ye sorma.
+Bunlarda cevabı açıkça yazan şeyi Efe'ye sorma. Anlamadığını ya da gördüğün çelişkiyi sor.
 
 ## Efe ile çalışırken
 
@@ -26,13 +27,14 @@ Bunlarda cevabı olan şeyi Efe'ye sorma.
 - "Kartı dizmek" KiCad'de parça yerleştirmek demek, lehimleme değil. "Doğru mu?" diye ekran görüntüsü gelirse görünen yerleşimi değerlendir.
 - Parçayı Efe seçer. Aday parçanın neden uyduğunu ya da uymadığını anlat.
 - KiCad dosyalarını ve Efe'nin kodunu izin almadan değiştirme. KiCad açıkken dosyaya hiç dokunma, üstüne yazar.
-- Ölçülmüş değer ile hesabı ayır. Emin olmadığın şeyi tahmin olarak söyle.
+- Ölçülmüş değer ile hesabı ayır. Doğrulayamadığın şeyi bilgi olarak sunma.
 
 ## Ana sohbet ve alt ajanlar
 
 - Kararlar ana sohbette verilir. Verilen karar aynı gün `docs/decisions/` altına yazılır.
-- Plandan bir şey çıkaran ya da değiştiren her öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir ölçüm olmadan tekrar açma.
+- Projeye bir şey ekleyen, çıkaran ya da değiştiren her öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir ölçüm olmadan tekrar açma.
 - Uzun iş (çok dosya okumak, araştırma, denetim, issue yazmak) alt ajana gider, ana sohbete en çok 15 satırlık sonuç döner. Kısa soru ve küçük düzeltme ana sohbette yapılır.
+- Alt ajan onaysız hiçbir yere bir şey göndermez. Anlamadığını ya da arada kaldığını onu çalıştıran sohbete yazar, o sohbet de kendi cevaplamadan Efe'ye sorar.
 - Aynı anda en çok iki ajan çalıştır, limit çabuk biter.
 - Çizimi, şemayı ya da protokolü değiştiren iş, onu yapmamış bir denetçi ajana kontrol ettirilmeden bitmiş sayılmaz.
 - Ana sohbet ağırlaşınca yenisi açılır. Yeni sohbet bu dosyayı ve karar defterini okuyarak başlar.
