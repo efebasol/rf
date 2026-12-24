@@ -1,7 +1,9 @@
 # efebasol-ai[bot] adına issue yönetimi:
 #   .github/issues/*.md         → yeni issue açar, efebasol'a atar (aynı başlık varsa açmaz)
-#   .github/issue-updates/*.md  → mevcut issue'ya yorum yazar, kutuları işaretler, etiket
-#                                 değiştirir, kapatır (her dosya bir kez uygulanır)
+#   .github/issue-updates/*.md  → mevcut issue'nun başlığını, gövdesini, milestone'unu ve
+#                                 etiketlerini değiştirir, yorum yazar, kapatır
+# Uygulandığı doğrulanan dosyalar main'den silinir. Başarısız ya da belirsiz olanlar kalır,
+# sonraki çalışmada (ya da Actions → Run workflow ile) yeniden denenir.
 #
 # Gerekenler (bir kez):
 #   - efebasol-ai GitHub App'i bu repoya kurulu olmalı (Issues: Read and write)
@@ -19,11 +21,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # yalnızca uygulanan dosyaları silmek için
+
+concurrency:
+  group: issue-bot
+  cancel-in-progress: false
 
 jobs:
   create:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      DONE_LIST: ${{ github.workspace }}/../uygulanan-dosyalar.txt
     steps:
       - name: App ayarları var mı?
         id: guard
@@ -41,7 +50,9 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.guard.outputs.ok == 'true'
         with:
+          ref: main        # sırada beklediyse main'in son hâliyle çalışsın
           fetch-depth: 0
+          lfs: false
 
       - uses: actions/create-github-app-token@v1
         if: steps.guard.outputs.ok == 'true'
@@ -58,7 +69,11 @@ jobs:
         run: python3 .github/scripts/create_issues.py
 
       - name: Issue'ları güncelle
-        if: steps.guard.outputs.ok == 'true'
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: python3 .github/scripts/update_issues.py
+
+      - name: Uygulanan dosyaları temizle
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: python3 .github/scripts/cleanup_applied.py

@@ -1,5 +1,5 @@
 # <kart>-rev<X> tag'i push edilince üretim çıktılarını yeniden üretir ve GitHub Release'e ekler.
-# Örnek: git tag -a devboard-revA -m "..." && git push origin devboard-revA
+# Örnek: git tag -a devboard-revB -m "..." && git push origin devboard-revB
 name: Donanım release
 
 on:
@@ -28,8 +28,8 @@ jobs:
           echo "board=${TAG%-rev*}" >> "$GITHUB_OUTPUT"
           echo "rev=${TAG##*-rev}" >> "$GITHUB_OUTPUT"
 
-      - name: Kontrol (ERC/DRC temiz değilse release çıkmaz)
-        run: python3 tools/kicad_check.py "${{ steps.tag.outputs.board }}"
+      - name: Kontrol (hata ya da uyarı varsa release çıkmaz, istisnalar listelenir)
+        run: python3 tools/kicad_check.py "${{ steps.tag.outputs.board }}" --production
 
       - name: Üretim çıktıları
         run: >
@@ -45,7 +45,7 @@ jobs:
             **${{ steps.tag.outputs.board }} rev${{ steps.tag.outputs.rev }}** üretim çıktıları.
 
             - `*-gerber.zip`: üreticiye yüklenecek dosya
-            - `bom.csv`: malzeme listesi
+            - `bom.csv`: malzeme listesi (Engineering BOM)
             - `positions.csv`: dizgi konumları
             - `schematic.pdf`: şema
 

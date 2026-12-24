@@ -1,4 +1,5 @@
-# Her push ve PR'da ERC, DRC ve kütüphane yolu kontrolü.
+# KiCad dosyaları ya da kontrol scripti değişen push ve PR'larda ERC, DRC ve kütüphane yolu
+# kontrolü. Geliştirme sırasında yalnız hatalar durdurur, uyarı ve istisnalar release'te denetlenir.
 # Hata varsa commit'in yanında kırmızı çarpı çıkar, raporlar artifact olarak indirilebilir.
 name: KiCad kontrol (ERC/DRC)
 
@@ -6,12 +7,17 @@ on:
   push:
     paths:
       - "hardware/**"
+      - "!hardware/**/*.md"   # yalnız Markdown değiştiyse çalışmaz
       - "tools/kicad_check.py"
       - "tools/kicad_common.py"
       - ".github/workflows/kicad-check.yml"
   pull_request:
     paths:
       - "hardware/**"
+      - "!hardware/**/*.md"
+      - "tools/kicad_check.py"
+      - "tools/kicad_common.py"
+      - ".github/workflows/kicad-check.yml"
   workflow_dispatch:
 
 jobs:

@@ -1,6 +1,6 @@
 name: Görev
 description: Yapılacak somut bir iş
-title: "[görev] "
+title: "[M1-00] "
 labels: ["tür: görev"]
 body:
   - type: dropdown
@@ -16,9 +16,10 @@ body:
       label: Kart
       options: [devboard, node, gateway, kart bağımsız]
   - type: textarea
-    id: tanim
+    id: amac
     attributes:
-      label: Ne yapılacak
+      label: Amaç
+      description: Ne yapılacak ve neden?
     validations:
       required: true
   - type: textarea
@@ -29,21 +30,27 @@ body:
         - [ ] 
         - [ ] 
   - type: textarea
-    id: bitti
+    id: kritik
     attributes:
-      label: Ne zaman bitmiş sayılır
-      description: Kabul ölçütü. Örn. "iki SX1262 arasında 100 paketin 100'ü ACK'lendi".
+      label: Kritik noktalar
+      description: Kolay gözden kaçan ya da geri dönüşü zor olan ne var?
   - type: textarea
-    id: olcum
+    id: referans
     attributes:
-      label: Ölçüm sonuçları
-      description: Kapatırken doldur. Ölçülen değerler, multimetre ya da osiloskop sonucu, fotoğraf. Ölçülecek bir şey yoksa kısa gerekçe yaz.
+      label: Referanslar
+      description: Teknik tabloyu kopyalama, asıl kaynağa bağlantı ver (şema, revB listesi, datasheet).
   - type: textarea
-    id: test
+    id: kabul
     attributes:
-      label: Test çıktıları
-      description: Kapatırken doldur. Seri port logu, ERC/DRC raporu, test programının çıktısı.
-      render: text
+      label: Kabul kriterleri
+      description: Doğrulanabilir olsun. Örn. "ERC'de bu bloğa ait hata yok".
+    validations:
+      required: true
+  - type: textarea
+    id: sonuc
+    attributes:
+      label: Sonuçlar
+      description: Kabul kriterlerinin gerektirdiği kanıt. Hangi ölçüm, log ya da rapor isteneceğini baştan yaz, kapatırken doldur.
   - type: textarea
     id: commitler
     attributes:
@@ -58,4 +65,4 @@ body:
     id: oncelik
     attributes:
       label: Öncelik
-      options: [Yüksek, Orta, Düşük]
+      options: [Kritik, Yüksek, Orta, Düşük]

@@ -1,4 +1,4 @@
-# Donanımı değiştiren her push ve PR için görsel fark üretir.
+# KiCad dosyalarını değiştiren her push ve PR için görsel fark üretir.
 # Actions sekmesinde ilgili çalışmayı aç → en altta "kicad-fark" artifact'ını indir → index.html'i aç.
 name: KiCad görsel fark
 
@@ -6,9 +6,11 @@ on:
   push:
     paths:
       - "hardware/**"
+      - "!hardware/**/*.md"   # yalnız Markdown değiştiyse çalışmaz
   pull_request:
     paths:
       - "hardware/**"
+      - "!hardware/**/*.md"   # yalnız Markdown değiştiyse çalışmaz
   workflow_dispatch:
     inputs:
       ref_a:

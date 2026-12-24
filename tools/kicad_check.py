@@ -4,7 +4,9 @@
 Kullanım:
     python3 tools/kicad_check.py               # bütün kartlar
     python3 tools/kicad_check.py devboard      # tek kart
-    python3 tools/kicad_check.py --warnings    # uyarılarda da hata ver
+    python3 tools/kicad_check.py --warnings    # uyarılarda ve istisnalarda da hata ver
+    python3 tools/kicad_check.py devboard --production   # üretim öncesi: uyarılarda da hata ver,
+                                                         # istisnaları gözden geçirmek için listele
 
 Raporlar build/check/<kart>/ altına yazılır. Hata varsa çıkış kodu 1 olur,
 GitHub Actions bu yüzden kırmızı çarpı gösterir.
@@ -52,10 +54,27 @@ def check_lib_paths(board_dir: Path) -> list[str]:
     return problems
 
 
+def list_exclusions(cli: str, out: Path, sch: Path, pcb: Path) -> None:
+    """KiCad'de istisna olarak işaretlenmiş ihlalleri yazar. Kontrolü düşürmez, gözden geçirilsin diye."""
+    for kind, cmd, src in (("ERC", ["sch", "erc"], sch), ("DRC", ["pcb", "drc", "--schematic-parity"], pcb)):
+        if not src.exists():
+            continue
+        report = out / f"{kind.lower()}-istisnalar.rpt"
+        subprocess.run([cli, *cmd, "--severity-exclusions", "-o", str(report), str(src)],
+                       check=True, stdout=subprocess.DEVNULL)
+        text = report.read_text(encoding="utf-8")
+        count = len(re.findall(r"\(excluded\)", text))
+        print(f"{'!' if count else '✓'} {kind} istisnası: {count}" + (f", rapor: {report}" if count else ""))
+        if count:
+            print(text)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="ERC / DRC / lib yolu kontrolü")
     parser.add_argument("boards", nargs="*", help="Kontrol edilecek kart adları (boşsa hepsi)")
-    parser.add_argument("--warnings", action="store_true", help="Uyarıları da hata say")
+    parser.add_argument("--warnings", action="store_true", help="Uyarıları ve istisnaları da hata say")
+    parser.add_argument("--production", action="store_true",
+                        help="Üretim öncesi: uyarıları hata say, istisnaları listele")
     args = parser.parse_args()
 
     boards = find_boards()
@@ -89,7 +108,12 @@ def main() -> int:
         return 1 if failed else 0
 
     cli = find_kicad_cli()
-    severity = "--severity-all" if args.warnings else "--severity-error"
+    if args.warnings:
+        severity = ["--severity-all"]   # hata + uyarı + istisna
+    elif args.production:
+        severity = ["--severity-error", "--severity-warning"]
+    else:
+        severity = ["--severity-error"]
 
     for pro in boards:
         name = pro.parent.name
@@ -100,7 +124,7 @@ def main() -> int:
         print(f"\n== {name} ==")
 
         if sch.exists():
-            r = subprocess.run([cli, "sch", "erc", severity, "--exit-code-violations",
+            r = subprocess.run([cli, "sch", "erc", *severity, "--exit-code-violations",
                                 "-o", str(out / "erc.rpt"), str(sch)])
             print("✓ ERC temiz" if r.returncode == 0 else f"✗ ERC hatası, rapor: {out / 'erc.rpt'}")
             failed |= r.returncode != 0
@@ -108,12 +132,15 @@ def main() -> int:
             print("- Şema yok, ERC atlandı")
 
         if pcb.exists():
-            r = subprocess.run([cli, "pcb", "drc", severity, "--schematic-parity",
+            r = subprocess.run([cli, "pcb", "drc", *severity, "--schematic-parity",
                                 "--exit-code-violations", "-o", str(out / "drc.rpt"), str(pcb)])
             print("✓ DRC temiz" if r.returncode == 0 else f"✗ DRC hatası, rapor: {out / 'drc.rpt'}")
             failed |= r.returncode != 0
         else:
             print("- PCB yok, DRC atlandı")
+
+        if args.production:
+            list_exclusions(cli, out, sch, pcb)
 
     return 1 if failed else 0
 

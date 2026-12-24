@@ -15,7 +15,7 @@ body:
     attributes:
       label: Revizyon
       description: Hatanın bulunduğu revizyon. Henüz üretilmediyse "çizim" yaz.
-      placeholder: A
+      placeholder: B
     validations:
       required: true
   - type: checkboxes
@@ -61,4 +61,4 @@ body:
     id: oncelik
     attributes:
       label: Öncelik
-      options: [Yüksek, Orta, Düşük]
+      options: [Kritik, Yüksek, Orta, Düşük]

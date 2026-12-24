@@ -7,7 +7,7 @@ body:
     id: uygulama
     attributes:
       label: Uygulama
-      options: [devboard_test, node, gateway, ortak (drivers / protocol)]
+      options: [devboard_test, node, gateway, ortak (sürücü / protokol)]
     validations:
       required: true
   - type: input
@@ -27,7 +27,7 @@ body:
     id: rev
     attributes:
       label: Revizyon
-      placeholder: A
+      placeholder: B
   - type: textarea
     id: beklenen
     attributes:
@@ -67,4 +67,4 @@ body:
     id: oncelik
     attributes:
       label: Öncelik
-      options: [Yüksek, Orta, Düşük]
+      options: [Kritik, Yüksek, Orta, Düşük]

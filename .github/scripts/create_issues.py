@@ -1,82 +1,76 @@
 """`.github/issues/*.md` dosyalarını issue olarak açar.
 
+Dosya adı üç rakamla başlar, ör. `034-radyo-surucusu.md`. Numara sıralama içindir,
+GitHub'ın vereceği numarayla aynı olmak zorunda değildir.
+
 Dosya biçimi:
     ---
-    title: Başlık
+    title: "[M2-05] Başlık"
     labels: tür: görev, alan: donanım
-    milestone: M0 Protokol bilgisayarda   # (isteğe bağlı) issue bu milestone'a girer, yoksa oluşturulur
-    milestone_desc: Açıklama               # (isteğe bağlı) milestone'un açıklaması, farklıysa buna çevrilir
-    number: 14        # (isteğe bağlı) issue açıldıktan sonra başlığı değişirse eklenir, tekrar açılmaz
+    milestone: M2 — Hardware Bring-up   # (isteğe bağlı) GitHub'da var olan bir milestone
     ---
     Gövde (markdown)
+
+Açılan issue'nun gövdesine gizli bir işaret konur, dosya yeniden çalışırsa ikinci issue
+açılmaz. Başarıyla açılan dosyayı cleanup_applied.py siler. İşareti olmayan ama başlığı
+aynı olan bir issue varsa durum belirsizdir: yeni issue açılmaz, dosya da silinmez.
 """
 
-import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
-REPO = os.environ["GITHUB_REPOSITORY"]
+from issue_bot import api, api_all, check_labels, labels, mark_done, milestone_number, parse
+
 ASSIGNEE = os.environ.get("ASSIGNEE", "")
 
 
-def gh(*args: str) -> str:
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+def main() -> int:
+    paths = sorted(Path(".github/issues").glob("[0-9]*.md"))
+    if not paths:
+        print("Açılacak issue yok.")
+        return 0
+
+    existing = [i for i in api_all("issues?state=all") if "pull_request" not in i]
+    failed = False
+    for path in paths:
+        try:
+            meta, body = parse(path)
+            title = meta["title"]
+            marker = f"<!-- rf-create: {path.name} -->"
+
+            done = next((i for i in existing if marker in (i.get("body") or "")), None)
+            if done:
+                print(f"= zaten açılmış: {path.name} → #{done['number']}")
+                mark_done(path)
+                continue
+            same = next((i for i in existing if i["title"] == title), None)
+            if same:
+                print(f"::warning::{path.name}: aynı başlıkta #{same['number']} var ama bu dosyadan "
+                      f"açılmamış. Yeni issue açılmadı, dosya yerinde bırakıldı.")
+                continue
+
+            data = {"title": title, "body": f"{body}\n\n{marker}\n", "labels": labels(meta.get("labels", ""))}
+            check_labels(data["labels"])
+            if meta.get("milestone"):
+                data["milestone"] = milestone_number(meta["milestone"])
+            if ASSIGNEE:
+                data["assignees"] = [ASSIGNEE]
+            new = api("issues", "POST", data)
+            existing.append(new)
+
+            live = api(f"issues/{new['number']}")
+            missing = set(data["labels"]) - {l["name"] for l in live["labels"]}
+            if live["title"] != title or marker not in (live["body"] or "") or missing or \
+                    ("milestone" in data and (live["milestone"] or {}).get("number") != data["milestone"]):
+                raise RuntimeError(f"#{new['number']} açıldı ama alanları dosyayla aynı değil")
+            print(f"+ {title} → #{new['number']}")
+            mark_done(path)
+        except Exception as e:  # bir dosyanın hatası öbürlerini durdurmasın
+            failed = True
+            print(f"::error::{path.name}: {e!r}")
+    return 1 if failed else 0
 
 
-def parse(path: Path) -> tuple[str, list[str], str, dict]:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---"):
-        sys.exit(f"{path}: '---' ile başlayan başlık bloğu yok")
-    _, head, body = text.split("---", 2)
-    meta = {}
-    for line in head.strip().splitlines():
-        key, _, value = line.partition(":")
-        meta[key.strip()] = value.strip().strip("\"")
-    labels = [l.strip() for l in meta.get("labels", "").split(",") if l.strip()]
-    # "tür: görev" gibi etiketlerde iki nokta var; virgülle ayrıldıkları için sorun yok
-    return meta["title"], labels, body.strip() + "\n", meta
-
-
-_milestones = None
-
-
-def ensure_milestone(title: str, desc: str) -> None:
-    """Milestone yoksa oluşturur, açıklaması dosyadakinden farklıysa düzeltir."""
-    global _milestones
-    if _milestones is None:
-        raw = gh("api", f"repos/{REPO}/milestones?state=all&per_page=100")
-        _milestones = {m["title"]: m for m in json.loads(raw)}
-    if title not in _milestones:
-        raw = gh("api", "-X", "POST", f"repos/{REPO}/milestones", "-f", f"title={title}", "-f", f"description={desc}")
-        _milestones[title] = {**json.loads(raw), "description": desc}
-        print(f"+ milestone: {title}")
-    elif desc and (_milestones[title].get("description") or "") != desc:
-        number = _milestones[title]["number"]
-        gh("api", "-X", "PATCH", f"repos/{REPO}/milestones/{number}", "-f", f"description={desc}")
-        _milestones[title]["description"] = desc
-        print(f"~ milestone açıklaması: {title}")
-
-
-_all = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "500", "--json", "title,number"))
-existing = {i["title"] for i in _all}
-existing_numbers = {str(i["number"]) for i in _all}
-
-for path in sorted(Path(".github/issues").glob("*.md")):
-    title, labels, body, meta = parse(path)
-    number = meta.get("number", "")
-    if meta.get("milestone"):
-        ensure_milestone(meta["milestone"], meta.get("milestone_desc", ""))
-    if title in existing or (number and number in existing_numbers):
-        print(f"= zaten var: {title}")
-        continue
-    args = ["issue", "create", "-R", REPO, "--title", title, "--body", body]
-    for label in labels:
-        args += ["--label", label]
-    if meta.get("milestone"):
-        args += ["--milestone", meta["milestone"]]
-    if ASSIGNEE:
-        args += ["--assignee", ASSIGNEE]
-    url = gh(*args).strip()
-    print(f"+ {title} → {url}")
+if __name__ == "__main__":
+    sys.exit(main())
