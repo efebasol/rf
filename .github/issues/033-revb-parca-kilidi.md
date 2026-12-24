@@ -2,6 +2,7 @@
 title: "revB: parça kilidi"
 labels: tür: görev, alan: donanım, kart: devboard, rev: B
 milestone: M1 revB şema
+milestone_desc: Şema, A1 ölçümü ve parça kilidi. Kapı: #25 (A1'in pad sırası ölçülmeden footprint kesinleşmez) ve #33 (parçalar kilitlenmeden yerleşime geçilmez).
 ---
 ### Alan
 
