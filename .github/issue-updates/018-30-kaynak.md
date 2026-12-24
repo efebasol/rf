@@ -32,7 +32,7 @@ Parçaları karta yerleştirmek. Yerleşimi üç şey belirliyor: iki anten birb
 
 ### Referanslar
 
-- [Mimari · B7](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw)
+- [Devboard · B7](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - [şema PDF'i](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-semalar.pdf), 1. sayfa
 
 ### Kabul kriterleri

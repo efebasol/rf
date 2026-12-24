@@ -18,5 +18,5 @@
 | Sistem nereye gidiyor? | [Mimari](docs/architecture.excalidraw) |
 | Sırada ne var? | [next](https://github.com/efebasol/rf/issues?q=is%3Aissue+is%3Aopen+label%3Anext) ve issue bağımlılıkları |
 | Hangi pin? | [Pin haritası](hardware/devboard/docs/pinmap.md) |
-| Bağlantılar ve kısıtlar? | [revB](hardware/devboard/docs/revb-devboard-listesi.md) ve güncel KiCad dosyaları |
+| Bağlantılar ve kısıtlar? | [revB](hardware/devboard/docs/devboard.excalidraw) ve güncel KiCad dosyaları |
 | Değişiklik nasıl gönderilir? | [Katkı akışı](CONTRIBUTING.md) |

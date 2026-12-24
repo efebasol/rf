@@ -34,7 +34,7 @@ Gerber üreticiye gitmeden önceki son kontrolü yapmak ve üretim dosyalarını
 ### Referanslar
 
 - [hardware/README.md](https://github.com/efebasol/rf/blob/main/hardware/README.md), Üretim ve revizyon
-- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Mimari · B8](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw)
+- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Devboard · B8](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

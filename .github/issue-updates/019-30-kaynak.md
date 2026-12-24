@@ -37,7 +37,7 @@ Hatları çizmek. RF ya da USB hattının empedansı tutmazsa menzil düşer ya 
 
 ### Referanslar
 
-- [Mimari · B5 ve B7](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B5 ve B7](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

@@ -34,7 +34,7 @@ revB'nin KiCad 10 projesini çizime ve üretime uygun hâle getirmek. Kart sın�
 ### Referanslar
 
 - [hardware/README.md](https://github.com/efebasol/rf/blob/main/hardware/README.md), Üretim ve revizyon
-- [Mimari · B7–B8](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw)
+- [Devboard · B7–B8](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

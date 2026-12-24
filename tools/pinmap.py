@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "docs/architecture.excalidraw"
+SOURCE = ROOT / "hardware/devboard/docs/devboard.excalidraw"
 OUT = ROOT / "hardware/devboard/docs/pinmap.md"
 
 
@@ -20,7 +20,7 @@ def render(elements):
     if set(pins) != set(range(1, 49)):
         raise ValueError("B4 bacak numaralarını kontrol et")
     lines = [
-        "| STM32F103C8T6 · revB | [Excalidraw B4–B5](../../../docs/architecture.excalidraw) |",
+        "| STM32F103C8T6 · revB | [Excalidraw B4–B5](devboard.excalidraw) |",
         "|---|---|",
         "| Tasarım planı | [Netlist doğrulaması #17](https://github.com/efebasol/rf/issues/17) |",
         "| Otomatik üretim | `python3 tools/pinmap.py` |",

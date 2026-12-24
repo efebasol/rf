@@ -29,7 +29,7 @@ STM32'nin USART1 logunu USB'ye çeviren CH340G'yi çizmek. Log bu kartın en ön
 
 ### Referanslar
 
-- [Mimari · B3](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B3](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - Sembol `Interface_USB:CH340G`, footprint `SOIC-16_3.9x9.9mm_P1.27mm`
 
 ### Kabul kriterleri

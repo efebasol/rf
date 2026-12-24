@@ -26,14 +26,14 @@ Tek kartta RF1 ile RF2 arasındaki haberleşmenin ne kadar güvenilir ve hızlı
 
 - Aynı pakete ait retry yeni teslimat sayılmaz.
 - Tekrar alınan paket ile ikinci kez işlenen paket ayrı sayılır.
-- Aynı kartta iki antenle masa testi −9 dBm’de yapılır. Farklı güç seviyeleri için önce test düzeneğinde alıcı giriş sınırını doğrula (teknik değerler tablosu).
+- Aynı kartta iki antenle masa testi −9 dBm’de yapılır. Farklı güç seviyeleri için önce test düzeneğinde alıcı giriş sınırını doğrula (B9).
 - Receiver desensitization, eşzamanlı gateway TX/RX ve menzil testi ertelendi.
 - Diğer eşikler ilk ölçümden sonra değerlendirilir.
 
 ### Referanslar
 
 - [sistem mimarisi](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw), H frame'i
-- [Mimari · H1–H3](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Mimari · H1–H3](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

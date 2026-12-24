@@ -34,7 +34,7 @@ devboard
 
 ### Referanslar
 
-- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Mimari · B4, B5 ve H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Devboard · B4, B5](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Test · H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - [SX1261/2 datasheet](https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf)
 - [sistem mimarisi](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw), C frame'i
 

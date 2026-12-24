@@ -36,7 +36,7 @@ Kartın tek güç ve veri girişi olan USB-C'yi, ESD korumasını, sigortayı ve
 
 ### Referanslar
 
-- [Mimari · B2–B3](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B2–B3](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - [şema PDF'i](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-semalar.pdf)
 - [LDL1117](https://www.st.com/en/power-management/ldl1117.html)
 

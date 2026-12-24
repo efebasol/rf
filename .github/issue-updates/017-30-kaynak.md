@@ -25,11 +25,11 @@ devboard
 ### Kritik noktalar
 
 - Karşılaştırma şemadan alınan netlist ile yapılır, gözle değil.
-- Rol tablosu #23'te. Jumper yok 0, takılı 1 demektir ve bunlar mantıksal değerlerdir: jumper pini GND'ye çektiği için takılıyken GPIO düşük okunur.
+- Rol tablosu B7’de. Jumper yok 0, takılı 1 demektir ve bunlar mantıksal değerlerdir: jumper pini GND'ye çektiği için takılıyken GPIO düşük okunur.
 
 ### Referanslar
 
-- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Mimari · B4–B5](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw)
+- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Devboard · B4–B5](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

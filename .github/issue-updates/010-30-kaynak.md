@@ -27,7 +27,7 @@ revB'nin hangi bloklardan oluşacağını, debug ve logun nasıl yapılacağın�
 
 ### Yapılacaklar
 
-- [ ] Yukarıdaki kararlar çizimle ve teknik tablolarla karşılaştırıldı
+- [ ] Yukarıdaki kararlar çizimle ve B9 ile karşılaştırıldı
 - [ ] Çelişen madde kalmadı ya da ayrı bir issue'ya bağlandı
 - [ ] Efe mimariyi onayladı
 
@@ -35,16 +35,16 @@ revB'nin hangi bloklardan oluşacağını, debug ve logun nasıl yapılacağın�
 
 - #9 proje hazırlığı paralel ilerleyebilir. Bu görev mimari kabulü içindir. Onay verilmeden kapatma.
 - En fazla 100 × 100 mm, 2 katman, JLCPCB standartları.
-- Riskler ve B planları (hub çalışmazsa, A1 bozulursa ya da CLK teli koparsa) teknik değerlerin arıza tablosunda.
+- Riskler ve B planları (hub çalışmazsa, A1 bozulursa ya da CLK teli koparsa) B9’da.
 
 ### Referanslar
 
-- [Mimari · B1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B1](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - [sistem mimarisi](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw), A ve B frame'leri
 
 ### Kabul kriterleri
 
-- Karar listesi, çizim ve teknik tablolar aynı mimariyi anlatıyor.
+- Karar listesi, çizim ve B9 aynı mimariyi anlatıyor.
 - Kapatma onayı Efe'den geldi.
 
 ### Sonuçlar

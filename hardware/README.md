@@ -2,8 +2,7 @@
 |---|---|
 | `devboard/` | Protokol geliştirme kartının KiCad projesi |
 | [Pinler](devboard/docs/pinmap.md) | Şemada pin değişirse aynı PR'da güncelle. |
-| [revB rehberi](devboard/docs/revb-devboard-listesi.md) | Teknik değerler ve kaynaklar |
-| [Şema PDF](devboard/docs/revb-devboard-semalar.pdf) | USB köşesinin yerleşimi ve pin pin bağlantıları |
+| [Devboard](devboard/docs/devboard.excalidraw) | B4 pinout · B5 RF · B7 PCB · B9 teknik değerler |
 | `<kart>/production/` | Üretime gönderilen her revizyonun çıktıları (`revB/` gibi) |
 | `node/` | Saha kartı için ayrıldı, henüz boş |
 | `gateway/` | Merkez kart için ayrıldı, henüz boş |

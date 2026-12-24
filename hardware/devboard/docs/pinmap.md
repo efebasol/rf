@@ -1,4 +1,4 @@
-| STM32F103C8T6 · revB | [Excalidraw B4–B5](../../../docs/architecture.excalidraw) |
+| STM32F103C8T6 · revB | [Excalidraw B4–B5](devboard.excalidraw) |
 |---|---|
 | Tasarım planı | [Netlist doğrulaması #17](https://github.com/efebasol/rf/issues/17) |
 | Otomatik üretim | `python3 tools/pinmap.py` |

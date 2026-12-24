@@ -33,7 +33,7 @@ Tek kartı blok blok dizip her bloğu ölçerek doğrulamak. Hepsi birden dizili
 
 ### Referanslar
 
-- [Mimari · H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Mimari · H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

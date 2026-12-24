@@ -30,7 +30,7 @@ Bilgisayardan gelen tek USB hattını bölen FE1.1S hub'ını çizmek: bir port 
 
 ### Referanslar
 
-- [Mimari · B3](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B3](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 - [şema PDF'i](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-semalar.pdf), 3. sayfa
 - Sembol `Interface_USB:FE1.1s`, footprint `SSOP-28_3.9x9.9mm_P0.635mm`
 

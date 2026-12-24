@@ -28,14 +28,14 @@ Protokol yazarken debug'ı kolaylaştıran her şeyi eklemek: mantık analizör�
 
 ### Kritik noktalar
 
-- Rol tablosu #23'te. Jumper yok 0, takılı 1 demektir ve bunlar mantıksal değerlerdir: jumper pini GND'ye çektiği için takılıyken GPIO düşük okunur.
+- Rol tablosu B7’de. Jumper yok 0, takılı 1 demektir ve bunlar mantıksal değerlerdir: jumper pini GND'ye çektiği için takılıyken GPIO düşük okunur.
 - Boşta GPIO kalmadı, pinler pin tablosuyla birebir aynı olmalı.
 - PA3 5 V'a dayanmaz, Modbus header'ına 5 V'luk modül takılmaz.
 - Komponenti Efe seçer. Seçerken datasheet, bulunabilirlik, maliyet, symbol ve footprint uyumu birlikte kontrol edilir. MPN sembole yazılır, satıcı ve fiyat bu issue'ya yazılmaz.
 
 ### Referanslar
 
-- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Mimari · B4 ve B6](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Pin tablosu](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/pinmap.md) · [Devboard · B4 ve B6](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 

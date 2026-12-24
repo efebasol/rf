@@ -33,7 +33,7 @@ devboard
 
 ### Referanslar
 
-- [Mimari · B5 ve H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Teknik değerler](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/revb-devboard-listesi.md)
+- [Devboard · B5](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw) · [Test · H1](https://github.com/efebasol/rf/blob/main/docs/architecture.excalidraw) · [Devboard · B9](https://github.com/efebasol/rf/blob/main/hardware/devboard/docs/devboard.excalidraw)
 
 ### Kabul kriterleri
 
