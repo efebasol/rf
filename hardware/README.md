@@ -90,7 +90,7 @@ git push origin devboard-revB
 |---|---|
 | `gerber/` | Üreticiye gönderilen gerber ve delik dosyaları |
 | `<kart>-rev<X>-gerber.zip` | Aynı dosyaların üreticiye yüklenen paketi |
-| `bom.csv` | Engineering BOM: referans, değer, footprint, adet, MPN, LCSC kodu. MPN'i farklı parçalar ayrı satırdadır. |
+| `bom.csv` | Engineering BOM: referans, değer, footprint, kart başına adet, MPN, LCSC kodu. MPN'i farklı parçalar ayrı satırdadır. |
 | `positions.csv` | Dizgi için parça konumları |
 | `schematic.pdf` | O revizyonun şeması |
 | `errata.md` | Kart geldikten sonra bulunan hatalar |

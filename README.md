@@ -28,7 +28,9 @@ Aktif kapsam devboard revB ve iki radyo arasındaki temel P2P haberleşme. İlk 
 | M2 — Hardware Bring-up | Tek kartta güç, USB, MCU, debug ve iki radyonun doğrulanması |
 | M3 — P2P Communication | RF1 ile RF2 arasında ölçülmüş, ACK ve retry destekli haberleşme |
 
-Şu an M1'deyiz, revB'nin şeması çiziliyor. revA üretilmeden iptal edildi, dosyaları `devboard-revA` tag'inde duruyor. Sıradaki işler: [Issues](https://github.com/efebasol/rf/issues) ve [Milestones](https://github.com/efebasol/rf/milestones).
+[Sıradaki görev](https://github.com/efebasol/rf/issues?q=is%3Aissue+is%3Aopen+label%3Anext) · [Açık işler](https://github.com/efebasol/rf/issues) · [Milestone’lar](https://github.com/efebasol/rf/milestones)
+
+revA üretime girmeden iptal edildi. Eski dosyalar `devboard-revA` tag’inde.
 
 ## Klasörler
 
