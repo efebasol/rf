@@ -1,5 +1,5 @@
 name: Tasarım kararı
-description: Karara bağlanması gereken bir tasarım sorusu (sonucu docs/decisions/ altına yazılır)
+description: Karara bağlanması gereken bir tasarım sorusu (sonucu karar defterine yazılır)
 title: "[karar] "
 labels: ["tür: karar"]
 body:

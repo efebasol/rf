@@ -32,7 +32,7 @@ Bunlardan önce protokolü geliştirmek için bir **devboard** tasarlanıyor: bi
 | 3 | Şifreleme, önce kimlik doğrulama | Sahte ve tekrar yollanan komutlar reddediliyor, ek süre ölçülmüş. Gerçek vana bundan önce bağlanmaz. |
 | 4 | Karıştırmaya karşı frekans atlama (FHSS) | Bir kanal bozulunca sistem kesintisiz devam ediyor |
 
-Donanım aynı anda M1–M5 milestone'larıyla yürüyor. İkisi de [sistem şemasında](docs/architecture/README.md), kararların nedeni [karar defterinde](docs/decisions/README.md).
+Donanım aynı anda M1–M5 milestone'larıyla yürüyor.
 
 Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattı üzerinden yapılır. LoRa üzerinden gönderilen durdurma komutu normal çalışma durdurmasıdır.
 
@@ -50,7 +50,6 @@ Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattı üzerinden yapılı
 
 ```
 rf/
-├── docs/
 ├── hardware/
 │   ├── lib/
 │   ├── devboard/
@@ -76,15 +75,6 @@ rf/
 | `.gitignore` | Git'e girmemesi gereken dosyalar: KiCad yedekleri ve önbellekleri, derleme çıktıları, `.DS_Store`. |
 | `.githooks/pre-commit` | Her commit'te 3D yollarını düzeltir, kart klasöründe kütüphane kalmışsa commit'i durdurur. |
 | `.gitattributes` | KiCad dosyalarını her işletim sisteminde LF satır sonuyla tutar, Mac ve Windows arasında gereksiz fark çıkmasını önler. 3D modelleri Git LFS'e yönlendirir. |
-
-### `docs/`: Dokümantasyon
-
-| Yol | Ne işe yarar |
-|---|---|
-| `docs/architecture/` | Sistem şeması: yazılım ve donanım tek çizimde. Hangi bilginin asıl yerinin neresi olduğu da burada yazar. |
-| `docs/decisions/` | Karar defteri. Verilen ve açık bütün kararlar klasördeki `README.md`'de listeli, her kararın nedeni ayrı bir dosyada. |
-| `docs/gereksinimler.md` | Sistemin tutması gereken sayılar: node sayısı, gecikme, güvenli durum süresi, yayın sınırları. |
-| `docs/templates/errata.md` | Errata şablonu. Üretilen bir kartta bulunan hatalar bu biçimde yazılır. |
 
 ### `hardware/`: Donanım (KiCad)
 
@@ -140,6 +130,7 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 | `tools/kicad_diff.py` | İki sürüm arasındaki şema ve PCB farkını tarayıcıda açılan bir sayfa olarak gösterir. |
 | `tools/export_production.py` | Gerber, delik, BOM, pozisyon ve şema PDF'ini `production/revX/` altına üretir. |
 | `tools/kicad_common.py` | Diğer scriptlerin ortak kodu: kicad-cli'yi bulma, kartları listeleme. |
+| `tools/templates/errata.md` | Errata şablonu. Üretilen bir kartta bulunan hatalar bu biçimde yazılır. |
 
 ### Claude ile çalışma
 
@@ -165,12 +156,12 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 
 ## Çalışma düzeni
 
-- Her bilginin bir asıl yeri var ([liste](docs/architecture/README.md#hangi-bilginin-asıl-yeri-neresi)). Issue'lar değeri tekrar yazmaz, oraya bağlantı verir.
+- Her bilginin bir asıl yeri var. Issue'lar değeri tekrar yazmaz, oraya bağlantı verir.
 - Her iş kısa bir dalda yapılır ve PR ile `main`'e girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz.
 - Çizimi ya da kodu çizenden başkası kontrol eder: arkadaş ya da denetçi ajan.
 - Layout'a geçmeden parçalar kilitlenir: her satırda kod, kılıf, satıcı ve stok.
 - Bir milestone, kapı issue'su kapanmadan bitmiş sayılmaz. Kapatırken ölçüm sonucu ya da test çıktısı eklenir.
-- Karar verilince aynı gün [karar defterine](docs/decisions/README.md) yazılır.
+- Karar verilince aynı gün karar defterine yazılır. Karar defteri repoda durmaz.
 
 ## Donanım revizyonları
 
@@ -330,7 +321,7 @@ LFS kurulmadan 3D model commit'lenirse dosya normal git'e girer. Emin olmak içi
 
 | Klasör | Lisans |
 |---|---|
-| `hardware/`, `docs/` | [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt) |
+| `hardware/` | [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt) |
 | `firmware/`, `software/`, `tools/` | [MIT](LICENSES/MIT.txt) |
 
 Ayrıntılar [LICENSE.md](LICENSE.md) dosyasında.

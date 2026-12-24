@@ -318,7 +318,7 @@ Panoda duran, sürekli beslenen kart.
 
 1. **9-36 V giriş.** Sıra: sigorta, ters bağlantı koruması, TVS, DC-DC, radyo için ayrı LDO. Radyonun beslemesinde dalgalanma 30 mV'u geçmesin.
 2. **İzole RS485.** Pinler devboard'daki Modbus header'ı ile aynı: PA2, PA3 ve DE için PA1. 120 Ω sonlandırma jumper ile seçilsin, çıkış vidalı klemens olsun.
-3. **İki radyo.** Radyo-U Kanal U'yu dinler, Radyo-D Kanal D'den gönderir ([karar 0004](../../../docs/decisions/0004-gateway-iki-radyo-iki-kanal.md)). Antenlerin ne kadar uzakta duracağı devboard'daki ölçümden sonra belli olur.
+3. **İki radyo.** Radyo-U Kanal U'yu dinler, Radyo-D Kanal D'den gönderir. Antenlerin ne kadar uzakta duracağı devboard'daki ölçümden sonra belli olur.
 4. **Servis portu:** USB-C ve CH340G yeter, hub gerekmez.
 5. **Kutu, M3 delikler, anten ESD'si, tek yüzde SMD ve 4 katman notu** node ile aynı.
 
