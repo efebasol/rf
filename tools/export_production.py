@@ -2,13 +2,13 @@
 """Bir kartın üretim çıktılarını production/rev<X>/ altına üretir.
 
 Kullanım:
-    python3 tools/export_production.py devboard A
-    python3 tools/export_production.py devboard A --out /tmp/cikti   # CI bunu kullanır
+    python3 tools/export_production.py devboard B
+    python3 tools/export_production.py devboard B --out /tmp/cikti   # CI bunu kullanır
 
 Üretilenler:
     gerber/            gerber + delik dosyaları (PCB'deki plot ayarlarıyla)
     <kart>-rev<X>-gerber.zip
-    bom.csv
+    bom.csv            Engineering BOM, MPN sütunuyla
     positions.csv
     schematic.pdf
 
@@ -19,6 +19,7 @@ File → Fabrication Outputs → Gerbers penceresinde ayarları bir kez yapıp k
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import shutil
 import sys
@@ -28,14 +29,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kicad_common import HARDWARE_DIR, find_kicad_cli, run  # noqa: E402
 
-BOM_FIELDS = "Reference,Value,Footprint,${QUANTITY},LCSC,${DNP}"
-BOM_LABELS = "Refs,Value,Footprint,Qty,LCSC,DNP"
+# JLCImport üretici kodunu "Manufacturer Part" alanına yazıyor, elle çizilen sembolde "MPN" kullanılıyor.
+# İkisi de okunur, bom.csv'de tek MPN sütununda birleşir. Satıcı, fiyat ve stok buraya girmez.
+BOM_FIELDS = "Reference,Value,Footprint,${QUANTITY},MPN,Manufacturer Part,LCSC,${DNP}"
+BOM_LABELS = "Refs,Value,Footprint,Qty,MPN,Manufacturer Part,LCSC,DNP"
+BOM_GROUP = "Value,Footprint,MPN,Manufacturer Part"   # MPN'i farklı olan parçalar ayrı satırda kalır
+
+
+def merge_mpn(path: Path) -> list[str]:
+    """İki MPN alanını tek sütunda birleştirir. MPN'i boş satırların referanslarını döndürür."""
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    empty = []
+    for row in rows:
+        alt = row.pop("Manufacturer Part")
+        if row["MPN"] and alt and row["MPN"] != alt:
+            sys.exit(f"{row['Refs']}: MPN ({row['MPN']}) ile Manufacturer Part ({alt}) farklı")
+        row["MPN"] = row["MPN"] or alt
+        if not row["MPN"]:
+            empty.append(row["Refs"])
+    fields = [f for f in BOM_LABELS.split(",") if f != "Manufacturer Part"]
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fields, quoting=csv.QUOTE_ALL, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return empty
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Üretim çıktılarını üretir")
     parser.add_argument("board", help="Kart adı, ör. devboard")
-    parser.add_argument("rev", help="Revizyon harfi, ör. A")
+    parser.add_argument("rev", help="Revizyon harfi, ör. B")
     parser.add_argument("--out", help="Çıktı klasörü (varsayılan: hardware/<kart>/production/rev<X>)")
     parser.add_argument("--force", action="store_true", help="Klasör doluysa üzerine yaz")
     args = parser.parse_args()
@@ -69,7 +93,8 @@ def main() -> int:
     run([cli, "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both",
          "--exclude-dnp", "-o", str(out / "positions.csv"), str(pcb)])
     run([cli, "sch", "export", "bom", "--fields", BOM_FIELDS, "--labels", BOM_LABELS,
-         "--group-by", "Value,Footprint", "--exclude-dnp", "-o", str(out / "bom.csv"), str(sch)])
+         "--group-by", BOM_GROUP, "--exclude-dnp", "-o", str(out / "bom.csv"), str(sch)])
+    no_mpn = merge_mpn(out / "bom.csv")
     run([cli, "sch", "export", "pdf", "-o", str(out / "schematic.pdf"), str(sch)])
 
     zip_path = out / f"{args.board}-rev{rev}-gerber.zip"
@@ -83,6 +108,8 @@ def main() -> int:
         errata.write_text(template.replace("<kart>", args.board).replace("rev<X>", f"rev{rev}"),
                           encoding="utf-8")
 
+    if no_mpn:
+        print(f"\n! MPN'i boş satırlar: {'; '.join(no_mpn)}")
     print(f"\nHazır. Sonraki adımlar:\n"
           f"  git add {out.relative_to(HARDWARE_DIR.parent)}\n"
           f"  git commit -m \"{args.board} rev{rev} üretim çıktıları\"\n"

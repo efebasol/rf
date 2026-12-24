@@ -24,6 +24,8 @@
 "alan: araçlar":
   - '### Alan\s+Araçlar'
 
+"öncelik: kritik":
+  - '### Öncelik\s+Kritik'
 "öncelik: yüksek":
   - '### Öncelik\s+Yüksek'
 "öncelik: orta":

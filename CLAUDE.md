@@ -13,42 +13,50 @@ Efe'nin kuralları. Herhangi bir model, sohbet, thread ve alt ajan için geçerl
 
 ## Önce bunları oku
 
-1. Karar defteri: verilmiş kararlar ve açık kararlar. Repoda değil, proje dosyalarında durur. Ulaşamıyorsan Efe'ye sor. Verilmiş kararı kendiliğinden yeniden tartışma. Yeni bir bilgi onu bozuyorsa söyle ve karar iste.
+1. Kalıcı çalışma rehberi: projenin hedefi, sınırları ve yetkiler. Özeldir, repoda değil proje dosyalarında durur. Ulaşamıyorsan Efe'ye sor. Verilmiş kararı kendiliğinden yeniden tartışma. Yeni bir bilgi onu bozuyorsa söyle ve karar iste.
 2. Açık issue'lar, milestone'larıyla. `gh issue list` bulutta çalışmıyor (GraphQL kapalı), bunu kullan:
    `gh api "repos/efebasol/rf/issues?state=open&per_page=100" --jq '.[]|select(.pull_request==null)|"#\(.number) \(.milestone.title) | \(.title)"'`
-3. Sistem şeması: repoda değil, proje dosyalarında durur.
+3. Sistem mimarisi: `docs/architecture.excalidraw`. Çizim iş sırasını belirlemez, sıra GitHub'dadır.
 
 Bunlarda cevabı açıkça yazan şeyi Efe'ye sorma. Anlamadığını ya da gördüğün çelişkiyi sor.
 
+## Yetki
+
+| Yetki | Kapsam |
+|---|---|
+| Serbest | Okuma, araştırma, hesap, tutarsızlık bulma, sohbet içinde taslak |
+| Efe'nin açık onayıyla | Teknik karar, kapsam, dosya ekleme, değiştirme ve silme, commit, push, PR, issue, etiket, milestone, Projects ve diğer dış işlemler |
+| Efe yapar | Komponent seçimi, KiCad çizimi, firmware ve ürün yazılımı, fiziksel ölçüm, satın alma, PR merge |
+
+Hazırlama izni gönderme izni değildir. Göndermeden önce dosyaları, etkilenen issue'ları, botun yapacaklarını ve doğrulama sonucunu özetle. Verilmiş onayın kapsamını yeniden onaylatma.
+
 ## Efe ile çalışırken
 
-- Türkçe ve kısa yaz. Anlatılacak şey bir yapı ya da akışsa uzun metin yerine şema çiz.
+- Türkçe ve kısa yaz, teknik terimler İngilizce kalabilir. Anlatılacak şey bir yapı ya da akışsa uzun metin yerine şema çiz.
 - Devre tasarımında önce o blokta neyin nereye konacağını, sonra kısaca nedenini söyle. Bir adımda bir blok.
 - "Kartı dizmek" KiCad'de parça yerleştirmek demek, lehimleme değil. "Doğru mu?" diye ekran görüntüsü gelirse görünen yerleşimi değerlendir.
 - Parçayı Efe seçer. Aday parçanın neden uyduğunu ya da uymadığını anlat.
-- KiCad dosyalarını ve Efe'nin kodunu izin almadan değiştirme. KiCad açıkken dosyaya hiç dokunma, üstüne yazar.
-- Ölçülmüş değer ile hesabı ayır. Doğrulayamadığın şeyi bilgi olarak sunma.
+- KiCad dosyalarını ve Efe'nin kodunu izin almadan değiştirme. KiCad açıkken dosyaya hiç dokunma, üstüne yazar. Efe'nin bilgisayarında henüz commit'lenmemiş çizim olabilir.
+- Hesap, varsayım ve ölçümü ayır. Doğrulayamadığın şeyi bilgi olarak sunma.
+- Durum sorulunca önce biten işi, varsa engeli, sonra sıradaki tek adımı söyle.
 
-## Ana sohbet ve alt ajanlar
+## Alt ajanlar
 
-- Kararlar ana sohbette verilir. Verilen karar aynı gün karar defterine yazılır, repoya konmaz.
-- Projeye bir şey ekleyen, çıkaran ya da değiştiren her öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir ölçüm olmadan tekrar açma.
-- Uzun iş (çok dosya okumak, araştırma, denetim, issue yazmak) alt ajana gider, ana sohbete en çok 15 satırlık sonuç döner. Kısa soru ve küçük düzeltme ana sohbette yapılır.
+- Projeye bir şey ekleyen, çıkaran ya da değiştiren her yeni öneriyi Efe'ye tek tek sor. "Hepsini yapalım" gibi toplu bir cevabı bunlar için onay sayma. Seçilmeyen öneriyi yeni bir kanıt olmadan tekrar açma.
+- Uzun iş (çok dosya okumak, araştırma, denetim, issue yazmak) alt ajana gidebilir, sohbete en çok 15 satırlık sonuç döner. Aynı anda en çok iki ajan çalıştır.
 - Alt ajan onaysız hiçbir yere bir şey göndermez. Anlamadığını ya da arada kaldığını onu çalıştıran sohbete yazar, o sohbet de kendi cevaplamadan Efe'ye sorar.
-- Aynı anda en çok iki ajan çalıştır, limit çabuk biter.
 - Çizimi, şemayı ya da protokolü değiştiren iş, onu yapmamış bir denetçi ajana kontrol ettirilmeden bitmiş sayılmaz.
-- Ana sohbet ağırlaşınca yenisi açılır. Yeni sohbet bu dosyayı ve karar defterini okuyarak başlar.
 
 ## Git, issue ve PR
 
-- Her iş ayrı bir dalda, PR ile. Kontroller kırmızıysa birleştirme. Birleştirmeyi Efe yapar.
-- Commit mesajı Türkçe, ilgili issue numarası sonda: `CH340G bloğu eklendi (#13)`.
-- Issue'ları efebasol-ai[bot] açar. Yeni issue için `.github/issues/NNN-kisa-ad.md`, var olanı değiştirmek için `.github/issue-updates/NNN-SS-kisa-ad.md` dosyası yazılır. Dosyalar `main`'e girince bot uygular.
-- Issue metni `.github/ISSUE_TEMPLATE/` bölümlerine uyar. "Ne yapılacak" neyi, neden ve neye dikkat edileceğini anlatır.
-- Issue kapanırken ölçüm sonucu ya da test çıktısı eksikse hatırlat.
+- Dal, commit, issue, etiket ve bot kuralları [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında. Birleştirmeyi Efe yapar.
+- Issue botunun dosyaları `main`'e girince uygulanır ve silinir. Eski dosyaları Git geçmişinden geri getirme, güncel görev kaydı GitHub Issues'tur.
+- Bir issue kapanırken kabul kriterlerinin istediği sonuç eksikse hatırlat. Sonradan gerekçesiz kabul şartı ekleme.
+- Satıcı, fiyat, stok, bütçe ve özel notlar repoya, issue'ya ya da PR'a yazılmaz. Repo herkese açık.
 
 ## Bilinen sınırlar
 
 - Bulut ortamı LFS nesnesi (`.step`, `.wrl`) ve tag gönderemiyor. LFS dosyaları için `ingest/<ad>` dalına gönderilir, `lfs-ingest.yml` onları `main`'e alır. Tag'i Efe atar.
-- `kicad-cli` bulutta yok. ERC ve DRC'yi GitHub Actions çalıştırır.
-- Donanım denetiminde tek kaynak `hardware/devboard/docs/revb-devboard-listesi.md`. Sistem şeması ondan çıkarıldı.
+- `kicad-cli` bulutta kurulu değil. ERC ve DRC'yi GitHub Actions çalıştırır.
+- revB'nin planlanan pinleri ve değerleri `hardware/devboard/docs/revb-devboard-listesi.md` dosyasında. Gerçekte ne çizildiği KiCad dosyalarından okunur, parça bilgisi üreticinin datasheet'iyle doğrulanır.
+- revA iptal edilmiş tarihsel referanstır. Pinlerini ve yollarını revB'ye taşıma.

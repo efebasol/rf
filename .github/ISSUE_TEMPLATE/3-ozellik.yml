@@ -35,4 +35,4 @@ body:
     id: oncelik
     attributes:
       label: Öncelik
-      options: [Yüksek, Orta, Düşük]
+      options: [Kritik, Yüksek, Orta, Düşük]

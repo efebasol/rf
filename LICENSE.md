@@ -7,6 +7,7 @@ Bu repo iki lisansla dağıtılır. Hangi dosyanın hangi lisansa tabi olduğu b
 | Klasör | Lisans | SPDX |
 |---|---|---|
 | `hardware/` (şema, PCB, kütüphane, üretim çıktıları) | CERN Open Hardware Licence v2, Weakly Reciprocal | `CERN-OHL-W-2.0` |
+| `docs/` | CERN Open Hardware Licence v2, Weakly Reciprocal | `CERN-OHL-W-2.0` |
 | `firmware/` | MIT | `MIT` |
 | `software/` | MIT | `MIT` |
 | `tools/` | MIT | `MIT` |

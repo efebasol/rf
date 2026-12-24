@@ -61,15 +61,18 @@
   description: "Revizyon B ile ilgili"
 
 # --- Öncelik ---
-- name: "öncelik: yüksek"
+- name: "öncelik: kritik"
   color: "b60205"
-  description: "Önce bu yapılmalı, işi tıkıyor"
+  description: "İlerlemeyi engelliyor"
+- name: "öncelik: yüksek"
+  color: "d93f0b"
+  description: "Aşamanın temel işi"
 - name: "öncelik: orta"
   color: "fbca04"
-  description: "Sıradaki işler"
+  description: "Bekleyebilir"
 - name: "öncelik: düşük"
   color: "c2e0c6"
-  description: "Vakit olunca"
+  description: "İsteğe bağlı iyileştirme"
 
 # --- Durum ---
 - name: "durum: engellendi"
@@ -84,3 +87,8 @@
 - name: "durum: yapılmayacak"
   color: "ffffff"
   description: "Kapatıldı, yapılmayacak"
+
+# --- Sıra ---
+- name: "next"
+  color: "0052cc"
+  description: "Sıradaki tek iş. Aynı anda yalnız bir issue'da olur"

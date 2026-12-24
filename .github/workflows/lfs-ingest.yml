@@ -3,7 +3,8 @@
 # Bu workflow:
 #   1. Dalı tek commit'e indirir, .gitattributes'a göre LFS'e çevirir (.step/.wrl → pointer)
 #   2. LFS nesnelerini yükler, commit'i main'e push'lar, ingest dalını siler
-#   3. Commit'te .github/issues veya .github/issue-updates varsa efebasol-ai[bot] ile uygular
+#   3. Commit'te .github/issues veya .github/issue-updates varsa efebasol-ai[bot] ile uygular,
+#      uygulandığı doğrulanan dosyaları main'den siler
 #      (GITHUB_TOKEN ile yapılan push başka workflow'u tetiklemediği için burada çalışır)
 #
 # ingest dalı main'in en son commit'inden çıkmalı. Çıkmamışsa workflow durur, main'e dokunmaz.
@@ -23,6 +24,8 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    env:
+      DONE_LIST: ${{ github.workspace }}/../uygulanan-dosyalar.txt
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,11 +65,19 @@ jobs:
           app-id: ${{ vars.AI_APP_ID }}
           private-key: ${{ secrets.AI_APP_PRIVATE_KEY }}
 
-      - name: Issue'ları aç ve güncelle
+      - name: Issue'ları aç
         if: steps.merge.outputs.issues == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           ASSIGNEE: efebasol
-        run: |
-          python3 .github/scripts/create_issues.py
-          python3 .github/scripts/update_issues.py
+        run: python3 .github/scripts/create_issues.py
+
+      - name: Issue'ları güncelle
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 .github/scripts/update_issues.py
+
+      - name: Uygulanan dosyaları temizle
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: python3 .github/scripts/cleanup_applied.py
