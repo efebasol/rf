@@ -38,7 +38,7 @@ body:
     id: referans
     attributes:
       label: Referanslar
-      description: Teknik tabloyu kopyalama, asıl kaynağa bağlantı ver (şema, revB listesi, datasheet).
+      description: Teknik tabloyu kopyalama, asıl kaynağa bağlantı ver (şema, Excalidraw bölümü, pinmap.md, datasheet).
   - type: textarea
     id: kabul
     attributes:
