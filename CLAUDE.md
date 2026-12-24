@@ -1,3 +1,4 @@
-# rf
-
-Bu repoda [AGENTS.md](AGENTS.md) geçerlidir. İş akışı için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını kullan.
+| rf | Kaynak |
+|---|---|
+| Kurallar | [AGENTS.md](AGENTS.md) |
+| İş akışı | [CONTRIBUTING.md](CONTRIBUTING.md) |
