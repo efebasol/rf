@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-    N["Node<br/>sensör, vana, motor"] <-->|"LoRa 868 MHz"| G["Gateway<br/>iki radyo"]
+    N["Node"] <-->|"LoRa 868 MHz"| G["Gateway"]
     G <-->|"Modbus, MQTT"| P["PC / PLC"]
 ```
 
@@ -37,7 +37,7 @@ revA üretime girmeden iptal edildi. Eski dosyalar `devboard-revA` tag’inde.
 | Yol | İçerik |
 |---|---|
 | [`hardware/`](hardware/README.md) | KiCad projeleri ve ortak kütüphane. `devboard/` üzerinde çalışılıyor, `node/` ve `gateway/` sonraki kartlar için ayrıldı. |
-| `docs/` | Sistem mimarisi çizimi |
+| [`docs/`](docs/architecture.excalidraw) | Sistem mimarisi çizimi |
 | [`tools/`](tools/README.md) | Kontrol, fark ve üretim çıktısı scriptleri |
 | `.github/` | Workflow'lar, issue formları ve issue botu |
 
