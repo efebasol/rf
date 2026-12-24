@@ -2,7 +2,8 @@
 
 ## Dal, commit ve PR
 
-- Her iş kısa bir dalda yapılır ve PR ile `main`'e girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz. Birleştirmeyi Efe yapar.
+- Belge ve issue dosyaları doğrudan `main`'e gider.
+- KiCad, firmware ve workflow değişiklikleri kısa bir dalda yapılır ve PR ile girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz. Birleştirmeyi Efe yapar.
 - Commit mesajı Türkçe yazılır, ilgili issue numarası sonda durur: `CH340G bloğu eklendi (#13)`. Bot bir issue'yu kapatırken bu numaraya bakıp ilgili commit'leri gövdeye ekler.
 - Çizimi ya da kodu, onu yapandan başkası da kontrol eder.
 - Repoyu klonladıktan sonra hook'lar bir kez açılır: `git config core.hooksPath .githooks`. Commit'ten önce 3D model yolları düzeltilir, kart klasöründe kütüphane kalmışsa commit durur.
