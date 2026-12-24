@@ -24,10 +24,15 @@ Bunlardan önce protokolü geliştirmek için bir **devboard** tasarlanıyor: bi
 
 ### Yol haritası
 
-1. Temel noktadan noktaya (P2P) protokol
-2. Telemetri/telekomut sistemi: beacon + TDMA, uplink/downlink kanalları, CAD ile dinleyip gönderme, ACK
-3. Şifreleme
-4. Karıştırmaya karşı frekans atlama (FHSS)
+| Faz | İş | Ne zaman bitmiş sayılır |
+|---|---|---|
+| 0 | Protokol bilgisayarda, sahte radyoyla (milestone M0) | %20 kayıpta 1000 komutun hiçbiri iki kez uygulanmıyor, 10 node ile 1 saatlik simülasyonda sıfır çakışma |
+| 1 | Temel noktadan noktaya (P2P) protokol, devboard'da RF1 ile RF2 arasında | 1000 paketin %99'u ACK ile ulaşıyor, süreler ölçülmüş |
+| 2 | Telemetri/telekomut sistemi: beacon, TDMA slotları, Kanal U / Kanal D, CAD ile dinleyip gönderme, ACK | S1–S4 dört slave, bilgisayardaki Modbus master'dan okunuyor ve komut alıyor |
+| 3 | Şifreleme, önce kimlik doğrulama | Sahte ve tekrar yollanan komutlar reddediliyor, ek süre ölçülmüş. Gerçek vana bundan önce bağlanmaz. |
+| 4 | Karıştırmaya karşı frekans atlama (FHSS) | Bir kanal bozulunca sistem kesintisiz devam ediyor |
+
+Donanım aynı anda M1–M5 milestone'larıyla yürüyor. İkisi de [sistem şemasında](docs/architecture/README.md), kararların nedeni [karar defterinde](docs/decisions/README.md).
 
 Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattı üzerinden yapılır. LoRa üzerinden gönderilen durdurma komutu normal çalışma durdurmasıdır.
 
@@ -35,10 +40,10 @@ Acil durdurma LoRa'ya bırakılmaz, kablolu güvenlik hattı üzerinden yapılı
 
 | Parça | Durum |
 |---|---|
-| devboard | Şema tamamlandı, layout'a geçiliyor (revA) |
+| devboard | revB çiziliyor (M1). revA iptal edildi, `devboard-revA` tag'inde duruyor. |
 | node | Başlanmadı |
 | gateway | Başlanmadı |
-| firmware | Başlanmadı |
+| firmware | Sırada M0: protokol bilgisayarda, kart beklenmeden |
 | PC yazılımı | Başlanmadı |
 
 ## Klasörler ve dosyalar
@@ -76,8 +81,9 @@ rf/
 
 | Yol | Ne işe yarar |
 |---|---|
-| `docs/architecture/` | Sistem şemaları ve protokol tanımı. Kartların birbiriyle nasıl konuştuğu burada anlatılır. |
-| `docs/decisions/` | Tasarım kararları. "Neden SX1262, neden 868 MHz" gibi soruların cevabı her karar için ayrı bir dosyada tutulur. Biçimi klasördeki `README.md` dosyasında. |
+| `docs/architecture/` | Sistem şeması: yazılım ve donanım tek çizimde. Hangi bilginin asıl yerinin neresi olduğu da burada yazar. |
+| `docs/decisions/` | Karar defteri. Verilen ve açık bütün kararlar klasördeki `README.md`'de listeli, her kararın nedeni ayrı bir dosyada. |
+| `docs/gereksinimler.md` | Sistemin tutması gereken sayılar: node sayısı, gecikme, güvenli durum süresi, yayın sınırları. |
 | `docs/templates/errata.md` | Errata şablonu. Üretilen bir kartta bulunan hatalar bu biçimde yazılır. |
 
 ### `hardware/`: Donanım (KiCad)
@@ -93,7 +99,8 @@ rf/
 | `hardware/lib/sym-lib-table.template` | Yeni kart açarken kart klasörüne `sym-lib-table` adıyla kopyalanır. |
 | `hardware/lib/fp-lib-table.template` | Yeni kart açarken kart klasörüne `fp-lib-table` adıyla kopyalanır. |
 | `hardware/devboard/` | Protokol geliştirme kartının KiCad projesi. |
-| `hardware/devboard/docs/pinmap.md` | Devboard'un pin haritası, güç yapısı ve firmware'e geçerken dikkat edilecekler. Şemada bir pin değişirse önce bu dosya düzeltilir. |
+| `hardware/devboard/docs/revb-devboard-listesi.md` | Devboard revB'nin bütün kararları, pinleri, parça değerleri ve çalıştırma sırası. Şemada bir pin değişirse önce 3. bölüm düzeltilir. Şema bitince pinler `pinmap.md` dosyasına taşınacak (#17). |
+| `hardware/devboard/docs/revb-devboard-semalar.pdf` | USB köşesinin yerleşimi ve pin pin bağlantıları. |
 | `hardware/devboard/production/` | Üretime gönderilen her revizyonun çıktıları (`revA/`, `revB/`…). |
 | `hardware/node/` | Saha kartı (henüz boş). |
 | `hardware/gateway/` | Merkez kart (henüz boş). |
@@ -134,6 +141,13 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 | `tools/export_production.py` | Gerber, delik, BOM, pozisyon ve şema PDF'ini `production/revX/` altına üretir. |
 | `tools/kicad_common.py` | Diğer scriptlerin ortak kodu: kicad-cli'yi bulma, kartları listeleme. |
 
+### Claude ile çalışma
+
+| Yol | Ne işe yarar |
+|---|---|
+| `CLAUDE.md` | Claude'un bu repoda uyacağı kurallar. Yeni sohbet önce bunu okur. |
+| `.claude/agents/` | Ana sohbetin iş verdiği alt ajanlar: donanım denetçisi, protokol denetçisi, araştırmacı, issue yazarı. |
+
 ### `.github/`: GitHub ayarları
 
 | Yol | Ne işe yarar |
@@ -144,10 +158,19 @@ Her kartın `production/revX/` klasöründe şunlar bulunur:
 | `.github/workflows/labels.yml` | `labels.yml` değişince GitHub'daki etiketleri günceller. |
 | `.github/workflows/issue-labeler.yml` | Issue formunda seçilen kart, revizyon ve önceliğe göre etiket ekler. |
 | `.github/workflows/create-issues.yml` | `.github/issues/` altındaki dosyaları efebasol-ai[bot] adına issue olarak açar ve efebasol'a atar. |
-| `.github/issues/` | Açılacak issue'lar, her biri bir markdown dosyası. Aynı başlıkta issue varsa tekrar açılmaz. |
+| `.github/issues/` | Açılacak issue'lar, her biri bir markdown dosyası. Başlık bloğundaki `milestone` satırı issue'yu o milestone'a koyar, `milestone_desc` milestone'un açıklamasını belirler. Aynı başlıkta issue varsa tekrar açılmaz. |
 | `.github/labels.yml` | Bütün etiketlerin listesi. Etiket eklemek ya da değiştirmek için bu dosya düzenlenir. |
 | `.github/issue-labeler.yml` | Formdaki seçimleri etiketlere eşleyen kurallar. |
 | `.github/ISSUE_TEMPLATE/` | Issue formları: donanım hatası, firmware hatası, özellik, görev, tasarım kararı, soru. |
+
+## Çalışma düzeni
+
+- Her bilginin bir asıl yeri var ([liste](docs/architecture/README.md#hangi-bilginin-asıl-yeri-neresi)). Issue'lar değeri tekrar yazmaz, oraya bağlantı verir.
+- Her iş kısa bir dalda yapılır ve PR ile `main`'e girer. Kontroller kırmızıysa birleştirilmez, tag atılmaz.
+- Çizimi ya da kodu çizenden başkası kontrol eder: arkadaş ya da denetçi ajan.
+- Layout'a geçmeden parçalar kilitlenir: her satırda kod, kılıf, satıcı ve stok.
+- Bir milestone, kapı issue'su kapanmadan bitmiş sayılmaz. Kapatırken ölçüm sonucu ya da test çıktısı eklenir.
+- Karar verilince aynı gün [karar defterine](docs/decisions/README.md) yazılır.
 
 ## Donanım revizyonları
 
