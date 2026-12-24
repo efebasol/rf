@@ -4,6 +4,9 @@ Bütün sistem tek çizimde: solda yazılım (protokol), sağda donanım (devboa
 
 **[Çizimi Excalidraw'da aç](https://excalidraw.com/#url=https%3A%2F%2Fraw.githubusercontent.com%2Fefebasol%2Frf%2Fmain%2Fdocs%2Farchitecture%2Flora-sistem-semasi.excalidraw)**. Hesap açmak gerekmez. Dosyayı [excalidraw.com](https://excalidraw.com) sayfasına sürükleyerek de açabilirsin.
 
+- Açılınca `Shift+1` bütün çizimi ekrana sığdırır. `Ctrl+F` (Mac'te `⌘F`) ile bölüm başlığı aranır, örneğin "D4".
+- Tarayıcıda yarım kalmış başka bir Excalidraw çizimin varsa bağlantı onun yerine geçmek ister ve önce sorar. O çizimi kaydetmeden onaylama.
+
 | Dosya | İçerik |
 |---|---|
 | [`lora-sistem-semasi.excalidraw`](lora-sistem-semasi.excalidraw) | Çizimin aslı. Değişiklik burada yapılır. |
