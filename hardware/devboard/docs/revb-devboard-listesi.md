@@ -211,13 +211,13 @@ Hub çalışmazsa takılı dördü sök, boş ikisini tak.
 
 ### Bitirmeden
 
-- [ ] ERC ve DRC istisnasız temiz.
+- [ ] [#20](https://github.com/efebasol/rf/issues/20) sırasında ERC ve DRC çalıştır. Hata ve uyarıları gider. Kalan istisnaları tek tek inceleyip gerekçelerini issue’ya yaz.
 - [ ] Serigrafide kart adı, revizyon, tarih, RF1/RF2, her header'ın pin adları ve "Antensiz gönderme yapma" yazısı var.
 - [ ] Şemada başlık bloğu ve revizyon dolu.
 - [ ] USB-C footprint'i, satın alacağın parçanın çizimiyle aynı.
 - [ ] 1:1 kâğıt çıktı alınmış, parçalar ve sökülmüş ST-Link kartı üstünde denenmiş.
 - [x] A1'in USB padleri multimetreyle ölçüldü (24 Aralık 2026): 1 GND, 2 D+, 3 D−, 4 VBUS. Sembol ve footprint buna göre.
-- [ ] Yeni `pinmap.md` 3. bölümle aynı.
+- [ ] [#17](https://github.com/efebasol/rf/issues/17) sırasında §3 tablolarını `pinmap.md` dosyasına taşı, netlist ile karşılaştır ve §3’te bağlantı bırak.
 - [ ] Gerber en son alınmış ve görüntüleyicide kontrol edilmiş.
 
 ## 6. Firmware
@@ -235,7 +235,7 @@ JP1 ve JP2 için 0 açık, 1 takılı anlamına gelir. Takılı jumper GPIO'yu G
 |---|---|
 | P2P | İki rol yalnız radyo üzerinden veri paylaşır. Tek kartla menzil ve bağımsız saatler doğrulanamaz. |
 | Log | USART1, 921600 baud, TX DMA. HardFault sırasında DMA kullanma. |
-| SPI | USART1 TX ve SPI2 RX aynı DMA1 kanalını (4) kullanır. İki SPI da DMA’sız. 72 MHz sistemde PCLK2 = 72 ve PCLK1 = 36 MHz ise SPI1 /8, SPI2 /4 ile 9 MHz. |
+| SPI | USART1 TX ve SPI2 RX aynı DMA1 kanalını (4) kullanır. İki SPI da DMA’sız. 72 MHz sistemde PCLK2 = 72 ve PCLK1 = 36 MHz ise SPI1 /8, SPI2 /4 ile 9 MHz. Modül sınırı 10 MHz. |
 | SX1262 | Komuttan önce BUSY = 0 bekle. DIO1 IRQ, `SetDIO2AsRfSwitchCtrl(1)`. TCXO ve DIO3 ayarını modül sürümüne göre doğrula. |
 | Debug | CubeMX → SYS → Serial Wire. PA15, PB3, PB4 serbest. CubeIDE → ST-LINK (OpenOCD) → Software system reset. |
 
@@ -259,7 +259,7 @@ JP1 ve JP2 için 0 açık, 1 takılı anlamına gelir. Takılı jumper GPIO'yu G
 | 7 · P2P | Antenleri bağla, −9 dBm ile başla. Sonuçları ilgili issue’ya kaydet. |
 
 - Anten takmadan gönderme yapma. Modülün IPEX'i SMA ile aynı hatta, oraya ikinci anten takma.
-- İki anten aynı karttayken −9 dBm ile başla. Alıcı giriş seviyesini doğrulamadan gücü artırma. SX1262'nin girişi için önerilen üst sınır 0 dBm, mutlak sınır +10 dBm.
+- Aynı kartta iki antenle masa testinde −9 dBm kullan. Diğer güç seviyelerini yalnızca alıcı giriş sınırı doğrulanmış bir test düzeneğinde dene. SX1262'nin girişi için önerilen üst sınır 0 dBm, mutlak sınır +10 dBm.
 - 22 dBm'i yalnızca iki kart birbirinden uzaktayken kullan. Gönderen kartta RF2'nin antenini söküp yerine 50 Ω sonlandırıcı tak.
 - Harici ST-Link'i jumper'lar takılıyken bağlama, iki ST-Link aynı hattı sürer. Klonlarda pin sırası değişiyor, kabloları üstündeki yazıya göre tak.
 
