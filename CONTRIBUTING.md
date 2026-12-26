@@ -13,6 +13,7 @@ Güncel görev kaydı GitHub Issues'tur. Boş issue açılamaz, altı formdan bi
 
 - Görev başlığı aşama koduyla başlar: `[M1-04] USB-C ve besleme`. Kod önerilen sırayı gösterir. Teknik engeli olmayan iş öne alınabilir.
 - Görev altı bölümden oluşur: Amaç, Yapılacaklar, Kritik noktalar, Referanslar, Kabul kriterleri, Sonuçlar. Sonuçlar bölümünde yalnızca o işin gerektirdiği ölçüm ya da çıktı istenir.
+- Yeni issue'larda yapılacaklar üç alt başlığa ayrılır: `#### Hesaplanacaklar`, `#### Tasarlanacaklar`, `#### Diğerleri`. Issue metinlerinde emoji kullanılmaz.
 - Her bilginin bir asıl yeri var. Issue teknik tabloyu kopyalamaz, bağlantı verir.
 - Pano sırası Blocked → Ready → In Progress → Review → Done. Aynı anda en çok bir iş In Progress olur, sıradaki tek iş `next` etiketini alır.
 - Gerçek ön koşulları GitHub **Blocked by** ile bağla. İlgili issue bağlantısı tek başına engel oluşturmaz. `next` açık ön koşulu olmayan tek işe verilir. Öncelik etkiyi, `next` çalışma sırasını gösterir.
