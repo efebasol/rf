@@ -16,6 +16,7 @@ Güncel görev kaydı GitHub Issues'tur. Boş issue açılamaz, altı formdan bi
 - Her bilginin bir asıl yeri var. Issue teknik tabloyu kopyalamaz, bağlantı verir.
 - Pano sırası Blocked → Ready → In Progress → Review → Done. Aynı anda en çok bir iş In Progress olur, sıradaki tek iş `next` etiketini alır.
 - Gerçek ön koşulları GitHub **Blocked by** ile bağla. İlgili issue bağlantısı tek başına engel oluşturmaz. `next` açık ön koşulu olmayan tek işe verilir. Öncelik etkiyi, `next` çalışma sırasını gösterir.
+- `durum: beklemede` etiketli iş `next` almaz. Bir işi kapatmadan ertelemek için kullanılır.
 - Engineering BOM kart başına adet içerir. PCB sayısı ve montaj planı issue'da yer alabilir. Satın alınacak komponent adedi, satıcı, fiyat ve stok özel Purchasing BOM'da kalır.
 
 ### Etiketler
@@ -46,7 +47,7 @@ Dosyalar `main`'e girince uygulanır. Uygulandığı doğrulanan dosyayı bot si
 | `release.yml` | `<kart>-rev<Harf>` tag'i | Uyarılar dahil kontrol eder, istisnaları listeler, üretim çıktılarını Release'e ekler. |
 | `create-issues.yml` | `main`'de `.github/issues/` ya da `.github/issue-updates/` değişince, ya da elle | Issue botu |
 | `issue-labeler.yml` | Issue açılınca ya da düzenlenince | Form seçimlerini etikete çevirir. |
-| `next-label.yml` | Issue kapanınca, yeniden açılınca ya da `next` elle verilince, kendi dosyaları `main`'de değişince, ya da elle | `next` etiketini açık ön koşulu olmayan, kodu en küçük işe taşır. Elle verilen `next`, iş uygunsa korunur. |
+| `next-label.yml` | Issue kapanınca, yeniden açılınca, `next` elle verilince, `durum: beklemede` eklenince ya da kaldırılınca, kendi dosyaları `main`'de değişince, ya da elle | `next` etiketini açık ön koşulu olmayan, beklemede de olmayan, kodu en küçük işe taşır. Elle verilen `next`, iş uygunsa korunur. |
 | `labels.yml` | `main`'de `.github/labels.yml` değişince, ya da elle | Etiketleri dosyayla eşitler. |
 | `lfs-ingest.yml` | `ingest/<ad>` dalına push | LFS nesnesi yükleyemeyen ortamdan gelen 3D modelleri LFS'e çevirip `main`'e alır. |
 

@@ -4,7 +4,7 @@ name: next etiketini taşı
 
 on:
   issues:
-    types: [closed, reopened, labeled]
+    types: [closed, reopened, labeled, unlabeled]
   push:
     branches: [main]
     paths:
@@ -18,7 +18,11 @@ permissions:
 
 jobs:
   move:
-    if: github.event.action != 'labeled' || github.event.label.name == 'next'
+    # Etiket olaylarında yalnız next verilince ya da beklemede eklenip kaldırılınca çalışır
+    if: >-
+      !contains(fromJSON('["labeled", "unlabeled"]'), github.event.action)
+      || github.event.label.name == 'durum: beklemede'
+      || (github.event.action == 'labeled' && github.event.label.name == 'next')
     runs-on: ubuntu-latest
     concurrency:
       group: next-label
