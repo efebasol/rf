@@ -2,11 +2,11 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "9c6e5642-0bd0-4462-adf0-5c67bbb9ea92")
+	(uuid ed0b8119-2104-4c72-8f7e-6725e5269f1b)
 	(paper "A4")
 	(title_block
 		(title "LoRa devboard")
-		(date "2026-12-23")
+		(date "2026-12-26")
 		(rev "B")
 	)
 	(lib_symbols)
