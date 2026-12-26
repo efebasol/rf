@@ -1,0 +1,35 @@
+# next etiketini sıradaki tek işte tutar. Seçim kuralı: .github/scripts/move_next.py
+# "Blocked by" bağlantısı değişince kendiliğinden çalışmaz: sonraki olayda ya da elle uygulanır.
+name: next etiketini taşı
+
+on:
+  issues:
+    types: [closed, reopened, labeled]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/next-label.yml"
+      - ".github/scripts/move_next.py"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  move:
+    if: github.event.action != 'labeled' || github.event.label.name == 'next'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: next-label
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          lfs: false
+
+      - name: Etiketi taşı
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/move_next.py
