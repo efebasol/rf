@@ -46,6 +46,7 @@ Dosyalar `main`'e girince uygulanır. Uygulandığı doğrulanan dosyayı bot si
 | `release.yml` | `<kart>-rev<Harf>` tag'i | Uyarılar dahil kontrol eder, istisnaları listeler, üretim çıktılarını Release'e ekler. |
 | `create-issues.yml` | `main`'de `.github/issues/` ya da `.github/issue-updates/` değişince, ya da elle | Issue botu |
 | `issue-labeler.yml` | Issue açılınca ya da düzenlenince | Form seçimlerini etikete çevirir. |
+| `next-label.yml` | Issue kapanınca, yeniden açılınca ya da `next` elle verilince, kendi dosyaları `main`'de değişince, ya da elle | `next` etiketini açık ön koşulu olmayan, kodu en küçük işe taşır. Elle verilen `next`, iş uygunsa korunur. |
 | `labels.yml` | `main`'de `.github/labels.yml` değişince, ya da elle | Etiketleri dosyayla eşitler. |
 | `lfs-ingest.yml` | `ingest/<ad>` dalına push | LFS nesnesi yükleyemeyen ortamdan gelen 3D modelleri LFS'e çevirip `main`'e alır. |
 
