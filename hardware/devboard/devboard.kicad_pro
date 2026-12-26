@@ -466,7 +466,7 @@
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",
       "pin_not_driven": "error",
-      "pin_to_pin": "warning",
+      "pin_to_pin": "error",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
       "similar_label_and_power": "warning",
@@ -574,6 +574,14 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
+        "netclass": "RF",
+        "pattern": "Net-(J3-In)"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "Net-(J5-In)"
+      },
+      {
         "netclass": "PWR",
         "pattern": "+5V"
       },
@@ -595,11 +603,11 @@
       },
       {
         "netclass": "USB",
-        "pattern": "/USB_D-"
+        "pattern": "*/USB_D-"
       },
       {
         "netclass": "USB",
-        "pattern": "/USB_D+"
+        "pattern": "*/USB_D+"
       },
       {
         "netclass": "USB",
@@ -611,31 +619,43 @@
       },
       {
         "netclass": "USB",
-        "pattern": "/STLINK_D-"
+        "pattern": "*/STLINK_D-"
       },
       {
         "netclass": "USB",
-        "pattern": "/STLINK_D+"
+        "pattern": "*/STLINK_D+"
       },
       {
         "netclass": "USB",
-        "pattern": "/HUB_UP-"
+        "pattern": "*/HUB_UP-"
       },
       {
         "netclass": "USB",
-        "pattern": "/HUB_UP+"
+        "pattern": "*/HUB_UP+"
       },
       {
         "netclass": "PWR",
-        "pattern": "/PWR_VBUS"
+        "pattern": "*/PWR_VBUS"
       },
       {
         "netclass": "USB",
-        "pattern": "/HUB_P1+"
+        "pattern": "*/HUB_P1+"
       },
       {
         "netclass": "USB",
-        "pattern": "/HUB_P1-"
+        "pattern": "*/HUB_P1-"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "*/RF_3V3"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*/RF_ANT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*/rf"
       }
     ]
   },
@@ -760,7 +780,7 @@
       "operating_point_overlay_v_precision": 3,
       "operating_point_overlay_v_range": "~V",
       "overbar_offset_ratio": 1.23,
-      "pin_symbol_size": 25.0,
+      "pin_symbol_size": 50.0,
       "text_offset_ratio": 0.15
     },
     "legacy_lib_dir": "",
@@ -780,13 +800,33 @@
         "uuid": "ed0b8119-2104-4c72-8f7e-6725e5269f1b"
       }
     ],
-    "used_designators": "#FLG1-2,#FLG4,X1-3,TP1-4,F1-2,U1-5,SW1-2,C1-21,FB1,A1,#PWR1-52,D1,R1-16,J1-2",
+    "used_designators": "J1-6,R1-30,D1-3,#PWR1-79,A1,FB1,C1-33,SW1-2,U1-8,F1-2,TP1-8,X1-3,#FLG1-8",
     "variants": []
   },
   "sheets": [
     [
       "ed0b8119-2104-4c72-8f7e-6725e5269f1b",
       "devboard"
+    ],
+    [
+      "c88e5942-a5d8-421e-8083-0cace41f7231",
+      "Power Sheet"
+    ],
+    [
+      "d922c3ce-eb60-4463-9535-608cd94e4130",
+      "USB Sheet"
+    ],
+    [
+      "3d587a0d-2ea0-49f8-a7e0-ac920ba18862",
+      "MCU Sheet"
+    ],
+    [
+      "dbb3481e-521e-4e0d-abaa-a5fe0ab29210",
+      "Radio 1 Sheet"
+    ],
+    [
+      "e9c826cd-e4c4-4541-a332-824051b00d35",
+      "Radio 2 Sheet"
     ]
   ],
   "text_variables": {},
