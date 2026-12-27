@@ -574,14 +574,6 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "RF",
-        "pattern": "Net-(J3-In)"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "Net-(J5-In)"
-      },
-      {
         "netclass": "PWR",
         "pattern": "+5V"
       },
@@ -611,11 +603,11 @@
       },
       {
         "netclass": "USB",
-        "pattern": "/CH340_UD-"
+        "pattern": "*/CH340_UD-"
       },
       {
         "netclass": "USB",
-        "pattern": "/CH340_UD+"
+        "pattern": "*/CH340_UD+"
       },
       {
         "netclass": "USB",
