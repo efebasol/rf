@@ -18660,7 +18660,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c8112a5d-86a2-47b5-99b6-1c17ec8fca47")
 		(property "Reference" "J9"
 			(at 215.265 19.05 0)
@@ -18707,6 +18706,16 @@
 		(property "Description" "Generic connector, single row, 01x05, script generated"
 			(at 214.63 29.21 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "text" "yalnızca 3,3 V modül"
+			(at 214.63 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
