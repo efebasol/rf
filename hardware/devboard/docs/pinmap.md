@@ -35,7 +35,7 @@
 | 18 | PB0 | RF1 BUSY | 42 | PB6 | I2C SCL |
 | 19 | PB1 | RF1 DIO1 | 43 | PB7 | I2C SDA |
 | 20 | PB2 | BOOT1, 10 kΩ GND | 44 | BOOT0 | BOOT butonu |
-| 21 | PB10 | RF2 DIO1 | 45 | PB8 | JP1 |
-| 22 | PB11 | RF2 BUSY | 46 | PB9 | JP2 |
+| 21 | PB10 | RF2 DIO1 | 45 | PB8 | JP1, dahili pull-up, takılınca GND |
+| 22 | PB11 | RF2 BUSY | 46 | PB9 | JP2, dahili pull-up, takılınca GND |
 | 23 | VSS | GND | 47 | VSS | GND |
 | 24 | VDD | +3V3 | 48 | VDD | +3V3 |
