@@ -1428,7 +1428,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "415ab6ed-9046-41f1-8545-062dc2c07b40")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR61"
 			(at 116.84 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -1489,7 +1489,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR061")
+					(reference "#PWR61")
 					(unit 1)
 				)
 			)
@@ -1605,7 +1605,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "54728fe3-6b24-465e-b80b-c0151dd372ae")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR92"
 			(at 189.23 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -1665,7 +1665,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR092")
+					(reference "#PWR92")
 					(unit 1)
 				)
 			)
@@ -1683,7 +1683,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5ff91d1f-8aca-468a-a2e7-6555f95f38f7")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR93"
 			(at 213.36 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -1743,7 +1743,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR093")
+					(reference "#PWR93")
 					(unit 1)
 				)
 			)
@@ -1761,7 +1761,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7ab0ce3e-93f5-4abf-92c4-40fcf3b13871")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR58"
 			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -1822,7 +1822,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR058")
+					(reference "#PWR58")
 					(unit 1)
 				)
 			)
@@ -1919,7 +1919,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a4a4adf4-e4d6-4920-b247-d1b5526fc4ac")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR95"
 			(at 261.62 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -1979,7 +1979,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR095")
+					(reference "#PWR95")
 					(unit 1)
 				)
 			)
@@ -2076,7 +2076,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e4ab1b55-6782-4255-b00b-77befb435976")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR94"
 			(at 237.49 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -2136,7 +2136,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b"
-					(reference "#PWR094")
+					(reference "#PWR94")
 					(unit 1)
 				)
 			)
