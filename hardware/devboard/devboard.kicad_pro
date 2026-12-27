@@ -587,11 +587,11 @@
       },
       {
         "netclass": "USB",
-        "pattern": "/USB_PD+"
+        "pattern": "*/USB_PD+"
       },
       {
         "netclass": "USB",
-        "pattern": "/USB_PD-"
+        "pattern": "*/USB_PD-"
       },
       {
         "netclass": "USB",
