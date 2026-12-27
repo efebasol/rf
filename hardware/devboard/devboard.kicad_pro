@@ -792,7 +792,7 @@
         "uuid": "ed0b8119-2104-4c72-8f7e-6725e5269f1b"
       }
     ],
-    "used_designators": "J1-10,H1-4,R1-34,D1-6,#PWR1-95,A1,FB1,C1-33,SW1-3,U1-8,F1-2,TP1-12,X1-3,#FLG1-8",
+    "used_designators": "J1-12,H1-4,R1-44,D1-6,#PWR1-107,A1,FB1,C1-33,SW1-3,U1-9,TP1-16,F1-3,USB1,X1-3,#FLG1-8",
     "variants": []
   },
   "sheets": [
