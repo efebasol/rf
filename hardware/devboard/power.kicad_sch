@@ -841,158 +841,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Fuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Fuse"
-				(at -1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*Fuse*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Fuse_0_1"
-				(rectangle
-					(start -0.762 -2.54)
-					(end 0.762 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Fuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "PCM_JLCPCB-Capacitors:0603,10uF,(2)"
 			(pin_numbers
 				(hide yes)
@@ -3183,6 +3031,182 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "rf_jlc:1206L075_16WR"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 0 2.762 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1206L075_16WR"
+				(at 0 -2.762 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20190729/C371166_18ED09084AC18CB24657DCC15B454C84.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "16V 750mA 1206自恢复"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C371166"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Littelfuse(美国力特)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer Part" "1206L075/16WR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "1206L075/16WR C371166 F1206 Littelfuse(美国力特)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "1206L075_16WR_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.2766 -0.762) (xy 3.2817 -0.7615) (xy 3.2863 -0.76) (xy 3.2907 -0.7577) (xy 3.2946 -0.7546)
+						(xy 3.2977 -0.7507) (xy 3.3 -0.7463) (xy 3.3015 -0.7417) (xy 3.302 -0.7366) (xy 3.3015 0.7417)
+						(xy 3.3 0.7463) (xy 3.2977 0.7507) (xy 3.2946 0.7546) (xy 3.2907 0.7577) (xy 3.2863 0.76) (xy 3.2817 0.7615)
+						(xy 3.2766 0.762) (xy -3.2817 0.7615) (xy -3.2863 0.76) (xy -3.2907 0.7577) (xy -3.2946 0.7546)
+						(xy -3.2977 0.7507) (xy -3.3 0.7463) (xy -3.3015 0.7417) (xy -3.302 0.7366) (xy -3.3015 -0.7417)
+						(xy -3.3 -0.7463) (xy -3.2977 -0.7507) (xy -3.2946 -0.7546) (xy -3.2907 -0.7577) (xy -3.2863 -0.76)
+						(xy -3.2817 -0.7615) (xy -3.2766 -0.762) (xy 3.2766 -0.762)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "rf_jlc:LDL1117S33R"
 			(pin_names
 				(offset 1.016)
@@ -3398,7 +3422,7 @@
 		)
 	)
 	(junction
-		(at 132.08 73.66)
+		(at 138.43 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0084e36b-2a2b-404d-b9a3-0408050dc234")
@@ -3458,7 +3482,7 @@
 		(uuid "a4e90be9-f28c-4752-8f11-775fa4ea3cd2")
 	)
 	(junction
-		(at 137.16 73.66)
+		(at 143.51 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c82974bc-4d6d-4bd3-ae5e-67b979f27758")
@@ -3486,6 +3510,16 @@
 			(type default)
 		)
 		(uuid "005b5e0f-eafa-408d-990e-b642c8272e13")
+	)
+	(wire
+		(pts
+			(xy 133.35 73.66) (xy 138.43 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "041992ca-7d62-42d6-8841-faa86ad7aabd")
 	)
 	(wire
 		(pts
@@ -3689,16 +3723,6 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 73.66) (xy 130.81 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78047fa2-7136-416f-b501-624424e0aaba")
-	)
-	(wire
-		(pts
 			(xy 127 91.44) (xy 129.54 91.44)
 		)
 		(stroke
@@ -3719,7 +3743,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 73.66) (xy 137.16 73.66)
+			(xy 152.4 73.66) (xy 143.51 73.66)
 		)
 		(stroke
 			(width 0)
@@ -3749,7 +3773,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 72.39) (xy 132.08 73.66)
+			(xy 138.43 72.39) (xy 138.43 73.66)
 		)
 		(stroke
 			(width 0)
@@ -3979,7 +4003,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 73.66) (xy 132.08 73.66)
+			(xy 143.51 73.66) (xy 138.43 73.66)
 		)
 		(stroke
 			(width 0)
@@ -4339,86 +4363,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
-		(at 127 73.66 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0d3669f2-923a-48a1-b889-9911bf9b5a2a")
-		(property "Reference" "F1"
-			(at 127 67.31 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Fuse"
-			(at 127 69.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 75.438 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Fuse"
-			(at 127 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dfa26ed2-fa1b-4db1-a57d-9177b3760bee")
-		)
-		(pin "2"
-			(uuid "f3eabedc-c03f-4985-9ece-67d476c3e562")
-		)
-		(instances
-			(project "devboard"
-				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_JLCPCB-Resistors:0603,5.1kΩ")
 		(at 102.87 81.28 270)
 		(unit 1)
@@ -4687,7 +4631,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 132.08 72.39 0)
+		(at 138.43 72.39 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4697,8 +4641,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "187be87f-17da-4547-aa96-5e17941dff4f")
-		(property "Reference" "#PWR020"
-			(at 132.08 76.2 0)
+		(property "Reference" "#PWR20"
+			(at 138.43 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4709,7 +4653,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 132.08 67.31 0)
+			(at 138.43 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4719,7 +4663,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 72.39 0)
+			(at 138.43 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4730,7 +4674,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 72.39 0)
+			(at 138.43 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,7 +4685,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 132.08 72.39 0)
+			(at 138.43 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4757,7 +4701,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR020")
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -4765,7 +4709,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 146.05 73.66 270)
+		(at 152.4 73.66 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4775,8 +4719,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c3de8b4-dd57-494e-96e2-7dd569bdb374")
-		(property "Reference" "#FLG01"
-			(at 147.955 73.66 0)
+		(property "Reference" "#FLG1"
+			(at 154.305 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4787,7 +4731,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 149.86 73.6599 90)
+			(at 156.21 73.6599 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4799,7 +4743,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 146.05 73.66 0)
+			(at 152.4 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4810,7 +4754,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 73.66 0)
+			(at 152.4 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4821,7 +4765,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 146.05 73.66 0)
+			(at 152.4 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4837,7 +4781,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#FLG01")
+					(reference "#FLG1")
 					(unit 1)
 				)
 			)
@@ -4845,7 +4789,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 137.16 73.66 0)
+		(at 143.51 73.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4856,7 +4800,7 @@
 		(fields_autoplaced yes)
 		(uuid "1ecefb7c-2f70-4dae-a957-4bca5fb9bde7")
 		(property "Reference" "TP1"
-			(at 139.7 69.0879 0)
+			(at 146.05 69.0879 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4867,7 +4811,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 139.7 71.6279 0)
+			(at 146.05 71.6279 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4878,7 +4822,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 142.24 73.66 0)
+			(at 148.59 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4889,7 +4833,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 73.66 0)
+			(at 148.59 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4900,7 +4844,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 137.16 73.66 0)
+			(at 143.51 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5189,7 +5133,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2df9a2dd-42fb-4c17-b897-a931de848a95")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR11"
 			(at 205.74 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5249,7 +5193,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR011")
+					(reference "#PWR11")
 					(unit 1)
 				)
 			)
@@ -5267,7 +5211,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "309cabe0-965d-490d-ac1f-26b8ea78f6d7")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR14"
 			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5328,7 +5272,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR014")
+					(reference "#PWR14")
 					(unit 1)
 				)
 			)
@@ -5346,7 +5290,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "50374b7e-b54c-4826-b735-2e783390dda3")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR19"
 			(at 121.92 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -5406,7 +5350,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR019")
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -5833,7 +5777,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7307b5ab-e1ee-46f8-b105-8e26628c5504")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR17"
 			(at 247.65 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -5893,7 +5837,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR017")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -5911,7 +5855,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8a99da95-e211-49ea-a430-18a3ebfcffe3")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR15"
 			(at 81.28 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -5971,7 +5915,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR015")
+					(reference "#PWR15")
 					(unit 1)
 				)
 			)
@@ -5989,7 +5933,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "92b04170-1538-423d-992a-7843169e36a7")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR16"
 			(at 242.57 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6049,7 +5993,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR016")
+					(reference "#PWR16")
 					(unit 1)
 				)
 			)
@@ -6286,6 +6230,119 @@
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
 					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "rf_jlc:1206L075_16WR")
+		(at 128.27 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b1ac1219-c995-436f-916b-2088feb69105")
+		(property "Reference" "F1"
+			(at 128.27 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1206L075_16WR"
+			(at 128.27 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20190729/C371166_18ED09084AC18CB24657DCC15B454C84.pdf"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "16V 750mA 1206自恢复"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C371166"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse(美国力特)"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "1206L075/16WR"
+			(at 128.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e8cd65b-cae1-47a1-860d-2dd5d5c23219")
+		)
+		(pin "2"
+			(uuid "4f1cce26-e5d9-4b57-9ee7-10e606e58d05")
+		)
+		(instances
+			(project "devboard"
+				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
+					(reference "F1")
 					(unit 1)
 				)
 			)
@@ -6804,7 +6861,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ed8fbea1-4c96-45cd-8aa3-2d86d78b7134")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR12"
 			(at 73.66 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6864,7 +6921,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR012")
+					(reference "#PWR12")
 					(unit 1)
 				)
 			)
@@ -6882,7 +6939,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f381e548-eda6-4050-8ac1-885f5f22c9bf")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR18"
 			(at 115.57 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6942,7 +6999,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR018")
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -6960,7 +7017,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fd7c9f64-bc1f-4798-95b2-9d2c54c87a23")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR13"
 			(at 214.63 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7020,7 +7077,7 @@
 		(instances
 			(project "devboard"
 				(path "/ed0b8119-2104-4c72-8f7e-6725e5269f1b/c88e5942-a5d8-421e-8083-0cace41f7231"
-					(reference "#PWR013")
+					(reference "#PWR13")
 					(unit 1)
 				)
 			)
