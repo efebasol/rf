@@ -29,26 +29,29 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kicad_common import HARDWARE_DIR, find_kicad_cli, run  # noqa: E402
 
-# JLCImport üretici kodunu "Manufacturer Part" alanına yazıyor, elle çizilen sembolde "MPN" kullanılıyor.
-# İkisi de okunur, bom.csv'de tek MPN sütununda birleşir. Satıcı, fiyat ve stok buraya girmez.
-BOM_FIELDS = "Reference,Value,Footprint,${QUANTITY},MPN,Manufacturer Part,LCSC,${DNP}"
-BOM_LABELS = "Refs,Value,Footprint,Qty,MPN,Manufacturer Part,LCSC,DNP"
-BOM_GROUP = "Value,Footprint,MPN,Manufacturer Part"   # MPN'i farklı olan parçalar ayrı satırda kalır
+# Üretici kodunun alan adı kaynağa göre değişiyor: elle çizilen sembolde "MPN", JLCImport'ta
+# "Manufacturer Part", PCM_JLCPCB kütüphanesinde "Part". Üçü de okunur, bom.csv'de tek MPN
+# sütununda birleşir. Satıcı, fiyat ve stok buraya girmez.
+ALT_MPN_FIELDS = ("Manufacturer Part", "Part")
+BOM_FIELDS = f"Reference,Value,Footprint,${{QUANTITY}},MPN,{','.join(ALT_MPN_FIELDS)},LCSC,${{DNP}}"
+BOM_LABELS = f"Refs,Value,Footprint,Qty,MPN,{','.join(ALT_MPN_FIELDS)},LCSC,DNP"
+BOM_GROUP = f"Value,Footprint,MPN,{','.join(ALT_MPN_FIELDS)}"   # MPN'i farklı olan parçalar ayrı satırda kalır
 
 
 def merge_mpn(path: Path) -> list[str]:
-    """İki MPN alanını tek sütunda birleştirir. MPN'i boş satırların referanslarını döndürür."""
+    """MPN alanlarını tek sütunda birleştirir. MPN'i boş satırların referanslarını döndürür."""
     with path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     empty = []
     for row in rows:
-        alt = row.pop("Manufacturer Part")
-        if row["MPN"] and alt and row["MPN"] != alt:
-            sys.exit(f"{row['Refs']}: MPN ({row['MPN']}) ile Manufacturer Part ({alt}) farklı")
-        row["MPN"] = row["MPN"] or alt
+        for field in ALT_MPN_FIELDS:
+            alt = row.pop(field)
+            if row["MPN"] and alt and row["MPN"] != alt:
+                sys.exit(f"{row['Refs']}: MPN ({row['MPN']}) ile {field} ({alt}) farklı")
+            row["MPN"] = row["MPN"] or alt
         if not row["MPN"]:
             empty.append(row["Refs"])
-    fields = [f for f in BOM_LABELS.split(",") if f != "Manufacturer Part"]
+    fields = [f for f in BOM_LABELS.split(",") if f not in ALT_MPN_FIELDS]
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fields, quoting=csv.QUOTE_ALL, lineterminator="\n")
         w.writeheader()

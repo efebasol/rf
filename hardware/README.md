@@ -95,7 +95,7 @@ git push origin devboard-revB
 | `schematic.pdf` | O revizyonun şeması |
 | `errata.md` | Kart geldikten sonra bulunan hatalar |
 
-MPN sembolün `MPN` alanından okunur. JLCImport'un indirdiği parçalarda bu bilgi `Manufacturer Part` alanındadır, script ikisini de okur. Satıcı, fiyat ve stok bilgisi BOM'a girmez.
+MPN sembolün `MPN` alanından okunur. JLCImport'un indirdiği parçalarda bu bilgi `Manufacturer Part`, `PCM_JLCPCB` kütüphanesinde `Part` alanındadır, script üçünü de okur. Satıcı, fiyat ve stok bilgisi BOM'a girmez.
 
 Eski bir revizyonun dosyalarını incelemek için tag'i aç, sonra geri dön. `devboard-revA` üretime gönderilmemiş, iptal edilmiş bir tasarımdır.
 
