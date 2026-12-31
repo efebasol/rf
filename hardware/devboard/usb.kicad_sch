@@ -5631,6 +5631,17 @@
 		)
 		(uuid "fbbe9afe-b933-4492-a495-41781384848e")
 	)
+	(text "C8, C9: hub Rev. B gelirse\n(LCSC C9359) takılmaz (DNP).\nKarar sipariş sırasında."
+		(exclude_from_sim no)
+		(at 119.38 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "316ca3d2-3e63-4789-ab07-d36cbe694657")
+	)
 	(symbol
 		(lib_id "PCM_JLCPCB-Resistors:0603,2.7kΩ")
 		(at 68.58 123.19 90)
@@ -7879,6 +7890,28 @@
 				)
 			)
 		)
+		(property "MPN" "FE1.1S-BSOP28BCN"
+			(at 91.44 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C9359"
+			(at 91.44 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "25"
 			(uuid "7bacad36-21d8-4ec2-9a7b-f458480aaadc")
 		)
@@ -8785,7 +8818,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -10546,6 +10579,17 @@
 				)
 			)
 		)
+		(property "MPN" "STLINK_V2_Mini"
+			(at 177.8 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "14"
 			(uuid "5c1c07d8-19c9-4b6d-8988-acd196285327")
 		)
@@ -11625,6 +11669,28 @@
 				)
 			)
 		)
+		(property "MPN" "CH340N"
+			(at 177.8 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2977777"
+			(at 177.8 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "04614c9f-4fea-4fab-aab8-4143158c6c25")
 		)
@@ -11930,7 +11996,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
